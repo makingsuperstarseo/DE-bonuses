@@ -1,6 +1,6 @@
 ---
 // Ein zentraler Ort für alle Meta-Tags im <head>.
-import { SITE } from '../consts';
+import { SITE, INDEXING_ENABLED } from '../consts';
 import { absoluteUrl } from '../lib/url';
 
 interface Props {
@@ -11,7 +11,8 @@ interface Props {
   schema?: Record<string, unknown>[];
 }
 
-const { title, description, noindex = false, ogType = 'website', schema = [] } = Astro.props;
+const { title, description, noindex: pageNoindex = false, ogType = 'website', schema = [] } = Astro.props;
+const noindex = pageNoindex || !INDEXING_ENABLED;
 
 // Canonical aus der site-Konfiguration, ohne Query-Parameter (z. B. UTM)
 const canonical = new URL(Astro.url.pathname, Astro.site).href;

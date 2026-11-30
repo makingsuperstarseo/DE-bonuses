@@ -10,3 +10,7 @@ export const SITE = {
 
 // Durchschnittlicher Hausvorteil, mit dem der Rechner den erwarteten Verlust schätzt (RTP 96 %).
 export const DEFAULT_RTP = 96;
+
+// Глобальный выключатель индексации. false = на всех страницах noindex (сайт в разработке).
+// Когда сайт готов к запуску, поставь true.
+export const INDEXING_ENABLED = false;
