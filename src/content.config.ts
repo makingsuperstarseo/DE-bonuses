@@ -1,13 +1,15 @@
 import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
+import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Casino-Daten: eine JSON-Datei, ein Eintrag pro Anbieter.
-// Felder entsprechen deiner Tabelle (Bonus, Min Dep, Wager Cash, Wager FS, URL).
+// Casino-Testberichte: eine Markdown-Datei pro Anbieter.
+// Oben (Frontmatter) stehen die Eckdaten, darunter der Testtext.
 const casinos = defineCollection({
-  loader: file('src/data/casinos.json'),
+  loader: glob({ pattern: '*.md', base: './src/content/casinos' }),
   schema: z.object({
     name: z.string(),
+    // Черновик: в продакшен-сборку не попадает. Поставь false, когда тест готов.
+    entwurf: z.boolean().default(true),
     bonus: z.string(),
     bonusPercent: z.number().min(0),
     bonusMax: z.number().min(0),
@@ -18,8 +20,14 @@ const casinos = defineCollection({
     // Worauf der Umsatz gilt: nur Bonus oder Einzahlung + Bonus
     wagerBase: z.enum(['bonus', 'deposit_bonus']),
     license: z.string(),
-    rating: z.number().min(0).max(5),
-    affiliateUrl: z.string().url().nullable(),
+    gglLizenz: z.boolean().default(false),
+    betreiber: z.string(),
+    auszahlungsdauer: z.string(),
+    zahlungsmethoden: z.array(z.string()).default([]),
+    // null = noch nicht bewertet
+    rating: z.number().min(1).max(5).nullable().default(null),
+    // true, sobald in public/_redirects ein Link für /go/<id> eingetragen ist
+    partnerAktiv: z.boolean().default(false),
     summary: z.string().max(200),
     pros: z.array(z.string()),
     cons: z.array(z.string()),

@@ -2,14 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const BASE = '/DE-bonuses';
-
-// Сайт живёт по адресу https://makingsuperstarseo.github.io/DE-bonuses/
-// site — домен, base — подпапка репозитория на GitHub Pages.
-// Когда подключишь свой домен: site: 'https://твой-домен.de', а base удали.
+// Хостинг: Cloudflare Pages на своём домене (код по-прежнему на GitHub).
+// ВАЖНО: перед запуском замени site на свой домен — от него строятся canonical, sitemap и Open Graph.
 export default defineConfig({
-  site: 'https://makingsuperstarseo.github.io',
-  base: BASE,
+  site: 'https://www.example.de',
   trailingSlash: 'always',
   // Astro 7 entfernt sonst Leerzeichen zwischen Text und Links in mehrzeiligem Markup
   compressHTML: false,

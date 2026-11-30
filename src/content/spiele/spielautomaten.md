@@ -12,13 +12,6 @@ Spielautomaten, auch Slots genannt, sind das größte Angebot in Online Casinos.
 
 Ein Zufallszahlengenerator bestimmt bei jedem Dreh, welche Symbole erscheinen. Vorherige Runden haben keinen Einfluss auf die nächste: Ein Automat ist nie „fällig“.
 
-## Regeln in Deutschland
-
-- Höchstens 1 € Einsatz pro Dreh.
-- Mindestens 5 Sekunden pro Spielrunde.
-- Kein Autoplay und keine Jackpots.
-- Kein gleichzeitiges Spielen bei mehreren Anbietern.
-
 ## Worauf du achten solltest
 
 Prüfe im Info-Bereich des Spiels den RTP. Was er bedeutet und wie Volatilität dein Spielerlebnis prägt, erklärt der Ratgeber [RTP und Volatilität](../../ratgeber/rtp-volatilitaet/).

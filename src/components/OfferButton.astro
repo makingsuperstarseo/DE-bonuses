@@ -1,20 +1,31 @@
 ---
-// Partnerlinks immer mit rel="sponsored": so verlangt es Google für bezahlte Links.
+// Partnerlinks laufen über /go/<id> (Ziel steht in public/_redirects).
+// rel="sponsored": so verlangt es Google für bezahlte Links.
 interface Props {
-  href: string | null;
+  id: string;
   name: string;
+  aktiv: boolean;
 }
-const { href, name } = Astro.props;
+const { id, name, aktiv } = Astro.props;
 ---
 
 {
-  href ? (
-    <a class="button" href={href} rel="sponsored nofollow noopener" target="_blank">
-      Zu {name}
+  aktiv ? (
+    <a class="button" href={`/go/${id}`} rel="sponsored noopener" target="_blank">
+      Zu {name} <small class="ad">Werbung</small>
     </a>
   ) : (
     <span class="button" aria-disabled="true">
-      Demo-Anbieter – kein Link
+      Partnerlink folgt
     </span>
   )
 }
+
+<style>
+  .ad {
+    font-size: 0.7em;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-left: 0.35rem;
+  }
+</style>

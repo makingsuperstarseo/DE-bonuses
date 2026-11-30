@@ -1,17 +1,20 @@
 ---
 // Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
-import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
+import { getCasinos, formatRating } from '../lib/casinos';
 
-const casinos = (await getCollection('casinos')).sort((a, b) => b.data.rating - a.data.rating);
+const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
 const wagerText = (w: number | null, base?: string) =>
   w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
 ---
 
+{casinos.length === 0 ? (
+  <p class="empty">Die ersten Testberichte erscheinen in Kürze.</p>
+) : (
 <div class="table-scroll">
   <table>
-    <caption class="sr-only">Demo-Casinos im Vergleich, sortiert nach Bewertung</caption>
+    <caption class="sr-only">Online Casinos im Vergleich, sortiert nach Bewertung</caption>
     <thead>
       <tr>
         <th scope="col">Rang</th>
@@ -30,18 +33,20 @@ const wagerText = (w: number | null, base?: string) =>
             <td class="rank">{i + 1}</td>
             <th scope="row">
               <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
+              {c.data.entwurf && <small class="draft">Entwurf</small>}
             </th>
             <td>{c.data.bonus}</td>
             <td>{eur(c.data.minDeposit)}</td>
             <td>{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
             <td>{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
-            <td class="rating">{c.data.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5</td>
+            <td class="rating">{formatRating(c.data.rating)}</td>
           </tr>
         ))
       }
     </tbody>
   </table>
 </div>
+)}
 
 <style>
   table {
@@ -62,6 +67,18 @@ const wagerText = (w: number | null, base?: string) =>
     white-space: nowrap;
     font-weight: 700;
     color: var(--brass);
+  }
+  .draft {
+    margin-left: 0.4rem;
+    font: 600 0.7rem var(--font-body, sans-serif);
+    background: var(--line);
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-s);
+  }
+  .empty {
+    border: 1px dashed var(--line);
+    padding: var(--space-2);
+    border-radius: var(--radius-s);
   }
   .sr-only {
     position: absolute;

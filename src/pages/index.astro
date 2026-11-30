@@ -11,7 +11,7 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
 
 <Base
   title="Casino-Boni nachgerechnet: Umsatz und echte Kosten | Bonuslupe"
-  description="Wie viel musst du für einen Casino-Bonus wirklich umsetzen? Unser Rechner zeigt Umsatz und erwarteten Verlust – dazu Vergleich und GGL-Regeln."
+  description="Wie viel musst du für einen Casino-Bonus wirklich umsetzen? Unser Rechner zeigt Umsatz und erwarteten Verlust – dazu Testberichte im Vergleich."
 >
   <section class="hero">
     <h1>Casino-Boni, nachgerechnet</h1>
@@ -24,9 +24,9 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
   <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
 
   <section>
-    <h2>Demo-Casinos im Vergleich</h2>
+    <h2>Online Casinos im Vergleich</h2>
     <p class="prose">
-      Alle Anbieter auf dieser Seite sind fiktiv und dienen als Beispiele. Wie wir bewerten, steht in unserer
+      Sortiert nach unserer Bewertung. Wie sie entsteht, steht in unserer
       <a href={url('/online-casinos/testmethode/')}>Testmethode</a>. Die vollständige Übersicht findest du unter
       <a href={url('/online-casinos/')}>Online Casinos</a>.
     </p>
@@ -48,19 +48,6 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
   </section>
 
   <section>
-    <h2>Was in Deutschland gilt</h2>
-    <div class="prose">
-      <p>
-        Seit dem Glücksspielstaatsvertrag 2021 dürfen in Deutschland nur Anbieter mit Erlaubnis virtuelle
-        Automatenspiele anbieten. Welche das sind, steht in der amtlichen Whitelist der Gemeinsamen
-        Glücksspielbehörde der Länder (GGL). Für Spieler gelten feste Regeln: höchstens 1 € Einsatz pro Spin, mindestens
-        5 Sekunden pro Spielrunde und ein anbieterübergreifendes Einzahlungslimit von standardmäßig 1.000 € im Monat.
-      </p>
-      <p>
-        Mehr dazu erklären wir unter <a href={url('/online-casinos/ggl-whitelist/')}>GGL-Whitelist erklärt</a> und
-        <a href={url('/ratgeber/einzahlungslimit-lugas/')}>Einzahlungslimit und LUGAS</a>.
-      </p>
-    </div>
     <Notice18 />
   </section>
 </Base>

@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Bonuslupe',
   tagline: 'Casino-Boni nachgerechnet',
   description:
-    'Bonuslupe rechnet Casino-Boni für Deutschland nach: Umsatzbedingungen, echte Kosten und GGL-Regeln verständlich erklärt.',
+    'Bonuslupe rechnet Casino-Boni für Deutschland nach: Umsatzbedingungen, echte Kosten und Testberichte verständlich erklärt.',
   locale: 'de_DE',
   lang: 'de',
   author: 'Redaktion Bonuslupe',

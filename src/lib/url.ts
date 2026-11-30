@@ -1,5 +1,5 @@
-// Baut interne Links mit dem base-Pfad von GitHub Pages ("/DE-bonuses").
-// url('/ratgeber/') -> '/DE-bonuses/ratgeber/'
+// Baut interne Links. Mit eigener Domain ist BASE leer; die Funktion bleibt,
+// damit der Umzug in einen Unterordner jederzeit möglich ist.
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export function url(path = '/'): string {

@@ -1,22 +1,28 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import WagerCalculator from '../../components/WagerCalculator.astro';
 import OfferButton from '../../components/OfferButton.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url, absoluteUrl } from '../../lib/url';
 import { SITE } from '../../consts';
+import { getCasinos } from '../../lib/casinos';
 
 export async function getStaticPaths() {
-  const casinos = await getCollection('casinos');
-  return casinos.map((casino) => ({ params: { slug: casino.id }, props: { casino } }));
+  const casinos = await getCasinos();
+  return casinos.map((casino) => ({
+    params: { slug: casino.id },
+    props: { casino, weitere: casinos.filter((x) => x.id !== casino.id).slice(0, 3) },
+  }));
 }
 
 interface Props {
   casino: CollectionEntry<'casinos'>;
+  weitere: CollectionEntry<'casinos'>[];
 }
-const { casino } = Astro.props;
+const { casino, weitere } = Astro.props;
 const c = casino.data;
+const { Content } = await render(casino);
 const path = `/online-casinos/${casino.id}/`;
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
 const dateText = c.updated.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -24,7 +30,8 @@ const wagerLabel =
   c.wagerCash === 0 ? 'ohne Umsatz' : `${c.wagerCash}× ${c.wagerBase === 'deposit_bonus' ? 'Einzahlung + Bonus' : 'Bonus'}`;
 
 // Review-Schema: unsere Bewertung eines Anbieters (Organization)
-const reviewSchema = {
+// Nur mit vergebener Note: ohne Bewertung kein Review-Markup
+const reviewSchema = c.rating === null ? null : {
   '@type': 'Review',
   '@id': absoluteUrl(`${path}#review`, Astro.site),
   name: `${c.name} Test`,
@@ -43,9 +50,11 @@ const reviewSchema = {
     { label: 'Online Casinos', href: '/online-casinos/' },
     { label: c.name, href: path },
   ]}
-  schema={[reviewSchema]}
+  schema={reviewSchema ? [reviewSchema] : []}
   ogType="article"
+  noindex={c.entwurf}
 >
+  {c.entwurf && <p class="draft-flag">Entwurf: nur lokal sichtbar. Diese Seite wird erst veröffentlicht, wenn <code>entwurf: false</code> gesetzt ist.</p>}
   <article>
     <header class="review-head">
       <div>
@@ -53,13 +62,18 @@ const reviewSchema = {
         <p class="lead">{c.summary}</p>
         <p class="meta">Zuletzt geprüft am <time datetime={c.updated.toISOString().slice(0, 10)}>{dateText}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
       </div>
-      <div class="score" aria-label={`Bewertung ${c.rating} von 5`}>
-        <span class="score-value">{c.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })}</span>
-        <span class="score-scale">von 5</span>
-      </div>
+      {c.rating === null ? (
+        <div class="score pending" aria-label="Bewertung ausstehend">
+          <span class="score-scale">in Prüfung</span>
+        </div>
+      ) : (
+        <div class="score" aria-label={`Bewertung ${c.rating} von 5`}>
+          <span class="score-value">{c.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })}</span>
+          <span class="score-scale">von 5</span>
+        </div>
+      )}
     </header>
 
-    <p class="demo-flag">Fiktiver Demo-Anbieter für dieses Lernprojekt. Kein echtes Casino.</p>
 
     <h2>Die Bedingungen im Überblick</h2>
     <div class="table-scroll facts">
@@ -70,10 +84,20 @@ const reviewSchema = {
           <tr><th scope="row">Umsatz Bonusgeld</th><td>{wagerLabel}</td></tr>
           <tr><th scope="row">Umsatz Freispiele</th><td>{c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : 'keine Freispiele'}</td></tr>
           <tr><th scope="row">Lizenz</th><td>{c.license}</td></tr>
+          <tr><th scope="row">Betreiber</th><td>{c.betreiber}</td></tr>
+          <tr><th scope="row">Auszahlungsdauer (gemessen)</th><td>{c.auszahlungsdauer}</td></tr>
+          <tr><th scope="row">Zahlungsmethoden</th><td>{c.zahlungsmethoden.join(', ') || '–'}</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="cta"><OfferButton href={c.affiliateUrl} name={c.name} /></p>
+    {!c.gglLizenz && (
+      <p class="ggl-flag">
+        {c.name} steht nicht in der Whitelist der Gemeinsamen Glücksspielbehörde der Länder (GGL) und hat damit
+        keine Erlaubnis für Deutschland. Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland
+        zulässig ist.
+      </p>
+    )}
+    <p class="cta"><OfferButton id={casino.id} name={c.name} aktiv={c.partnerAktiv} /></p>
 
     <WagerCalculator
       heading={`Bonus von ${c.name} nachrechnen`}
@@ -96,15 +120,24 @@ const reviewSchema = {
     </div>
 
     <div class="prose">
-      <h2>Unser Fazit</h2>
+      <Content />
       <p>
-        {c.summary} Prüfe vor jeder Einzahlung, ob der Anbieter in der amtlichen
-        <a href={url('/online-casinos/ggl-whitelist/')}>GGL-Whitelist</a> steht, und rechne den Bonus mit dem Rechner
-        oben durch. Wie wir zu unserer Bewertung kommen, erklärt die <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
+        Wie wir zu unserer Bewertung kommen, erklärt die <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
       </p>
       <Notice18 />
     </div>
   </article>
+
+  {weitere.length > 0 && (
+    <aside class="weitere" aria-labelledby="weitere-tests">
+      <h2 id="weitere-tests">Weitere Testberichte</h2>
+      <ul>
+        {weitere.map((w) => (
+          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} im Test</a> <span>{w.data.bonus}</span></li>
+        ))}
+      </ul>
+    </aside>
+  )}
 </Base>
 
 <style>
@@ -140,13 +173,38 @@ const reviewSchema = {
   .score-scale {
     font-size: var(--step--1);
   }
-  .demo-flag {
-    display: inline-block;
-    background: var(--chip-soft);
-    color: var(--chip);
-    font-weight: 700;
-    padding: 0.35rem 0.75rem;
+  .draft-flag {
+    background: var(--felt-soft);
+    padding: 0.6rem 0.9rem;
     border-radius: var(--radius-s);
+  }
+  .ggl-flag {
+    max-width: 44rem;
+    margin-top: var(--space-3);
+    border-left: 4px solid var(--chip);
+    background: var(--chip-soft);
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+  .score.pending {
+    border-color: var(--line);
+    color: var(--ink-soft);
+  }
+  .weitere {
+    border-top: 1px solid var(--line);
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+  }
+  .weitere ul {
+    list-style: none;
+    padding: 0;
+  }
+  .weitere li {
+    margin-bottom: 0.5rem;
+  }
+  .weitere span {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
   }
   .facts {
     max-width: 44rem;
