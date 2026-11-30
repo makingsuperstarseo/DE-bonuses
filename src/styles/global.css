@@ -242,3 +242,9 @@ section + section {
     animation: none !important;
   }
 }
+
+/* Lange deutsche Wörter in Überschriften auf dem Handy umbrechen */
+h1, h2 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
