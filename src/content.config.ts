@@ -26,8 +26,8 @@ const casinos = defineCollection({
     zahlungsmethoden: z.array(z.string()).default([]),
     // null = noch nicht bewertet
     rating: z.number().min(1).max(5).nullable().default(null),
-    // true, sobald in public/_redirects ein Link für /go/<id> eingetragen ist
-    partnerAktiv: z.boolean().default(false),
+    // Partnerlink aus deinem Affiliate-Konto. null = Button „Partnerlink folgt“
+    partnerUrl: z.string().url().nullable().default(null),
     summary: z.string().max(200),
     pros: z.array(z.string()),
     cons: z.array(z.string()),

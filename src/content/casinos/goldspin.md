@@ -21,7 +21,7 @@ gglLizenz: false          # true только если бренд есть в Wh
 betreiber: "TODO: юрлицо-оператор"
 auszahlungsdauer: "TODO: измерь сам, например 14 Stunden"
 zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"]
-partnerAktiv: false       # true, когда в public/_redirects есть строка для /go/goldspin
+partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
 summary: "TODO: 1–2 предложения: главный итог теста"
 pros:

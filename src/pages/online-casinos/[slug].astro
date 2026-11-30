@@ -97,7 +97,7 @@ const reviewSchema = c.rating === null ? null : {
         zulässig ist.
       </p>
     )}
-    <p class="cta"><OfferButton id={casino.id} name={c.name} aktiv={c.partnerAktiv} /></p>
+    <p class="cta"><OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} /></p>
 
     <WagerCalculator
       heading={`Bonus von ${c.name} nachrechnen`}

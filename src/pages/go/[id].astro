@@ -1,0 +1,25 @@
+---
+// Weiterleitung /go/<id>/ → Partnerlink aus dem Testbericht (Feld partnerUrl).
+// GitHub Pages kennt keine Server-Weiterleitungen, daher eine Seite mit Sofort-Weiterleitung.
+import { getCasinos } from '../../lib/casinos';
+
+export async function getStaticPaths() {
+  const casinos = await getCasinos();
+  return casinos
+    .filter((c) => c.data.partnerUrl)
+    .map((c) => ({ params: { id: c.id }, props: { ziel: c.data.partnerUrl!, name: c.data.name } }));
+}
+const { ziel, name } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Weiterleitung zu {name}</title>
+    <meta http-equiv="refresh" content={`0; url=${ziel}`} />
+    <script is:inline define:vars={{ ziel }}>location.replace(ziel);</script>
+  </head>
+  <body>
+    <p>Weiter zu <a href={ziel} rel="sponsored">{name}</a></p>
+  </body>
+</html>

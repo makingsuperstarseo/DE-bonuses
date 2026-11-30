@@ -1,27 +1,27 @@
 # Bonuslupe
 
 Сайт на Astro: обзоры казино на немецком с калькулятором вейджера.
-Код хранится на GitHub, сайт публикуется через Cloudflare Pages на своём домене.
+Адрес: https://makingsuperstarseo.github.io/DE-bonuses/
 
 ## Как это устроено
 
 | Что | Где |
 |---|---|
 | Обзоры казино: цифры в шапке файла, текст ниже | `src/content/casinos/*.md` |
-| Партнёрские ссылки `/go/...` | `public/_redirects` |
+| Партнёрская ссылка бренда | поле `partnerUrl` в файле обзора |
 | Статьи «Ratgeber» и «Spiele» (Markdown) | `src/content/ratgeber/`, `src/content/spiele/` |
 | Схема данных и проверка длины title/description | `src/content.config.ts` |
 | Все meta-теги, canonical, Open Graph, JSON-LD | `src/components/Seo.astro` |
 | Шаблон обзора казино | `src/pages/online-casinos/[slug].astro` |
 | Калькулятор вейджера | `src/components/WagerCalculator.astro` |
 | Цвета, шрифты, базовые стили | `src/styles/global.css` |
-| Проверка сборки на GitHub | `.github/workflows/build-check.yml` |
+| Автопубликация на GitHub Pages | `.github/workflows/deploy.yml` |
 
 ## Как поменять сайт без компьютера с Node.js
 
 1. Открой нужный файл на github.com и нажми карандаш (Edit).
 2. Внеси правку и нажми **Commit changes**.
-3. Через 1–2 минуты Cloudflare Pages сам пересоберёт и опубликует сайт.
+3. Через 1–2 минуты GitHub Actions сам пересоберёт и опубликует сайт (вкладка **Actions**).
 
 Если сборка упала (красный крестик в Actions), открой её — там будет сказано, какое поле не прошло проверку.
 Например, слишком длинный `title` в статье.
@@ -33,12 +33,10 @@
 
 - Заполнить `src/pages/impressum.astro` и `src/pages/datenschutz.astro` (сейчас там плейсхолдеры).
 - Заменить плейсхолдер в «Über uns» на реальную редакцию.
-- Подключить Cloudflare Pages: Workers & Pages → Create → Pages → Connect to Git, выбрать репозиторий,
-  preset **Astro**, Build command `npm run build`, Output `dist`. Затем Custom domains → свой домен.
-- В `astro.config.mjs` заменить `https://www.example.de` на свой домен.
-- В GitHub: Settings → Pages → выключить GitHub Pages (сайт теперь публикует Cloudflare).
+- Подключить свой домен: в `astro.config.mjs` поменять `site` и удалить `base`.
+  Только тогда заработает `robots.txt` (поисковики читают его лишь в корне домена).
 - Заполнить обзоры и поставить `entwurf: false` (см. ниже).
-- Поставить `INDEXING_ENABLED = true` в `src/consts.ts`.
+- Поставить `INDEXING_ENABLED = true` в `src/consts.ts`. С этого момента черновики исчезают с сайта.
 - Добавить сайт в Google Search Console и отправить `sitemap-index.xml`.
 
 ## Как заполнить обзор казино
@@ -48,11 +46,12 @@
    Цифры бонуса (`bonusPercent`, `bonusMax`, `wagerCash`…) калькулятор использует для расчёта на странице.
 3. Ниже шапки напиши текст обзора на немецком вместо `[TODO: ...]`.
 4. Поставь `rating` по методике со страницы «Testmethode».
-5. Поставь `entwurf: false`. Пока там `true`, страница видна только в `npm run dev` и не попадает на сайт.
+5. Поставь `entwurf: false`. Пока сайт закрыт от индексации (`INDEXING_ENABLED = false`), черновики видны онлайн,
+   чтобы ты мог их смотреть. После включения индексации на сайте останутся только обзоры с `entwurf: false`.
 
 ## Партнёрские ссылки
 
-1. В `public/_redirects` раскомментируй строку бренда и вставь ссылку из партнёрки.
-2. В файле обзора поставь `partnerAktiv: true`, и на странице появится кнопка «Zu … (Werbung)».
+Впиши ссылку из партнёрки в поле `partnerUrl` в файле обзора, например `partnerUrl: "https://..."`.
+На странице появится кнопка «Zu … (Werbung)», а сайт создаст переадресацию `/go/<бренд>/`.
 
 Ссылки ведут через `/go/<бренд>` и помечены `rel="sponsored"`: так Google требует размечать партнёрские ссылки.
