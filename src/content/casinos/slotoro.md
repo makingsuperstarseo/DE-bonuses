@@ -3,18 +3,27 @@ name: "Slotoro"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
+# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
+# УТОЧНИТЬ:
+#   – Год запуска: «2024–2025» — нужен точный год
+#   – Сроки вывода по суммам: до 499 € — 5 мин–12 ч (макс. 2 раб. дня); 500–4 999 € — до 48 ч (макс. 5 раб. дней); 5 000–29 999 € — до 14–30 раб. дней
+#   – Лицензия: регулятор и номер — нет данных (футер сайта)
+#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
+#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
+#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
+#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Slotoro Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
 
 # ── Бонус (цифры нужны калькулятору и рейтингу «Bonuswert») ──
-bonus: "TODO: например 100 % bis zu 500 € + 200 Freispiele"
-bonusPercent: 0           # например 100
-bonusMax: 0               # максимальная сумма бонуса в €, например 500
-freeSpins: 0
-minDeposit: 0             # минимальный депозит в €
-wagerCash: 0              # вейджер на бонус, например 40
-wagerFs: null             # вейджер на выигрыш с фриспинов, например 40
+bonus: "375 % bis zu 2.500 € + 250 Freispiele"
+bonusPercent: 375
+bonusMax: 2500
+freeSpins: 250
+minDeposit: 10
+wagerCash: 40
+wagerFs: 40
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
@@ -22,13 +31,13 @@ ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
-gegruendet: null          # год основания, например 2020 — по нему строится /neue-online-casinos/
-spieleAnzahl: null        # например 4000
+betreiber: "Wiraon B.V."
+gegruendet: null          # УТОЧНИТЬ, см. заметки выше
+spieleAnzahl: 5000
 liveCasino: null          # true / false
-mobil: null               # например "Browser, keine App" или "App für Android"
-supportDeutsch: null      # true / false
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+mobil: "Browser, keine App"
+supportDeutsch: true
+zahlungsmethoden: ["Bitcoin", "Ethereum", "Litecoin", "Tether", "Tron", "Dogecoin"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
@@ -36,14 +45,14 @@ zahlungsdetails: []       # необязательная таблица по к�
 #     auszahlungMax: "4.000 € pro Woche"
 #     dauer: "bis 24 Stunden"
 #     gebuehr: "keine"
-maxAuszahlung: null       # например "4.000 € pro Woche"
+maxAuszahlung: "5.000 € pro 30 Tage, sobald Auszahlungen und Guthaben das 20-Fache der Einzahlungen erreichen"
 
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
 vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
 turniere: null            # true / false
-sportwetten: null         # true / false
+sportwetten: true
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
 auszahlungsdauer: "TODO: например 14 Stunden"

@@ -3,18 +3,28 @@ name: "7bit"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
+# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
+# УТОЧНИТЬ:
+#   – Оператор: «Scores55 / Saphirix / Kika» — три варианта, нужен один актуальный из футера сайта
+#   – Лимит вывода «зависит от VIP-уровня» — нужны цифры для базового уровня
+#   – Вывод: крипто минуты–2 ч, e-wallets ~24 ч, карты 3–5 дней
+#   – Лицензия: регулятор и номер — нет данных (футер сайта)
+#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
+#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
+#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
+#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «7bit Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
 
 # ── Бонус (цифры нужны калькулятору и рейтингу «Bonuswert») ──
-bonus: "TODO: например 100 % bis zu 500 € + 200 Freispiele"
-bonusPercent: 0           # например 100
-bonusMax: 0               # максимальная сумма бонуса в €, например 500
-freeSpins: 0
-minDeposit: 0             # минимальный депозит в €
-wagerCash: 0              # вейджер на бонус, например 40
-wagerFs: null             # вейджер на выигрыш с фриспинов, например 40
+bonus: "400 % bis zu 7.000 € oder 5 BTC + 250 Freispiele"
+bonusPercent: 400
+bonusMax: 7000
+freeSpins: 250
+minDeposit: 20
+wagerCash: 40
+wagerFs: 45
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
@@ -23,12 +33,12 @@ ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; 
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
 betreiber: "TODO: юрлицо-оператор"
-gegruendet: null          # год основания, например 2020 — по нему строится /neue-online-casinos/
-spieleAnzahl: null        # например 4000
+gegruendet: 2014
+spieleAnzahl: 10000
 liveCasino: null          # true / false
-mobil: null               # например "Browser, keine App" или "App für Android"
-supportDeutsch: null      # true / false
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+mobil: "Browser, keine App"
+supportDeutsch: true
+zahlungsmethoden: ["Bitcoin"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
@@ -40,7 +50,7 @@ maxAuszahlung: null       # например "4.000 € pro Woche"
 
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
+vip: "mehrere VIP-Stufen"
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
 turniere: null            # true / false
 sportwetten: null         # true / false

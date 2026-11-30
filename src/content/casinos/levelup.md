@@ -3,18 +3,28 @@ name: "LevelUP"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
+# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
+# УТОЧНИТЬ:
+#   – Вывод (со слов исследования): крипто часто < 1–2 ч, e-wallets до 24 ч, карты 1–5 дней
+#   – Лимит вывода: «часто 3 000–5 000 €/день, до 15 000 €/мес.» — нужна точная цифра из AGB
+#   – Спортбук «есть у части версий» — проверить, есть ли в немецкой версии
+#   – Лицензия: регулятор и номер — нет данных (футер сайта)
+#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
+#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
+#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
+#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «LevelUP Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
 
 # ── Бонус (цифры нужны калькулятору и рейтингу «Bonuswert») ──
-bonus: "TODO: например 100 % bis zu 500 € + 200 Freispiele"
-bonusPercent: 0           # например 100
-bonusMax: 0               # максимальная сумма бонуса в €, например 500
-freeSpins: 0
-minDeposit: 0             # минимальный депозит в €
-wagerCash: 0              # вейджер на бонус, например 40
-wagerFs: null             # вейджер на выигрыш с фриспинов, например 40
+bonus: "350 % bis zu 8.000 € + 350 Freispiele"
+bonusPercent: 350
+bonusMax: 8000
+freeSpins: 350
+minDeposit: 20
+wagerCash: 35
+wagerFs: 35
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
@@ -22,13 +32,13 @@ ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
-gegruendet: null          # год основания, например 2020 — по нему строится /neue-online-casinos/
-spieleAnzahl: null        # например 4000
+betreiber: "Novatrix SRL"
+gegruendet: 2020
+spieleAnzahl: 7000
 liveCasino: null          # true / false
-mobil: null               # например "Browser, keine App" или "App für Android"
-supportDeutsch: null      # true / false
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+mobil: "Browser, keine App"
+supportDeutsch: true
+zahlungsmethoden: ["Bitcoin", "Ethereum", "Litecoin", "Tether", "Dogecoin"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
