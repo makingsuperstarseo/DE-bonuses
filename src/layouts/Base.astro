@@ -20,6 +20,7 @@ const allSchema = crumbs.length ? [...schema, breadcrumbSchema(crumbs, Astro.sit
 
 const nav = [
   { label: 'Online Casinos', href: '/online-casinos/' },
+  { label: 'Casino Bonus', href: '/casino-bonus/' },
   { label: 'Spiele', href: '/spiele/' },
   { label: 'Ratgeber', href: '/ratgeber/' },
   { label: 'Spielerschutz', href: '/spielerschutz/' },
@@ -86,6 +87,8 @@ const year = new Date().getFullYear();
         </div>
         <nav aria-label="Rechtliches und Redaktion">
           <ul>
+            <li><a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a></li>
+            <li><a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a></li>
             <li><a href={url('/ueber-uns/')}>Über uns</a></li>
             <li><a href={url('/online-casinos/testmethode/')}>Unsere Testmethode</a></li>
             <li><a href={url('/spielerschutz/')}>Spielerschutz</a></li>

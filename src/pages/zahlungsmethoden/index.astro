@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { getZahlungsmethoden } from '../../lib/casinos';
+const methoden = await getZahlungsmethoden();
+---
+
+<Base
+  title="Zahlungsmethoden im Online Casino: Ein- und Auszahlung"
+  description="Welche Zahlungsmethoden die getesteten Online Casinos anbieten: Mindesteinzahlung und gemessene Auszahlungsdauer je Methode im Überblick."
+  crumbs={[{ label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' }]}
+  noindex={methoden.length === 0}
+>
+  <h1>Zahlungsmethoden im Online Casino</h1>
+  <p class="lead">Welche Casinos du mit welcher Methode nutzen kannst und wie schnell die Auszahlung in unserem Test ankam.</p>
+  {methoden.length ? (
+    <ul class="methoden">
+      {methoden.map((m) => (
+        <li><a href={url(`/zahlungsmethoden/${m.slug}/`)}>Online Casinos mit {m.name}</a> <span>{m.casinos.length} Anbieter</span></li>
+      ))}
+    </ul>
+  ) : (
+    <p>Die Übersicht entsteht automatisch, sobald in den Testberichten Zahlungsmethoden eingetragen sind.</p>
+  )}
+</Base>
+
+<style>
+  .methoden {
+    list-style: none;
+    padding: 0;
+    max-width: var(--measure);
+  }
+  .methoden li {
+    border-top: 1px solid var(--line);
+    padding-block: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .methoden span {
+    color: var(--ink-soft);
+  }
+</style>

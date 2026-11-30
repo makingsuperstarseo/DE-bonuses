@@ -28,6 +28,31 @@ const casinos = defineCollection({
     rating: z.number().min(1).max(5).nullable().default(null),
     // Partnerlink aus deinem Affiliate-Konto. null = Button „Partnerlink folgt“
     partnerUrl: z.string().url().nullable().default(null),
+    // Eigener Title für Google (max. 65 Zeichen). null = automatisch: „<Name> Casino Erfahrungen <Jahr> …“
+    seoTitle: z.string().max(65).nullable().default(null),
+    bonusCode: z.string().nullable().default(null),
+    // Bonus ohne Einzahlung, z. B. „20 Freispiele bei Registrierung“. null = keiner
+    ohneEinzahlung: z.string().nullable().default(null),
+    spieleAnzahl: z.number().int().nullable().default(null),
+    liveCasino: z.boolean().nullable().default(null),
+    // „App (iOS/Android)“, „Browser“ …
+    mobil: z.string().nullable().default(null),
+    supportDeutsch: z.boolean().nullable().default(null),
+    // Protokoll unseres eigenen Auszahlungstests
+    auszahlungstest: z
+      .object({
+        datum: z.coerce.date(),
+        methode: z.string(),
+        betrag: z.number(),
+        dauer: z.string(),
+        notiz: z.string().optional(),
+      })
+      .nullable()
+      .default(null),
+    // Häufige Fragen: sichtbar am Ende des Tests
+    faq: z.array(z.object({ frage: z.string(), antwort: z.string() })).default([]),
+    // Änderungsprotokoll: was sich an Bedingungen oder Bewertung geändert hat
+    aenderungen: z.array(z.object({ datum: z.coerce.date(), text: z.string() })).default([]),
     summary: z.string().max(200),
     pros: z.array(z.string()),
     cons: z.array(z.string()),

@@ -1,0 +1,112 @@
+---
+// Hub: alle Boni im Vergleich, sortiert nach Bonuswert (nicht nach Höhe).
+import Base from '../../layouts/Base.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url } from '../../lib/url';
+import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+
+const casinos = (await getCasinos())
+  .map((c) => ({ c, w: bonusWert(c.data) }))
+  .sort((a, b) => (b.w?.wert ?? -Infinity) - (a.w?.wert ?? -Infinity));
+const ohneEinzahlung = casinos.filter(({ c }) => c.data.ohneEinzahlung);
+const mitCode = casinos.filter(({ c }) => c.data.bonusCode);
+const jahr = new Date().getFullYear();
+---
+
+<Base
+  title={`Casino Bonus Vergleich ${jahr}: alle Boni nachgerechnet`}
+  description="Casino-Boni nach echtem Wert sortiert: Willkommensbonus, Umsatz, Bonus Codes und Bonus ohne Einzahlung aller getesteten Casinos im Vergleich."
+  crumbs={[{ label: 'Casino Bonus', href: '/casino-bonus/' }]}
+>
+  <h1>Casino Bonus Vergleich</h1>
+  <p class="lead">
+    Die meisten Vergleiche sortieren nach der Höhe des Bonus. Wir sortieren nach seinem Wert: Bonus minus dem
+    Geld, das beim Umsetzen im Schnitt verloren geht.
+  </p>
+
+  <h2>Willkommensbonus: Rangliste nach Bonuswert</h2>
+  <div class="table-scroll">
+    <table class="bonus-table">
+      <thead>
+        <tr>
+          <th scope="col">Anbieter</th>
+          <th scope="col">Willkommensbonus</th>
+          <th scope="col">Umsatz</th>
+          <th scope="col">Nötiger Umsatz</th>
+          <th scope="col">Bonuswert</th>
+        </tr>
+      </thead>
+      <tbody>
+        {casinos.map(({ c, w }) => (
+          <tr>
+            <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+            <td>{c.data.bonus}</td>
+            <td>{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×${c.data.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`}</td>
+            <td>{w ? eur(w.umsatz) : '–'}</td>
+            <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{eur(w.wert)}</strong> : '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="hinweis">
+    So rechnen wir: Einzahlung in der Höhe, die den maximalen Bonus auslöst, Umsatz laut Bonusbedingungen, Verlust
+    beim Umsetzen bei einer Auszahlungsquote von 96 %. Eigene Werte probierst du im
+    <a href={url('/#rechner')}>Bonusrechner</a> aus. Was hinter dem Umsatz steckt, erklärt der Ratgeber
+    <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
+  </p>
+
+  <h2>Bonus ohne Einzahlung</h2>
+  {ohneEinzahlung.length ? (
+    <ul class="liste">
+      {ohneEinzahlung.map(({ c }) => (
+        <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: {c.data.ohneEinzahlung}</li>
+      ))}
+    </ul>
+  ) : (
+    <p>Aktuell bietet keiner der getesteten Anbieter einen Bonus ohne Einzahlung an.</p>
+  )}
+  <p class="prose">
+    Ein Bonus ohne Einzahlung ist meist klein und hat oft eine Obergrenze für Gewinne. Lies vor der Aktivierung, wie
+    hoch der Umsatz ist und wie viel du höchstens auszahlen kannst.
+  </p>
+
+  <h2>Bonus Codes</h2>
+  {mitCode.length ? (
+    <ul class="liste">
+      {mitCode.map(({ c }) => (
+        <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: <code class="code">{c.data.bonusCode}</code></li>
+      ))}
+    </ul>
+  ) : (
+    <p>Bei den getesteten Anbietern brauchst du derzeit keinen Bonus Code: Der Willkommensbonus wird bei der Einzahlung automatisch angeboten.</p>
+  )}
+
+  <Notice18 />
+</Base>
+
+<style>
+  .bonus-table {
+    min-width: 44rem;
+  }
+  .wert.plus {
+    color: var(--felt);
+  }
+  .wert.minus {
+    color: var(--chip);
+  }
+  .hinweis {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    max-width: var(--measure);
+  }
+  .liste li {
+    margin-bottom: 0.4rem;
+  }
+  .code {
+    font-weight: 700;
+    background: var(--felt-soft);
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-s);
+  }
+</style>

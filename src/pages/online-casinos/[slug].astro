@@ -6,7 +6,7 @@ import OfferButton from '../../components/OfferButton.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url, absoluteUrl } from '../../lib/url';
 import { SITE } from '../../consts';
-import { getCasinos } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur } from '../../lib/casinos';
 
 export async function getStaticPaths() {
   const casinos = await getCasinos();
@@ -22,30 +22,51 @@ interface Props {
 }
 const { casino, weitere } = Astro.props;
 const c = casino.data;
-const { Content } = await render(casino);
+const { Content, headings } = await render(casino);
 const path = `/online-casinos/${casino.id}/`;
-const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
-const dateText = c.updated.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
+
+// „LevelUP Casino“, aber „Avocasino“ (kein doppeltes Casino)
+const voll = /casino/i.test(c.name) ? c.name : `${c.name} Casino`;
+const jahr = c.updated.getFullYear();
 const wagerLabel =
   c.wagerCash === 0 ? 'ohne Umsatz' : `${c.wagerCash}× ${c.wagerBase === 'deposit_bonus' ? 'Einzahlung + Bonus' : 'Bonus'}`;
+const wert = bonusWert(c);
 
-// Review-Schema: unsere Bewertung eines Anbieters (Organization)
-// Nur mit vergebener Note: ohne Bewertung kein Review-Markup
+// Title und Description: Hauptkeyword „<Name> Casino Erfahrungen“ vorne (siehe docs/semantik.md)
+const title = c.seoTitle ?? `${voll} Erfahrungen ${jahr}: Bonus & Auszahlung im Test`;
+const description = c.auszahlungstest
+  ? `${voll} Erfahrungen: ${c.bonus}, Umsatz ${wagerLabel}. Unsere Auszahlung per ${c.auszahlungstest.methode} dauerte ${c.auszahlungstest.dauer}.`
+  : `${voll} Erfahrungen: ${c.bonus}, Umsatz ${wagerLabel}, Lizenz und Auszahlung im Test. Mit Bonusrechner.`;
+
+// Inhaltsverzeichnis aus den H2 des Testtexts + feste Abschnitte
+const toc = [
+  { slug: 'ueberblick', text: 'Auf einen Blick' },
+  { slug: 'auszahlungstest', text: 'Unser Auszahlungstest' },
+  { slug: 'bonusrechner', text: 'Bonus nachrechnen' },
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
+  ...(c.faq.length ? [{ slug: 'fragen', text: 'Häufige Fragen' }] : []),
+  ...(c.aenderungen.length ? [{ slug: 'aenderungen', text: 'Änderungsprotokoll' }] : []),
+];
+
+// Review-Schema nur mit vergebener Note
 const reviewSchema = c.rating === null ? null : {
   '@type': 'Review',
   '@id': absoluteUrl(`${path}#review`, Astro.site),
-  name: `${c.name} Test`,
+  name: `${voll} Erfahrungen`,
   itemReviewed: { '@type': 'Organization', name: c.name },
   reviewRating: { '@type': 'Rating', ratingValue: c.rating, bestRating: 5, worstRating: 1 },
   author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/ueber-uns/', Astro.site) },
-  datePublished: c.updated.toISOString().slice(0, 10),
+  datePublished: iso(c.updated),
   inLanguage: 'de-DE',
 };
 ---
 
 <Base
-  title={`${c.name} Test: Bonus & Umsatz geprüft`}
-  description={`${c.name} im Test: ${c.bonus}, Mindesteinzahlung ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Was der Bonus wirklich kostet.`}
+  title={title}
+  description={description}
   crumbs={[
     { label: 'Online Casinos', href: '/online-casinos/' },
     { label: c.name, href: path },
@@ -54,13 +75,13 @@ const reviewSchema = c.rating === null ? null : {
   ogType="article"
   noindex={c.entwurf}
 >
-  {c.entwurf && <p class="draft-flag">Entwurf: nur lokal sichtbar. Diese Seite wird erst veröffentlicht, wenn <code>entwurf: false</code> gesetzt ist.</p>}
+  {c.entwurf && <p class="draft-flag">Entwurf: Dieser Test ist noch nicht fertig und für Suchmaschinen gesperrt. Mit <code>entwurf: true</code> wird er beim Einschalten der Indexierung automatisch ausgeblendet.</p>}
   <article>
     <header class="review-head">
       <div>
-        <h1>{c.name} im Test</h1>
+        <h1>{voll} Erfahrungen {jahr}</h1>
         <p class="lead">{c.summary}</p>
-        <p class="meta">Zuletzt geprüft am <time datetime={c.updated.toISOString().slice(0, 10)}>{dateText}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
+        <p class="meta">Zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
       </div>
       {c.rating === null ? (
         <div class="score pending" aria-label="Bewertung ausstehend">
@@ -74,22 +95,40 @@ const reviewSchema = c.rating === null ? null : {
       )}
     </header>
 
+    <nav class="toc" aria-label="Inhalt">
+      <p class="toc-head">Inhalt</p>
+      <ol>{toc.map((t) => <li><a href={`#${t.slug}`}>{t.text}</a></li>)}</ol>
+    </nav>
 
-    <h2>Die Bedingungen im Überblick</h2>
+    <h2 id="ueberblick">{c.name} auf einen Blick</h2>
     <div class="table-scroll facts">
       <table>
         <tbody>
           <tr><th scope="row">Willkommensbonus</th><td>{c.bonus}</td></tr>
+          <tr><th scope="row">Bonuswert (nachgerechnet)</th><td>{wert ? <strong class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{eur(wert.wert)}</strong> : '–'}</td></tr>
+          <tr><th scope="row">Bonus Code</th><td>{c.bonusCode ? <code class="code">{c.bonusCode}</code> : 'nicht nötig'}</td></tr>
+          <tr><th scope="row">Bonus ohne Einzahlung</th><td>{c.ohneEinzahlung ?? 'keiner'}</td></tr>
           <tr><th scope="row">Mindesteinzahlung</th><td>{eur(c.minDeposit)}</td></tr>
           <tr><th scope="row">Umsatz Bonusgeld</th><td>{wagerLabel}</td></tr>
           <tr><th scope="row">Umsatz Freispiele</th><td>{c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : 'keine Freispiele'}</td></tr>
-          <tr><th scope="row">Lizenz</th><td>{c.license}</td></tr>
-          <tr><th scope="row">Betreiber</th><td>{c.betreiber}</td></tr>
           <tr><th scope="row">Auszahlungsdauer (gemessen)</th><td>{c.auszahlungsdauer}</td></tr>
           <tr><th scope="row">Zahlungsmethoden</th><td>{c.zahlungsmethoden.join(', ') || '–'}</td></tr>
+          <tr><th scope="row">Spiele</th><td>{c.spieleAnzahl ? `über ${c.spieleAnzahl.toLocaleString('de-DE')}` : '–'}</td></tr>
+          <tr><th scope="row">Live Casino</th><td>{jaNein(c.liveCasino)}</td></tr>
+          <tr><th scope="row">Mobil</th><td>{c.mobil ?? '–'}</td></tr>
+          <tr><th scope="row">Support auf Deutsch</th><td>{jaNein(c.supportDeutsch)}</td></tr>
+          <tr><th scope="row">Lizenz</th><td>{c.license}</td></tr>
+          <tr><th scope="row">Betreiber</th><td>{c.betreiber}</td></tr>
         </tbody>
       </table>
     </div>
+    {wert && (
+      <p class="wert-hinweis">
+        Bonuswert: Bei {eur(wert.einzahlung)} Einzahlung bekommst du {eur(wert.bonus)} Bonus und musst {eur(wert.umsatz)} umsetzen.
+        Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt {eur(wert.verlust)} verloren.
+        <a href={url('/casino-bonus/')}>Alle Boni im Vergleich</a>
+      </p>
+    )}
     {!c.gglLizenz && (
       <p class="ggl-flag">
         {c.name} steht nicht in der Whitelist der Gemeinsamen Glücksspielbehörde der Länder (GGL) und hat damit
@@ -98,15 +137,6 @@ const reviewSchema = c.rating === null ? null : {
       </p>
     )}
     <p class="cta"><OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} /></p>
-
-    <WagerCalculator
-      heading={`Bonus von ${c.name} nachrechnen`}
-      deposit={Math.max(c.minDeposit, Math.round(c.bonusMax / Math.max(c.bonusPercent / 100, 0.01)))}
-      percent={c.bonusPercent}
-      max={c.bonusMax}
-      wager={c.wagerCash}
-      base={c.wagerBase}
-    />
 
     <div class="proscons">
       <section>
@@ -119,10 +149,62 @@ const reviewSchema = c.rating === null ? null : {
       </section>
     </div>
 
+    <section class="testprotokoll" aria-labelledby="auszahlungstest">
+      <h2 id="auszahlungstest">Unser Auszahlungstest</h2>
+      {c.auszahlungstest ? (
+        <dl>
+          <div><dt>Datum</dt><dd><time datetime={iso(c.auszahlungstest.datum)}>{datum(c.auszahlungstest.datum)}</time></dd></div>
+          <div><dt>Methode</dt><dd>{c.auszahlungstest.methode}</dd></div>
+          <div><dt>Betrag</dt><dd>{eur(c.auszahlungstest.betrag)}</dd></div>
+          <div><dt>Dauer bis Zahlungseingang</dt><dd>{c.auszahlungstest.dauer}</dd></div>
+        </dl>
+      ) : (
+        <p>Der Auszahlungstest für {c.name} läuft noch. Wir tragen das Ergebnis hier ein, sobald das Geld angekommen ist.</p>
+      )}
+      {c.auszahlungstest?.notiz && <p>{c.auszahlungstest.notiz}</p>}
+    </section>
+
+    <div id="bonusrechner" class="rechner-wrap">
+      <WagerCalculator
+        heading={`${c.name} Bonus nachrechnen`}
+        deposit={Math.max(c.minDeposit, Math.round(c.bonusMax / Math.max(c.bonusPercent / 100, 0.01)))}
+        percent={c.bonusPercent}
+        max={c.bonusMax}
+        wager={c.wagerCash}
+        base={c.wagerBase}
+        id={`rechner-${casino.id}`}
+      />
+    </div>
+
     <div class="prose">
       <Content />
+
+      {c.faq.length > 0 && (
+        <section class="faq" aria-labelledby="fragen">
+          <h2 id="fragen">Häufige Fragen zu {voll}</h2>
+          {c.faq.map((f) => (
+            <details>
+              <summary>{f.frage}</summary>
+              <p>{f.antwort}</p>
+            </details>
+          ))}
+        </section>
+      )}
+
+      {c.aenderungen.length > 0 && (
+        <section class="aenderungen" aria-labelledby="aenderungen">
+          <h2 id="aenderungen">Änderungsprotokoll</h2>
+          <ul>
+            {[...c.aenderungen].sort((a, b) => b.datum.valueOf() - a.datum.valueOf()).map((a) => (
+              <li><time datetime={iso(a.datum)}>{datum(a.datum)}</time>: {a.text}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <p>
         Wie wir zu unserer Bewertung kommen, erklärt die <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
+        Mehrere Anbieter nebeneinander siehst du im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.
       </p>
       <Notice18 />
     </div>
@@ -130,10 +212,10 @@ const reviewSchema = c.rating === null ? null : {
 
   {weitere.length > 0 && (
     <aside class="weitere" aria-labelledby="weitere-tests">
-      <h2 id="weitere-tests">Weitere Testberichte</h2>
+      <h2 id="weitere-tests">Alternativen zu {c.name}</h2>
       <ul>
         {weitere.map((w) => (
-          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} im Test</a> <span>{w.data.bonus}</span></li>
+          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Erfahrungen</a> <span>{w.data.bonus}</span></li>
         ))}
       </ul>
     </aside>
@@ -141,6 +223,89 @@ const reviewSchema = c.rating === null ? null : {
 </Base>
 
 <style>
+  .rechner-wrap {
+    margin-bottom: var(--space-4);
+  }
+  .toc {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: var(--space-2);
+    margin-block: var(--space-3);
+    max-width: 44rem;
+    background: var(--surface);
+  }
+  .toc-head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    columns: 2 14rem;
+    column-gap: var(--space-3);
+  }
+  .toc li {
+    margin-bottom: 0.25rem;
+    break-inside: avoid;
+  }
+  .wert.plus {
+    color: var(--felt);
+  }
+  .wert.minus {
+    color: var(--chip);
+  }
+  .code {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    background: var(--felt-soft);
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-s);
+  }
+  .wert-hinweis {
+    max-width: 44rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .testprotokoll {
+    border: 2px solid var(--felt);
+    border-radius: var(--radius-l);
+    padding: var(--space-2) var(--space-3);
+    margin-block: var(--space-4);
+    max-width: 44rem;
+  }
+  .testprotokoll h2 {
+    margin-top: 0;
+    font-size: var(--step-2);
+  }
+  .testprotokoll dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .testprotokoll dt {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .testprotokoll dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.75rem;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .faq details p {
+    margin: 0.5rem 0 0;
+  }
+  .aenderungen li {
+    margin-bottom: 0.35rem;
+  }
   .review-head {
     display: flex;
     gap: var(--space-3);

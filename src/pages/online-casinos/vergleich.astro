@@ -1,0 +1,131 @@
+---
+// Ein Vergleichswerkzeug statt 45 dünner „X vs Y“-Seiten.
+// Ohne JavaScript ist die vollständige Tabelle sichtbar, mit JavaScript blendet die Auswahl Spalten aus.
+import Base from '../../layouts/Base.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url } from '../../lib/url';
+import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+
+const casinos = await getCasinos();
+const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
+const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] = [
+  { label: 'Bewertung', value: (c) => (c.data.rating === null ? 'in Prüfung' : `${c.data.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5`) },
+  { label: 'Willkommensbonus', value: (c) => c.data.bonus },
+  { label: 'Bonuswert', value: (c) => { const w = bonusWert(c.data); return w ? eur(w.wert) : '–'; } },
+  { label: 'Umsatz', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}× ${c.data.wagerBase === 'deposit_bonus' ? 'Einz. + Bonus' : 'Bonus'}`) },
+  { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? 'keiner' },
+  { label: 'Mindesteinzahlung', value: (c) => eur(c.data.minDeposit) },
+  { label: 'Auszahlungsdauer (gemessen)', value: (c) => c.data.auszahlungsdauer },
+  { label: 'Zahlungsmethoden', value: (c) => c.data.zahlungsmethoden.join(', ') || '–' },
+  { label: 'Spiele', value: (c) => (c.data.spieleAnzahl ? `über ${c.data.spieleAnzahl.toLocaleString('de-DE')}` : '–') },
+  { label: 'Live Casino', value: (c) => jaNein(c.data.liveCasino) },
+  { label: 'Mobil', value: (c) => c.data.mobil ?? '–' },
+  { label: 'Support auf Deutsch', value: (c) => jaNein(c.data.supportDeutsch) },
+  { label: 'Lizenz', value: (c) => c.data.license },
+];
+---
+
+<Base
+  title="Online Casinos vergleichen: bis zu 3 Anbieter nebeneinander"
+  description="Wähle bis zu drei Online Casinos und vergleiche Bonuswert, Umsatz, Auszahlungsdauer, Zahlungsmethoden und Lizenz direkt nebeneinander."
+  crumbs={[
+    { label: 'Online Casinos', href: '/online-casinos/' },
+    { label: 'Vergleich', href: '/online-casinos/vergleich/' },
+  ]}
+>
+  <h1>Online Casinos vergleichen</h1>
+  <p class="lead">Wähle bis zu drei Anbieter. Die Tabelle zeigt sie direkt nebeneinander.</p>
+
+  <fieldset class="auswahl" data-auswahl hidden>
+    <legend>Anbieter auswählen (max. 3)</legend>
+    {casinos.map((c, i) => (
+      <label><input type="checkbox" value={c.id} checked={i < 3} /> {c.data.name}</label>
+    ))}
+  </fieldset>
+
+  <div class="table-scroll">
+    <table class="vergleich">
+      <thead>
+        <tr>
+          <th scope="col">Kriterium</th>
+          {casinos.map((c) => (
+            <th scope="col" data-col={c.id}><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            {casinos.map((c) => <td data-col={c.id}>{r.value(c)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="hinweis">
+    Bonuswert: Bonus minus erwarteter Verlust beim Umsetzen bei 96 % Auszahlungsquote. Alle Boni sortiert nach Wert
+    findest du im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
+  </p>
+  <Notice18 />
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLFieldSetElement>('[data-auswahl]');
+  if (box) {
+    box.hidden = false;
+    const inputs = [...box.querySelectorAll<HTMLInputElement>('input')];
+    const update = () => {
+      const gewaehlt = inputs.filter((i) => i.checked).map((i) => i.value);
+      // Höchstens drei: weitere Kästchen sperren, bis eins abgewählt wird
+      inputs.forEach((i) => (i.disabled = !i.checked && gewaehlt.length >= 3));
+      document.querySelectorAll<HTMLElement>('.vergleich [data-col]').forEach((el) => {
+        el.hidden = !gewaehlt.includes(el.dataset.col!);
+      });
+    };
+    inputs.forEach((i) => i.addEventListener('change', update));
+    update();
+  }
+</script>
+
+<style>
+  .auswahl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: var(--space-2);
+    margin-block: var(--space-3);
+  }
+  .auswahl[hidden] {
+    display: none;
+  }
+  .auswahl legend {
+    font-weight: 700;
+    padding-inline: 0.4rem;
+  }
+  .auswahl label {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    cursor: pointer;
+  }
+  .vergleich tbody th {
+    font-weight: 400;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .vergleich thead th a {
+    font-family: var(--font-display);
+  }
+  .vergleich [hidden] {
+    display: none;
+  }
+  .hinweis {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    max-width: var(--measure);
+  }
+</style>

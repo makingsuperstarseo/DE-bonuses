@@ -55,3 +55,22 @@
 На странице появится кнопка «Zu … (Werbung)», а сайт создаст переадресацию `/go/<бренд>/`.
 
 Ссылки ведут через `/go/<бренд>` и помечены `rel="sponsored"`: так Google требует размечать партнёрские ссылки.
+
+## Исследование и план
+
+Анализ конкурентов, семантическое ядро и план работ лежат в папке `docs/`:
+`plan.md`, `konkurenten.md`, `semantik.md`.
+
+## Что ещё есть в обзоре (поля в шапке файла)
+
+| Поле | Что показывает |
+|------|----------------|
+| `bonusCode`, `ohneEinzahlung` | строки в «Auf einen Blick», списки на `/casino-bonus/` |
+| `auszahlungstest` | блок «Unser Auszahlungstest»: дата, метод, сумма, время |
+| `faq` | блок «Häufige Fragen» внизу обзора |
+| `aenderungen` | «Änderungsprotokoll»: что и когда изменилось |
+| `zahlungsmethoden` | страницы `/zahlungsmethoden/<метод>/` (от 2 казино с этим методом) |
+| `spieleAnzahl`, `liveCasino`, `mobil`, `supportDeutsch` | строки таблицы и инструмент сравнения |
+| `seoTitle` | свой title вместо автоматического |
+
+«Bonuswert» (реальная стоимость бонуса) считается автоматически из цифр бонуса.

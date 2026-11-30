@@ -1,12 +1,13 @@
 ---
 name: "Goldspin"
-# Пока true — страница видна только локально (npm run dev) и не попадает на сайт.
+# Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
+seoTitle: null            # Свой title (до 65 знаков). null = «Goldspin Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
 
-# Бонус — цифры нужны калькулятору вейджера на странице
+# ── Бонус (цифры нужны калькулятору и рейтингу «Bonuswert») ──
 bonus: "TODO: например 100 % bis zu 500 € + 200 Freispiele"
 bonusPercent: 0           # например 100
 bonusMax: 0               # максимальная сумма бонуса в €, например 500
@@ -15,47 +16,93 @@ minDeposit: 0             # минимальный депозит в €
 wagerCash: 0              # вейджер на бонус, например 40
 wagerFs: null             # вейджер на выигрыш с фриспинов, например 40
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
+bonusCode: null           # например "WELCOME100"; null = код не нужен
+ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
 
+# ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
 betreiber: "TODO: юрлицо-оператор"
-auszahlungsdauer: "TODO: измерь сам, например 14 Stunden"
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"]
+spieleAnzahl: null        # например 4000
+liveCasino: null          # true / false
+mobil: null               # например "Browser, keine App" или "App für Android"
+supportDeutsch: null      # true / false
+zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+
+# ── Твой тест вывода (главное доказательство для Google и читателя) ──
+auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungstest: null
+# auszahlungstest:
+#   datum: 2026-12-05
+#   methode: "Skrill"
+#   betrag: 50
+#   dauer: "14 Stunden"
+#   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
+
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения: главный итог теста"
+summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
 pros:
   - "TODO: конкретный плюс, который ты проверил сам"
 cons:
   - "TODO: честный минус"
+
+# ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
+faq:
+  - frage: "Ist Goldspin Casino seriös?"
+    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
+  - frage: "Wie lange dauert die Auszahlung bei Goldspin Casino?"
+    antwort: "TODO: время из твоего теста и от чего оно зависит."
+  - frage: "Gibt es einen Goldspin Bonus ohne Einzahlung?"
+    antwort: "TODO"
+  - frage: "Brauche ich einen Goldspin Bonus Code?"
+    antwort: "TODO"
+  - frage: "Gibt es eine Goldspin App?"
+    antwort: "TODO"
+  - frage: "Wie kann ich mein Goldspin Konto schließen oder ein Limit setzen?"
+    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+
+# ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
+aenderungen: []
+# aenderungen:
+#   - datum: 2026-12-05
+#     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Кому подходит Goldspin и в чём главный минус.]
+[TODO: вводный абзац 2–3 предложения на немецком. Используй «Goldspin Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
 
-## Lizenz und Sicherheit
+## Ist Goldspin seriös? Lizenz und Sicherheit
 
-[TODO: кто оператор, какая лицензия, как её проверить. Верификация: какие документы запросили и сколько заняла проверка.]
+[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Goldspin seriös», «Goldspin Lizenz», «Goldspin Betrug».]
 
-## Bonus und Umsatzbedingungen
+## Goldspin Bonus: Willkommensangebot und Bonus Code
 
-[TODO: разбери условия бонуса: срок, максимальная ставка, вклад игр. Калькулятор на странице уже посчитает оборот по цифрам из шапки. Сошлись на гайд /ratgeber/bonusbedingungen/.]
+[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
 
-## Ein- und Auszahlung im Test
+## Auszahlung bei Goldspin: unser Test
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Главный раздел: только твои цифры и скриншоты.]
+[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Запросы: «Goldspin Auszahlung», «Goldspin Auszahlungsdauer».]
 
-## Spielangebot
+## Registrierung, Login und Verifizierung
 
-[TODO: число игр, провайдеры, живое казино, демо-режим. Можно сослаться на /spiele/spielautomaten/.]
+[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+
+## Spiele und Anbieter
+
+[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+
+## Goldspin App und mobile Nutzung
+
+[TODO: есть ли приложение или только браузер, как работает на телефоне.]
 
 ## Kundendienst
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли поддержка на немецком.]
+[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
 
-## Spielerschutz
+## Spielerschutz: Limits und Selbstsperre
 
-[TODO: какие лимиты и самоисключение есть в аккаунте и как их включить.]
+[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
 
-## Unser Fazit
+## Unser Fazit zu Goldspin Casino
 
 [TODO: итог в 3–4 предложениях и обоснование оценки.]
