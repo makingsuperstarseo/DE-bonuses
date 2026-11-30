@@ -45,10 +45,35 @@ const casinos = defineCollection({
         methode: z.string(),
         betrag: z.number(),
         dauer: z.string(),
+        // Gemessene Dauer in Stunden, für die Rangliste „Schnelle Auszahlung“
+        stunden: z.number().min(0),
         notiz: z.string().optional(),
+        // Link zum Video des Tests (z. B. YouTube)
+        videoUrl: z.string().url().optional(),
       })
       .nullable()
       .default(null),
+    gegruendet: z.number().int().min(1990).max(2100).nullable().default(null),
+    // z. B. „4.000 € pro Woche“
+    maxAuszahlung: z.string().nullable().default(null),
+    cashback: z.string().nullable().default(null),
+    vip: z.string().nullable().default(null),
+    // Reload-Boni, Freispiele für Bestandskunden
+    bestandskunden: z.string().nullable().default(null),
+    turniere: z.boolean().nullable().default(null),
+    sportwetten: z.boolean().nullable().default(null),
+    // Optionale Tabelle je Zahlungsmethode
+    zahlungsdetails: z
+      .array(
+        z.object({
+          methode: z.string(),
+          einzahlungMin: z.number().nullable().default(null),
+          auszahlungMax: z.string().nullable().default(null),
+          dauer: z.string().nullable().default(null),
+          gebuehr: z.string().nullable().default(null),
+        }),
+      )
+      .default([]),
     // Häufige Fragen: sichtbar am Ende des Tests
     faq: z.array(z.object({ frage: z.string(), antwort: z.string() })).default([]),
     // Änderungsprotokoll: was sich an Bedingungen oder Bewertung geändert hat

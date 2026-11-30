@@ -6,21 +6,29 @@ import OfferButton from '../../components/OfferButton.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url, absoluteUrl } from '../../lib/url';
 import { SITE } from '../../consts';
-import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, schwesterCasinos } from '../../lib/casinos';
 
 export async function getStaticPaths() {
   const casinos = await getCasinos();
   return casinos.map((casino) => ({
     params: { slug: casino.id },
-    props: { casino, weitere: casinos.filter((x) => x.id !== casino.id).slice(0, 3) },
+    props: {
+      casino,
+      schwestern: schwesterCasinos(casino, casinos),
+      // Alternativen ohne Schwester-Casinos, damit nichts doppelt steht
+      weitere: casinos
+        .filter((x) => x.id !== casino.id && !schwesterCasinos(casino, casinos).some((s) => s.id === x.id))
+        .slice(0, 3),
+    },
   }));
 }
 
 interface Props {
   casino: CollectionEntry<'casinos'>;
   weitere: CollectionEntry<'casinos'>[];
+  schwestern: CollectionEntry<'casinos'>[];
 }
-const { casino, weitere } = Astro.props;
+const { casino, weitere, schwestern } = Astro.props;
 const c = casino.data;
 const { Content, headings } = await render(casino);
 const path = `/online-casinos/${casino.id}/`;
@@ -45,6 +53,7 @@ const description = c.auszahlungstest
 const toc = [
   { slug: 'ueberblick', text: 'Auf einen Blick' },
   { slug: 'auszahlungstest', text: 'Unser Auszahlungstest' },
+  ...(c.zahlungsdetails.length ? [{ slug: 'zahlungen', text: 'Ein- und Auszahlung je Methode' }] : []),
   { slug: 'bonusrechner', text: 'Bonus nachrechnen' },
   ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
   ...(c.faq.length ? [{ slug: 'fragen', text: 'Häufige Fragen' }] : []),
@@ -112,13 +121,20 @@ const reviewSchema = c.rating === null ? null : {
           <tr><th scope="row">Umsatz Bonusgeld</th><td>{wagerLabel}</td></tr>
           <tr><th scope="row">Umsatz Freispiele</th><td>{c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : 'keine Freispiele'}</td></tr>
           <tr><th scope="row">Auszahlungsdauer (gemessen)</th><td>{c.auszahlungsdauer}</td></tr>
+          <tr><th scope="row">Auszahlungslimit</th><td>{c.maxAuszahlung ?? '–'}</td></tr>
           <tr><th scope="row">Zahlungsmethoden</th><td>{c.zahlungsmethoden.join(', ') || '–'}</td></tr>
           <tr><th scope="row">Spiele</th><td>{c.spieleAnzahl ? `über ${c.spieleAnzahl.toLocaleString('de-DE')}` : '–'}</td></tr>
           <tr><th scope="row">Live Casino</th><td>{jaNein(c.liveCasino)}</td></tr>
           <tr><th scope="row">Mobil</th><td>{c.mobil ?? '–'}</td></tr>
           <tr><th scope="row">Support auf Deutsch</th><td>{jaNein(c.supportDeutsch)}</td></tr>
+          <tr><th scope="row">Cashback</th><td>{c.cashback ?? 'keins'}</td></tr>
+          <tr><th scope="row">VIP-Programm</th><td>{c.vip ?? '–'}</td></tr>
+          <tr><th scope="row">Angebote für Bestandskunden</th><td>{c.bestandskunden ?? '–'}</td></tr>
+          <tr><th scope="row">Turniere</th><td>{jaNein(c.turniere)}</td></tr>
+          <tr><th scope="row">Sportwetten</th><td>{jaNein(c.sportwetten)}</td></tr>
           <tr><th scope="row">Lizenz</th><td>{c.license}</td></tr>
           <tr><th scope="row">Betreiber</th><td>{c.betreiber}</td></tr>
+          <tr><th scope="row">Gegründet</th><td>{c.gegruendet ?? '–'}</td></tr>
         </tbody>
       </table>
     </div>
@@ -162,7 +178,35 @@ const reviewSchema = c.rating === null ? null : {
         <p>Der Auszahlungstest für {c.name} läuft noch. Wir tragen das Ergebnis hier ein, sobald das Geld angekommen ist.</p>
       )}
       {c.auszahlungstest?.notiz && <p>{c.auszahlungstest.notiz}</p>}
+      {c.auszahlungstest?.videoUrl && (
+        <p><a href={c.auszahlungstest.videoUrl} rel="noopener" target="_blank">Video des Auszahlungstests ansehen</a></p>
+      )}
+      <p class="small-link"><a href={url('/schnelle-auszahlung/')}>Alle Casinos nach gemessener Auszahlungsdauer</a></p>
     </section>
+
+    {c.zahlungsdetails.length > 0 && (
+      <section aria-labelledby="zahlungen">
+        <h2 id="zahlungen">Ein- und Auszahlung bei {c.name} je Methode</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Methode</th><th scope="col">Mindesteinzahlung</th><th scope="col">Max. Auszahlung</th><th scope="col">Dauer</th><th scope="col">Gebühr</th></tr>
+            </thead>
+            <tbody>
+              {c.zahlungsdetails.map((z) => (
+                <tr>
+                  <th scope="row">{z.methode}</th>
+                  <td>{z.einzahlungMin !== null ? eur(z.einzahlungMin) : '–'}</td>
+                  <td>{z.auszahlungMax ?? '–'}</td>
+                  <td>{z.dauer ?? '–'}</td>
+                  <td>{z.gebuehr ?? '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
 
     <div id="bonusrechner" class="rechner-wrap">
       <WagerCalculator
@@ -210,6 +254,18 @@ const reviewSchema = c.rating === null ? null : {
     </div>
   </article>
 
+  {schwestern.length > 0 && (
+    <aside class="weitere" aria-labelledby="schwestern">
+      <h2 id="schwestern">Weitere Casinos von {c.betreiber}</h2>
+      <p>Diese Casinos gehören zum selben Betreiber und teilen oft Bonusregeln, Zahlungswege und Support.</p>
+      <ul>
+        {schwestern.map((w) => (
+          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Erfahrungen</a> <span>{w.data.bonus}</span></li>
+        ))}
+      </ul>
+    </aside>
+  )}
+
   {weitere.length > 0 && (
     <aside class="weitere" aria-labelledby="weitere-tests">
       <h2 id="weitere-tests">Alternativen zu {c.name}</h2>
@@ -223,6 +279,10 @@ const reviewSchema = c.rating === null ? null : {
 </Base>
 
 <style>
+  .small-link {
+    font-size: var(--step--1);
+    margin-bottom: 0;
+  }
   .rechner-wrap {
     margin-bottom: var(--space-4);
   }

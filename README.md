@@ -72,5 +72,11 @@
 | `zahlungsmethoden` | страницы `/zahlungsmethoden/<метод>/` (от 2 казино с этим методом) |
 | `spieleAnzahl`, `liveCasino`, `mobil`, `supportDeutsch` | строки таблицы и инструмент сравнения |
 | `seoTitle` | свой title вместо автоматического |
+| `auszahlungstest.stunden` | место в рейтинге `/schnelle-auszahlung/` |
+| `auszahlungstest.videoUrl` | ссылка «Video des Auszahlungstests ansehen» |
+| `zahlungsdetails` | таблица по каждому способу оплаты (мин. депозит, макс. вывод, срок, комиссия) |
+| `maxAuszahlung`, `cashback`, `vip`, `bestandskunden`, `turniere`, `sportwetten` | строки таблицы, сравнение, раздел на `/casino-bonus/` |
+| `gegruendet` | страница `/neue-online-casinos/` (казино моложе 2 лет) |
+| `betreiber` | блок «Weitere Casinos von …» у брендов одного оператора |
 
 «Bonuswert» (реальная стоимость бонуса) считается автоматически из цифр бонуса.

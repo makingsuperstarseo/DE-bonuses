@@ -57,3 +57,13 @@ export async function getZahlungsmethoden() {
     .filter((m) => m.casinos.length >= MIN_ANBIETER)
     .sort((a, b) => b.casinos.length - a.casinos.length);
 }
+
+// „Schwester-Casinos“: gleicher Betreiber. Vergleich ohne Groß-/Kleinschreibung und Rechtsform-Kürzel.
+const betreiberKey = (b: string) =>
+  b.toLowerCase().replace(/\b(n\.?\s?v\.?|ltd\.?|limited|b\.?\s?v\.?|gmbh|s\.?r\.?l\.?)\b/g, '').replace(/[^a-z0-9]/g, '');
+
+export function schwesterCasinos<T extends { id: string; data: { betreiber: string } }>(c: T, alle: T[]) {
+  const key = betreiberKey(c.data.betreiber);
+  if (!key || /todo/.test(key)) return [];
+  return alle.filter((x) => x.id !== c.id && betreiberKey(x.data.betreiber) === key);
+}

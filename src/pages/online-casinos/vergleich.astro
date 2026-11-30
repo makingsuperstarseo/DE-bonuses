@@ -16,12 +16,18 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
   { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? 'keiner' },
   { label: 'Mindesteinzahlung', value: (c) => eur(c.data.minDeposit) },
   { label: 'Auszahlungsdauer (gemessen)', value: (c) => c.data.auszahlungsdauer },
+  { label: 'Auszahlungslimit', value: (c) => c.data.maxAuszahlung ?? '–' },
+  { label: 'Cashback', value: (c) => c.data.cashback ?? 'keins' },
+  { label: 'VIP-Programm', value: (c) => c.data.vip ?? '–' },
+  { label: 'Turniere', value: (c) => jaNein(c.data.turniere) },
+  { label: 'Sportwetten', value: (c) => jaNein(c.data.sportwetten) },
   { label: 'Zahlungsmethoden', value: (c) => c.data.zahlungsmethoden.join(', ') || '–' },
   { label: 'Spiele', value: (c) => (c.data.spieleAnzahl ? `über ${c.data.spieleAnzahl.toLocaleString('de-DE')}` : '–') },
   { label: 'Live Casino', value: (c) => jaNein(c.data.liveCasino) },
   { label: 'Mobil', value: (c) => c.data.mobil ?? '–' },
   { label: 'Support auf Deutsch', value: (c) => jaNein(c.data.supportDeutsch) },
   { label: 'Lizenz', value: (c) => c.data.license },
+  { label: 'Gegründet', value: (c) => (c.data.gegruendet ? String(c.data.gegruendet) : '–') },
 ];
 ---
 

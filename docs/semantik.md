@@ -70,3 +70,35 @@
 | casino ohne lugas · ohne limit · ohne 1 euro limit · ohne 5 sekunden regel | Обход механизмов защиты игроков |
 | casino ohne verifizierung | Тот же мотив. Вместо этого гайд о том, как проходит верификация |
 | {бренд} gratis geld hack · bonus trick | Мусорный трафик, вред репутации |
+
+---
+
+# Проход 2 (30.11.2026): новые кластеры
+
+## 5. Новые брендовые модификаторы (всё на ту же страницу обзора)
+
+| Кластер | Запросы (шаблон) | Где на странице | Приоритет |
+|---------|------------------|-----------------|:---:|
+| Лимиты вывода | {бренд} auszahlungslimit · {бренд} maximale auszahlung · {бренд} mindesteinzahlung | таблица + таблица способов оплаты | 2 |
+| Способ оплаты | {бренд} paypal · {бренд} bitcoin · {бренд} paysafecard · {бренд} skrill | таблица способов оплаты | 2 |
+| Постоянные игроки | {бренд} cashback · {бренд} vip · {бренд} treueprogramm · {бренд} bonus bestandskunden · {бренд} reload bonus | H2 «VIP, Cashback und Bestandskunden» | 2 |
+| Турниры | {бренд} turniere · {бренд} freispiele heute | таблица + тот же H2 | 3 |
+| Спорт | {бренд} sportwetten | таблица (есть/нет) | 3 |
+| Сестринские сайты | {бренд} schwester casinos · casinos wie {бренд} | блок «Weitere Casinos von <оператор>» | 2 |
+| Свежесть | {бренд} test 2026 · {бренд} erfahrungen 2026 | год в title и H1 (уже есть) | 1 |
+
+## 6. Новые хабы
+
+| Страница | Главные запросы | Дополнительные |
+|----------|-----------------|----------------|
+| `/schnelle-auszahlung/` | casino mit schneller auszahlung · online casino sofort auszahlung | casino auszahlung dauer · schnellste auszahlung casino |
+| `/neue-online-casinos/` | neue online casinos · neue casinos 2026 | neue casino seiten |
+| `/casino-bonus/` (дополнен) | casino cashback · casino bonus bestandskunden · casino vip programm | reload bonus casino |
+| `/ratgeber/glossar/` | casino begriffe · wager bedeutung · freispiele bedeutung · cashback casino erklärt | rtp bedeutung · volatilität bedeutung |
+
+## 7. Дополнительно исключено
+
+| Запросы | Почему |
+|---------|--------|
+| {бренд} apk download | Нельзя гарантировать, что файл настоящий. Описываем только, есть ли официальное приложение |
+| casino sofort auszahlung ohne verifizierung | Обход проверки личности |

@@ -2,13 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getZahlungsmethoden, eur } from '../../lib/casinos';
+import { getZahlungsmethoden, eur, methodenSlug } from '../../lib/casinos';
 
 export async function getStaticPaths() {
   const methoden = await getZahlungsmethoden();
   return methoden.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 }
 const { m } = Astro.props;
+// Detailangaben je Methode, falls im Testbericht eingetragen
+const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z) => methodenSlug(z.methode) === m.slug);
 ---
 
 <Base
@@ -27,15 +29,16 @@ const { m } = Astro.props;
   <div class="table-scroll">
     <table>
       <thead>
-        <tr><th scope="col">Anbieter</th><th scope="col">Mindesteinzahlung</th><th scope="col">Auszahlungsdauer (gemessen)</th><th scope="col">Willkommensbonus</th></tr>
+        <tr><th scope="col">Anbieter</th><th scope="col">Mindesteinzahlung</th><th scope="col">Max. Auszahlung</th><th scope="col">Auszahlungsdauer</th><th scope="col">Gebühr</th></tr>
       </thead>
       <tbody>
         {m.casinos.map((c) => (
           <tr>
             <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
-            <td>{eur(c.data.minDeposit)}</td>
-            <td>{c.data.auszahlungstest?.methode === m.name ? c.data.auszahlungstest.dauer : c.data.auszahlungsdauer}</td>
-            <td>{c.data.bonus}</td>
+            <td>{detail(c)?.einzahlungMin != null ? eur(detail(c)!.einzahlungMin!) : eur(c.data.minDeposit)}</td>
+            <td>{detail(c)?.auszahlungMax ?? c.data.maxAuszahlung ?? '–'}</td>
+            <td>{c.data.auszahlungstest?.methode === m.name ? `${c.data.auszahlungstest.dauer} (gemessen)` : (detail(c)?.dauer ?? c.data.auszahlungsdauer)}</td>
+            <td>{detail(c)?.gebuehr ?? '–'}</td>
           </tr>
         ))}
       </tbody>

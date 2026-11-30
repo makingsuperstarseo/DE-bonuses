@@ -10,6 +10,7 @@ const casinos = (await getCasinos())
   .sort((a, b) => (b.w?.wert ?? -Infinity) - (a.w?.wert ?? -Infinity));
 const ohneEinzahlung = casinos.filter(({ c }) => c.data.ohneEinzahlung);
 const mitCode = casinos.filter(({ c }) => c.data.bonusCode);
+const treue = casinos.filter(({ c }) => c.data.cashback || c.data.vip || c.data.bestandskunden);
 const jahr = new Date().getFullYear();
 ---
 
@@ -81,6 +82,31 @@ const jahr = new Date().getFullYear();
   ) : (
     <p>Bei den getesteten Anbietern brauchst du derzeit keinen Bonus Code: Der Willkommensbonus wird bei der Einzahlung automatisch angeboten.</p>
   )}
+
+  <h2>Cashback, VIP und Bonus für Bestandskunden</h2>
+  {treue.length ? (
+    <div class="table-scroll">
+      <table class="bonus-table">
+        <thead><tr><th scope="col">Anbieter</th><th scope="col">Cashback</th><th scope="col">VIP-Programm</th><th scope="col">Bestandskunden</th></tr></thead>
+        <tbody>
+          {treue.map(({ c }) => (
+            <tr>
+              <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+              <td>{c.data.cashback ?? '–'}</td>
+              <td>{c.data.vip ?? '–'}</td>
+              <td>{c.data.bestandskunden ?? '–'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p>Die Übersicht der Angebote für Bestandskunden erscheint, sobald die Testberichte ausgefüllt sind.</p>
+  )}
+  <p class="prose">
+    Cashback erstattet einen Teil deiner Verluste, meist wöchentlich. Achte darauf, ob es als Echtgeld oder als Bonus
+    mit eigenem Umsatz gutgeschrieben wird: Nur Echtgeld-Cashback ist sofort auszahlbar.
+  </p>
 
   <Notice18 />
 </Base>

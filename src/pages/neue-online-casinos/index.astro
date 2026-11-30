@@ -1,0 +1,59 @@
+---
+// Casinos, die in den letzten zwei Jahren gegründet wurden (Feld gegruendet).
+import Base from '../../layouts/Base.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url } from '../../lib/url';
+import { getCasinos, formatRating } from '../../lib/casinos';
+
+const jahr = new Date().getFullYear();
+const neu = (await getCasinos())
+  .filter((c) => c.data.gegruendet !== null && c.data.gegruendet >= jahr - 2)
+  .sort((a, b) => b.data.gegruendet! - a.data.gegruendet!);
+---
+
+<Base
+  title={`Neue Online Casinos ${jahr}: junge Anbieter im Test`}
+  description={`Online Casinos, die seit ${jahr - 2} gestartet sind, im Test: Bonus, Lizenz und gemessene Auszahlung. Worauf du bei neuen Anbietern achten solltest.`}
+  crumbs={[{ label: 'Neue Online Casinos', href: '/neue-online-casinos/' }]}
+  noindex={neu.length === 0}
+>
+  <h1>Neue Online Casinos</h1>
+  <p class="lead">Anbieter, die seit {jahr - 2} gestartet sind, mit unserem Testurteil.</p>
+
+  {neu.length ? (
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col">Bewertung</th></tr></thead>
+        <tbody>
+          {neu.map((c) => (
+            <tr>
+              <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+              <td>{c.data.gegruendet}</td>
+              <td>{c.data.bonus}</td>
+              <td>{formatRating(c.data.rating)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p>Sobald wir neu gegründete Anbieter getestet haben, erscheinen sie hier.</p>
+  )}
+
+  <div class="prose mehr">
+    <h2>Worauf du bei neuen Casinos achten solltest</h2>
+    <p>
+      Neue Anbieter locken oft mit großen Boni, haben aber noch keine lange Auszahlungshistorie. Prüfe deshalb die
+      Lizenz, lies die <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen</a> und zahle zuerst einen kleinen
+      Betrag ein und wieder aus, bevor du mehr Geld einsetzt. Unsere gemessenen Zeiten findest du unter
+      <a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a>.
+    </p>
+    <Notice18 />
+  </div>
+</Base>
+
+<style>
+  .mehr {
+    margin-top: var(--space-4);
+  }
+</style>

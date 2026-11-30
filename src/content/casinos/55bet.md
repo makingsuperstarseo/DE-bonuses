@@ -23,11 +23,27 @@ ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; 
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
 betreiber: "TODO: юрлицо-оператор"
+gegruendet: null          # год основания, например 2020 — по нему строится /neue-online-casinos/
 spieleAnzahl: null        # например 4000
 liveCasino: null          # true / false
 mobil: null               # например "Browser, keine App" или "App für Android"
 supportDeutsch: null      # true / false
 zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+zahlungsdetails: []       # необязательная таблица по каждому методу:
+# zahlungsdetails:
+#   - methode: "Skrill"
+#     einzahlungMin: 20
+#     auszahlungMax: "4.000 € pro Woche"
+#     dauer: "bis 24 Stunden"
+#     gebuehr: "keine"
+maxAuszahlung: null       # например "4.000 € pro Woche"
+
+# ── Для постоянных игроков ──
+cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
+vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
+bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
+turniere: null            # true / false
+sportwetten: null         # true / false
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
 auszahlungsdauer: "TODO: например 14 Stunden"
@@ -37,6 +53,8 @@ auszahlungstest: null
 #   methode: "Skrill"
 #   betrag: 50
 #   dauer: "14 Stunden"
+#   stunden: 14           # то же время в часах — для рейтинга /schnelle-auszahlung/
+#   videoUrl: "https://www.youtube.com/watch?v=..."   # необязательно: запись теста
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
@@ -59,6 +77,12 @@ faq:
     antwort: "TODO"
   - frage: "Gibt es eine 55Bet App?"
     antwort: "TODO"
+  - frage: "Wie hoch ist das Auszahlungslimit bei 55Bet Casino?"
+    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
+  - frage: "Gibt es Cashback oder ein VIP-Programm bei 55Bet?"
+    antwort: "TODO"
+  - frage: "Welche Casinos gehören zum selben Betreiber wie 55Bet?"
+    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
   - frage: "Wie kann ich mein 55Bet Konto schließen oder ein Limit setzen?"
     antwort: "TODO: где в аккаунте лимиты и самоисключение."
 
@@ -81,7 +105,7 @@ aenderungen: []
 
 ## Auszahlung bei 55Bet: unser Test
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Запросы: «55Bet Auszahlung», «55Bet Auszahlungsdauer».]
+[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «55Bet Auszahlung», «55Bet Auszahlungsdauer».]
 
 ## Registrierung, Login und Verifizierung
 
@@ -94,6 +118,10 @@ aenderungen: []
 ## 55Bet App und mobile Nutzung
 
 [TODO: есть ли приложение или только браузер, как работает на телефоне.]
+
+## VIP, Cashback und Angebote für Bestandskunden
+
+[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «55Bet Cashback», «55Bet VIP», «55Bet Bonus Bestandskunden».]
 
 ## Kundendienst
 

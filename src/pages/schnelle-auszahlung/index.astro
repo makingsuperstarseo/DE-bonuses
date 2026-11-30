@@ -1,0 +1,72 @@
+---
+// Rangliste nach GEMESSENER Auszahlungsdauer aus unseren eigenen Tests (Feld auszahlungstest.stunden).
+// Casinos ohne eigenen Test erscheinen hier nicht.
+import Base from '../../layouts/Base.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url } from '../../lib/url';
+import { getCasinos, eur } from '../../lib/casinos';
+
+const getestet = (await getCasinos())
+  .filter((c) => c.data.auszahlungstest)
+  .sort((a, b) => a.data.auszahlungstest!.stunden - b.data.auszahlungstest!.stunden);
+const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
+const jahr = new Date().getFullYear();
+---
+
+<Base
+  title={`Casinos mit schneller Auszahlung ${jahr}: selbst gemessen`}
+  description="Online Casinos nach tatsächlicher Auszahlungsdauer sortiert: Wir haben selbst ausgezahlt und die Zeit bis zum Zahlungseingang gemessen."
+  crumbs={[{ label: 'Schnelle Auszahlung', href: '/schnelle-auszahlung/' }]}
+  noindex={getestet.length === 0}
+>
+  <h1>Online Casinos mit schneller Auszahlung</h1>
+  <p class="lead">
+    Fast jedes Casino wirbt mit „sofortiger Auszahlung“. Wir verlassen uns nicht darauf: Die Zeiten unten haben wir
+    selbst gemessen, von der Auszahlungsanfrage bis zum Geldeingang.
+  </p>
+
+  {getestet.length ? (
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Rang</th><th scope="col">Anbieter</th><th scope="col">Gemessene Dauer</th><th scope="col">Methode</th><th scope="col">Betrag</th><th scope="col">Testdatum</th></tr>
+        </thead>
+        <tbody>
+          {getestet.map((c, i) => (
+            <tr>
+              <td>{i + 1}</td>
+              <th scope="row"><a href={url(`/online-casinos/${c.id}/#auszahlungstest`)}>{c.data.name}</a></th>
+              <td><strong>{c.data.auszahlungstest!.dauer}</strong></td>
+              <td>{c.data.auszahlungstest!.methode}</td>
+              <td>{eur(c.data.auszahlungstest!.betrag)}</td>
+              <td>{datum(c.data.auszahlungstest!.datum)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p>Die Rangliste erscheint, sobald unsere ersten Auszahlungstests abgeschlossen sind.</p>
+  )}
+
+  <div class="prose mehr">
+    <h2>Wovon die Auszahlungsdauer abhängt</h2>
+    <p>
+      Am meisten Zeit kostet meist nicht die Überweisung, sondern die Prüfung davor. Ist dein Konto noch nicht
+      verifiziert, wartet die Auszahlung auf die Dokumente. Wie du das vorher erledigst, erklärt der Ratgeber
+      <a href={url('/ratgeber/verifizierung-kyc/')}>Casino-Verifizierung</a>.
+    </p>
+    <p>
+      Danach zählt die Methode: E-Wallets und Kryptowährungen kommen oft am selben Tag an, Banküberweisungen und
+      Kartenauszahlungen brauchen häufig mehrere Werktage. Ein aktiver Bonus kann die Auszahlung zusätzlich blockieren,
+      bis der Umsatz erfüllt ist.
+    </p>
+    <Notice18 />
+  </div>
+</Base>
+
+<style>
+  .mehr {
+    margin-top: var(--space-4);
+  }
+</style>
