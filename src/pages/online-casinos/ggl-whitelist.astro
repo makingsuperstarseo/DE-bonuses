@@ -1,0 +1,49 @@
+---
+import Page from '../../layouts/Page.astro';
+import { url } from '../../lib/url';
+---
+
+<Page
+  title="GGL-Whitelist erklärt: legale Online Casinos erkennen"
+  description="Was die GGL-Whitelist ist, wie du ein Online Casino darin prüfst und welche Regeln für lizenzierte Anbieter in Deutschland gelten."
+  h1="GGL-Whitelist: So erkennst du legale Online Casinos"
+  lead="Ob ein Online Casino in Deutschland legal ist, verrät nicht das Siegel auf der Website, sondern ein amtliches Verzeichnis."
+  crumbs={[
+    { label: 'Online Casinos', href: '/online-casinos/' },
+    { label: 'GGL-Whitelist', href: '/online-casinos/ggl-whitelist/' },
+  ]}
+  updated={new Date('2026-11-30')}
+>
+  <h2>Was ist die GGL?</h2>
+  <p>
+    Die Gemeinsame Glücksspielbehörde der Länder (GGL) mit Sitz in Halle (Saale) ist seit dem Glücksspielstaatsvertrag
+    2021 für das erlaubte Online-Glücksspiel in Deutschland zuständig. Sie erteilt Erlaubnisse, überwacht Anbieter und
+    geht gegen illegale Angebote und deren Werbung vor.
+  </p>
+
+  <h2>Was steht in der Whitelist?</h2>
+  <p>
+    Die Whitelist ist das amtliche Verzeichnis aller Anbieter, die in Deutschland eine Erlaubnis haben – getrennt nach
+    Spielform, etwa virtuelle Automatenspiele, Online-Poker oder Sportwetten. Nur wer dort steht, darf Spielern in
+    Deutschland diese Spiele anbieten.
+  </p>
+
+  <h2>So prüfst du einen Anbieter</h2>
+  <ol>
+    <li>Öffne die Website der GGL unter <a href="https://www.gluecksspiel-behoerde.de" rel="noopener">gluecksspiel-behoerde.de</a> und suche die Whitelist.</li>
+    <li>Suche nach dem Namen der Marke und der Domain, die du besuchen willst.</li>
+    <li>Vergleiche die Domain genau: Eine Erlaubnis gilt für die eingetragene Domain, nicht für ähnlich klingende Adressen.</li>
+  </ol>
+
+  <h2>Regeln für erlaubte Automatenspiele</h2>
+  <ul>
+    <li>Höchstens 1 € Einsatz pro Spielrunde.</li>
+    <li>Mindestens 5 Sekunden pro Spielrunde, kein Autoplay.</li>
+    <li>Einzahlungslimit von standardmäßig 1.000 € im Monat über alle Anbieter hinweg, überwacht über die Limitdatei LUGAS.</li>
+    <li>Anbindung an das Sperrsystem OASIS, damit Selbstsperren überall greifen.</li>
+  </ul>
+  <p>
+    Was das Einzahlungslimit im Alltag bedeutet, erklärt der Ratgeber
+    <a href={url('/ratgeber/einzahlungslimit-lugas/')}>Einzahlungslimit und LUGAS</a>.
+  </p>
+</Page>

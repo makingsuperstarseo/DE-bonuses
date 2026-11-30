@@ -1,0 +1,183 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WagerCalculator from '../../components/WagerCalculator.astro';
+import OfferButton from '../../components/OfferButton.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url, absoluteUrl } from '../../lib/url';
+import { SITE } from '../../consts';
+
+export async function getStaticPaths() {
+  const casinos = await getCollection('casinos');
+  return casinos.map((casino) => ({ params: { slug: casino.id }, props: { casino } }));
+}
+
+interface Props {
+  casino: CollectionEntry<'casinos'>;
+}
+const { casino } = Astro.props;
+const c = casino.data;
+const path = `/online-casinos/${casino.id}/`;
+const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
+const dateText = c.updated.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const wagerLabel =
+  c.wagerCash === 0 ? 'ohne Umsatz' : `${c.wagerCash}× ${c.wagerBase === 'deposit_bonus' ? 'Einzahlung + Bonus' : 'Bonus'}`;
+
+// Review-Schema: unsere Bewertung eines Anbieters (Organization)
+const reviewSchema = {
+  '@type': 'Review',
+  '@id': absoluteUrl(`${path}#review`, Astro.site),
+  name: `${c.name} Test`,
+  itemReviewed: { '@type': 'Organization', name: c.name },
+  reviewRating: { '@type': 'Rating', ratingValue: c.rating, bestRating: 5, worstRating: 1 },
+  author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/ueber-uns/', Astro.site) },
+  datePublished: c.updated.toISOString().slice(0, 10),
+  inLanguage: 'de-DE',
+};
+---
+
+<Base
+  title={`${c.name} Test: Bonus & Umsatz geprüft`}
+  description={`${c.name} im Test: ${c.bonus}, Mindesteinzahlung ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Was der Bonus wirklich kostet.`}
+  crumbs={[
+    { label: 'Online Casinos', href: '/online-casinos/' },
+    { label: c.name, href: path },
+  ]}
+  schema={[reviewSchema]}
+  ogType="article"
+>
+  <article>
+    <header class="review-head">
+      <div>
+        <h1>{c.name} im Test</h1>
+        <p class="lead">{c.summary}</p>
+        <p class="meta">Zuletzt geprüft am <time datetime={c.updated.toISOString().slice(0, 10)}>{dateText}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
+      </div>
+      <div class="score" aria-label={`Bewertung ${c.rating} von 5`}>
+        <span class="score-value">{c.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })}</span>
+        <span class="score-scale">von 5</span>
+      </div>
+    </header>
+
+    <p class="demo-flag">Fiktiver Demo-Anbieter für dieses Lernprojekt. Kein echtes Casino.</p>
+
+    <h2>Die Bedingungen im Überblick</h2>
+    <div class="table-scroll facts">
+      <table>
+        <tbody>
+          <tr><th scope="row">Willkommensbonus</th><td>{c.bonus}</td></tr>
+          <tr><th scope="row">Mindesteinzahlung</th><td>{eur(c.minDeposit)}</td></tr>
+          <tr><th scope="row">Umsatz Bonusgeld</th><td>{wagerLabel}</td></tr>
+          <tr><th scope="row">Umsatz Freispiele</th><td>{c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : 'keine Freispiele'}</td></tr>
+          <tr><th scope="row">Lizenz</th><td>{c.license}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cta"><OfferButton href={c.affiliateUrl} name={c.name} /></p>
+
+    <WagerCalculator
+      heading={`Bonus von ${c.name} nachrechnen`}
+      deposit={Math.max(c.minDeposit, Math.round(c.bonusMax / Math.max(c.bonusPercent / 100, 0.01)))}
+      percent={c.bonusPercent}
+      max={c.bonusMax}
+      wager={c.wagerCash}
+      base={c.wagerBase}
+    />
+
+    <div class="proscons">
+      <section>
+        <h2>Stärken</h2>
+        <ul>{c.pros.map((p) => <li>{p}</li>)}</ul>
+      </section>
+      <section>
+        <h2>Schwächen</h2>
+        <ul>{c.cons.map((p) => <li>{p}</li>)}</ul>
+      </section>
+    </div>
+
+    <div class="prose">
+      <h2>Unser Fazit</h2>
+      <p>
+        {c.summary} Prüfe vor jeder Einzahlung, ob der Anbieter in der amtlichen
+        <a href={url('/online-casinos/ggl-whitelist/')}>GGL-Whitelist</a> steht, und rechne den Bonus mit dem Rechner
+        oben durch. Wie wir zu unserer Bewertung kommen, erklärt die <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
+      </p>
+      <Notice18 />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .review-head {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .meta {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .score {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 7.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 6px double var(--brass);
+    color: var(--brass);
+    text-align: center;
+  }
+  .score-value {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+  .score-scale {
+    font-size: var(--step--1);
+  }
+  .demo-flag {
+    display: inline-block;
+    background: var(--chip-soft);
+    color: var(--chip);
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-s);
+  }
+  .facts {
+    max-width: 44rem;
+  }
+  .facts th {
+    width: 40%;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .cta {
+    margin-block: var(--space-3) var(--space-4);
+  }
+  .proscons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-3);
+    margin-block: var(--space-4);
+  }
+  .proscons section + section {
+    margin-top: 0;
+  }
+  .proscons h2 {
+    font-size: var(--step-2);
+    margin-top: 0;
+  }
+  @media (max-width: 40rem) {
+    .review-head {
+      flex-direction: column-reverse;
+    }
+    .score {
+      width: 6rem;
+    }
+  }
+</style>

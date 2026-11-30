@@ -1,0 +1,25 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ArticleView from '../../components/ArticleView.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      related: entries
+        .filter((e) => e.id !== entry.id)
+        .map((e) => ({ title: e.data.h1, href: `/ratgeber/${e.id}/` })),
+    },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'ratgeber'>;
+  related: { title: string; href: string }[];
+}
+const { entry, related } = Astro.props;
+---
+
+<ArticleView entry={entry} section={{ label: 'Ratgeber', href: '/ratgeber/' }} related={related} />

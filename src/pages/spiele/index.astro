@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import SectionIndex from '../../components/SectionIndex.astro';
+
+const entries = (await getCollection('spiele')).sort((a, b) => a.data.order - b.data.order);
+const items = entries.map((e) => ({ href: `/spiele/${e.id}/`, h1: e.data.h1, description: e.data.description }));
+---
+
+<SectionIndex
+  title="Casino-Spiele erklärt: Slots, Roulette, Blackjack"
+  description="Spielautomaten, Roulette und Blackjack erklärt: Regeln, Hausvorteil und was jedes Spiel für das Freispielen eines Casino-Bonus bedeutet."
+  h1="Casino-Spiele erklärt"
+  lead="Wie die beliebtesten Spiele funktionieren und wie hoch der Hausvorteil jeweils ist."
+  section={{ label: 'Spiele', href: '/spiele/' }}
+  items={items}
+/>

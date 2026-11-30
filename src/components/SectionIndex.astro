@@ -1,0 +1,60 @@
+---
+// Hub-Seite eines Bereichs: verlinkt alle Artikel (Hub-and-Spoke).
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  section: { label: string; href: string };
+  items: { href: string; h1: string; description: string }[];
+}
+const { title, description, h1, lead, section, items } = Astro.props;
+---
+
+<Base title={title} description={description} crumbs={[section]}>
+  <h1>{h1}</h1>
+  <p class="lead">{lead}</p>
+  <ul class="index">
+    {
+      items.map((i) => (
+        <li>
+          <h2>
+            <a href={url(i.href)}>{i.h1}</a>
+          </h2>
+          <p>{i.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <slot />
+</Base>
+
+<style>
+  .index {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+  }
+  .index li {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-3);
+  }
+  .index h2 {
+    font-size: var(--step-2);
+    margin: 0 0 0.4rem;
+  }
+  .index a {
+    text-decoration: none;
+  }
+  .index a:hover {
+    text-decoration: underline;
+  }
+  .index p {
+    color: var(--ink-soft);
+    margin: 0;
+  }
+</style>

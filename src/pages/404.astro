@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base
+  title="Seite nicht gefunden"
+  description="Diese Seite gibt es nicht oder nicht mehr. Über die Startseite und die Bereiche Online Casinos, Spiele und Ratgeber findest du weiter."
+  noindex
+>
+  <h1>Diese Seite gibt es nicht</h1>
+  <p class="lead">Vielleicht hat sich die Adresse geändert. Hier geht es weiter:</p>
+  <ul>
+    <li><a href={url('/')}>Startseite mit Umsatzrechner</a></li>
+    <li><a href={url('/online-casinos/')}>Online Casinos im Vergleich</a></li>
+    <li><a href={url('/ratgeber/')}>Ratgeber</a></li>
+  </ul>
+</Base>

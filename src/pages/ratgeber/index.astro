@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import SectionIndex from '../../components/SectionIndex.astro';
+
+const entries = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+const items = entries.map((e) => ({ href: `/ratgeber/${e.id}/`, h1: e.data.h1, description: e.data.description }));
+---
+
+<SectionIndex
+  title="Casino-Ratgeber: Boni, RTP und Limits verstehen"
+  description="Unser Casino-Ratgeber erklärt Bonusbedingungen, RTP und Volatilität sowie Einzahlungslimits in Deutschland – verständlich und nachgerechnet."
+  h1="Ratgeber: Erst verstehen, dann spielen"
+  lead="Die wichtigsten Begriffe rund um Casino-Boni und die deutschen Regeln, ohne Fachchinesisch."
+  section={{ label: 'Ratgeber', href: '/ratgeber/' }}
+  items={items}
+/>

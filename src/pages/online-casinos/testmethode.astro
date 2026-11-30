@@ -1,0 +1,50 @@
+---
+import Page from '../../layouts/Page.astro';
+import { url } from '../../lib/url';
+---
+
+<Page
+  title="Unsere Testmethode für Online Casinos"
+  description="So bewertet Bonuslupe Online Casinos: Lizenz, Umsatzbedingungen, erwartete Bonuskosten, Spielerschutz und Transparenz der Bedingungen."
+  h1="So testen und bewerten wir"
+  lead="Eine Bewertung ist nur so gut wie die Kriterien dahinter. Hier legen wir sie offen."
+  crumbs={[
+    { label: 'Online Casinos', href: '/online-casinos/' },
+    { label: 'Testmethode', href: '/online-casinos/testmethode/' },
+  ]}
+  updated={new Date('2026-11-30')}
+>
+  <h2>Die fünf Kriterien</h2>
+  <ol>
+    <li>
+      <strong>Erlaubnis in Deutschland.</strong> Wir prüfen, ob der Anbieter in der amtlichen Whitelist der GGL steht.
+      Ohne Erlaubnis gibt es keine Empfehlung.
+    </li>
+    <li>
+      <strong>Echte Kosten des Bonus.</strong> Wir rechnen den nötigen Umsatz und den erwarteten Verlust bei einem RTP
+      von 96 % nach. Ein kleiner Bonus mit niedrigem Umsatz schneidet oft besser ab als ein großer.
+    </li>
+    <li>
+      <strong>Klarheit der Bedingungen.</strong> Stehen Umsatz, Fristen, Höchsteinsatz und ausgeschlossene Spiele
+      verständlich an einer Stelle?
+    </li>
+    <li>
+      <strong>Spielerschutz.</strong> Gibt es Limits, Selbstsperre, Pausen und gut erreichbare Hilfeangebote?
+    </li>
+    <li>
+      <strong>Ein- und Auszahlung.</strong> Mindestbeträge, Dauer und Gebühren der Auszahlung.
+    </li>
+  </ol>
+
+  <h2>Wie die Note entsteht</h2>
+  <p>
+    Jedes Kriterium bekommt bis zu 5 Punkte. Die Erlaubnis ist ein Ausschlusskriterium, die übrigen vier fließen
+    gewichtet in die Gesamtnote ein: Bonuskosten 35 %, Klarheit 25 %, Spielerschutz 25 %, Zahlungen 15 %.
+  </p>
+
+  <h2>Unabhängigkeit</h2>
+  <p>
+    Partnerlinks kennzeichnen wir. Eine Provision ändert weder die Reihenfolge noch die Note. Wer hinter Bonuslupe
+    steht, erfährst du unter <a href={url('/ueber-uns/')}>Über uns</a>.
+  </p>
+</Page>

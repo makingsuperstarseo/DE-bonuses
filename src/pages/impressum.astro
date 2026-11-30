@@ -1,0 +1,42 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Impressum"
+  description="Impressum von Bonuslupe mit Angaben gemäß § 5 DDG: verantwortliche Person, Anschrift und Kontaktmöglichkeiten für Leserinnen und Leser."
+  h1="Impressum"
+  crumbs={[{ label: 'Impressum', href: '/impressum/' }]}
+  noindex
+>
+  <p class="placeholder">
+    Platzhalter – vor der Veröffentlichung mit echten Angaben ausfüllen und rechtlich prüfen lassen.
+  </p>
+
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    [Vorname Nachname / Firma]<br />
+    [Straße Hausnummer]<br />
+    [PLZ Ort]<br />
+    [Land]
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    E-Mail: [E-Mail-Adresse]<br />
+    Telefon: [optional]
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>[Vorname Nachname, Anschrift wie oben]</p>
+</Page>
+
+<style>
+  .placeholder {
+    background: var(--chip-soft);
+    color: var(--chip);
+    font-weight: 700;
+    border-radius: var(--radius-s);
+    padding: var(--space-2);
+  }
+</style>

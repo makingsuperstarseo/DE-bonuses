@@ -1,0 +1,74 @@
+---
+// Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
+import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
+
+const casinos = (await getCollection('casinos')).sort((a, b) => b.data.rating - a.data.rating);
+const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
+const wagerText = (w: number | null, base?: string) =>
+  w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
+---
+
+<div class="table-scroll">
+  <table>
+    <caption class="sr-only">Demo-Casinos im Vergleich, sortiert nach Bewertung</caption>
+    <thead>
+      <tr>
+        <th scope="col">Rang</th>
+        <th scope="col">Anbieter</th>
+        <th scope="col">Willkommensbonus</th>
+        <th scope="col">Min. Einzahlung</th>
+        <th scope="col">Umsatz Bonus</th>
+        <th scope="col">Umsatz Freispiele</th>
+        <th scope="col">Bewertung</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        casinos.map((c, i) => (
+          <tr>
+            <td class="rank">{i + 1}</td>
+            <th scope="row">
+              <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
+            </th>
+            <td>{c.data.bonus}</td>
+            <td>{eur(c.data.minDeposit)}</td>
+            <td>{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
+            <td>{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
+            <td class="rating">{c.data.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  table {
+    min-width: 52rem;
+  }
+  tbody th {
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  .rank {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--step-1);
+    color: var(--felt);
+    width: 3.5rem;
+  }
+  .rating {
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--brass);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

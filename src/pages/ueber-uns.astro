@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib/url';
+---
+
+<Page
+  title="Über Bonuslupe: wer wir sind und wie wir arbeiten"
+  description="Wer hinter Bonuslupe steht, wie wir Casino-Boni nachrechnen, wie wir uns finanzieren und wie du uns erreichst. Transparenz für unsere Leser."
+  h1="Über Bonuslupe"
+  lead="Wir rechnen Casino-Boni nach, damit du vor der Einzahlung weißt, was sie wirklich kosten."
+  crumbs={[{ label: 'Über uns', href: '/ueber-uns/' }]}
+>
+  <p class="placeholder">
+    Platzhalter: Ersetze diesen Abschnitt durch echte Angaben zur Redaktion – Namen, Erfahrung, Foto, Kontakt. Echte,
+    überprüfbare Autoren sind bei Glücksspielthemen ein wichtiges Vertrauenssignal für Leser und Suchmaschinen.
+  </p>
+
+  <h2>Unser Ansatz</h2>
+  <p>
+    Wir bewerten Boni nach ihren echten Kosten, nicht nach der Höhe der Zahl in der Werbung. Jede Bewertung folgt
+    unserer veröffentlichten <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
+  </p>
+
+  <h2>Finanzierung</h2>
+  <p>
+    Dies ist ein Lernprojekt. Alle Casinos auf dieser Seite sind fiktiv. Sollten künftig Partnerlinks hinzukommen,
+    werden sie gekennzeichnet und beeinflussen weder Reihenfolge noch Bewertung.
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>Die Kontaktdaten findest du im <a href={url('/impressum/')}>Impressum</a>.</p>
+</Page>
+
+<style>
+  .placeholder {
+    background: var(--felt-soft);
+    border-radius: var(--radius-s);
+    padding: var(--space-2);
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import CasinoTable from '../../components/CasinoTable.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url } from '../../lib/url';
+---
+
+<Base
+  title="Online Casinos für Deutschland im Vergleich"
+  description="Online Casinos im Vergleich: Willkommensbonus, Mindesteinzahlung und Umsatzbedingungen übersichtlich gegenübergestellt und nachgerechnet."
+  crumbs={[{ label: 'Online Casinos', href: '/online-casinos/' }]}
+>
+  <h1>Online Casinos im Vergleich</h1>
+  <p class="lead">
+    Bonus, Mindesteinzahlung und Umsatzbedingungen auf einen Blick. Die Bewertung richtet sich nach den echten Kosten
+    eines Bonus, nicht nach seiner Höhe.
+  </p>
+
+  <CasinoTable />
+
+  <div class="prose more">
+    <h2>So liest du die Tabelle</h2>
+    <p>
+      Der Umsatz gibt an, wie oft du einen Betrag einsetzen musst, bevor Bonusgeld auszahlbar wird. Steht dort
+      „Einz. + Bonus“, zählt auch deine Einzahlung zur Berechnung – das verdoppelt den nötigen Umsatz oft. Rechne die
+      Bedingungen jedes Anbieters in seinem Test mit dem eingebauten Rechner nach.
+    </p>
+    <h2>Woran du ein legales Casino erkennst</h2>
+    <p>
+      In Deutschland legal sind nur Anbieter, die in der amtlichen Whitelist der GGL stehen. Wie du sie prüfst, erklärt
+      unser Beitrag <a href={url('/online-casinos/ggl-whitelist/')}>GGL-Whitelist erklärt</a>. Nach welchen Kriterien
+      wir Anbieter bewerten, steht in unserer <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
+    </p>
+    <Notice18 />
+  </div>
+</Base>
+
+<style>
+  .more {
+    margin-top: var(--space-4);
+  }
+</style>

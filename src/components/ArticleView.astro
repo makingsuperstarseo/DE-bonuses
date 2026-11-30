@@ -1,0 +1,73 @@
+---
+// Gemeinsame Ansicht für Ratgeber- und Spiele-Artikel.
+import { render, type CollectionEntry } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Notice18 from './Notice18.astro';
+import { absoluteUrl, url } from '../lib/url';
+import { SITE } from '../consts';
+
+interface Props {
+  entry: CollectionEntry<'ratgeber'> | CollectionEntry<'spiele'>;
+  section: { label: string; href: string };
+  related: { title: string; href: string }[];
+}
+const { entry, section, related } = Astro.props;
+const { Content } = await render(entry);
+const path = `${section.href}${entry.id}/`;
+const articleSchema = {
+  '@type': 'Article',
+  '@id': absoluteUrl(`${path}#article`, Astro.site),
+  headline: entry.data.h1,
+  description: entry.data.description,
+  inLanguage: 'de-DE',
+  dateModified: entry.data.updated.toISOString().slice(0, 10),
+  author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/ueber-uns/', Astro.site) },
+  publisher: { '@id': absoluteUrl('/#organization', Astro.site) },
+  mainEntityOfPage: absoluteUrl(path, Astro.site),
+};
+---
+
+<Page
+  title={entry.data.title}
+  description={entry.data.description}
+  h1={entry.data.h1}
+  crumbs={[section, { label: entry.data.h1, href: path }]}
+  schema={[articleSchema]}
+  updated={entry.data.updated}
+>
+  <Content />
+  {
+    related.length > 0 && (
+      <aside class="related" aria-label="Weiterlesen">
+        <h2>Weiterlesen</h2>
+        <ul>
+          {related.map((r) => (
+            <li>
+              <a href={url(r.href)}>{r.title}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )
+  }
+  <Notice18 />
+</Page>
+
+<style>
+  .related {
+    margin-block: var(--space-4) var(--space-3);
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-2);
+  }
+  .related h2 {
+    font-size: var(--step-2);
+    margin-top: var(--space-2);
+  }
+  :global(.prose table) {
+    display: block;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    margin-bottom: var(--space-2);
+  }
+</style>

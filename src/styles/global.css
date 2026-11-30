@@ -1,0 +1,244 @@
+/* Schriften lokal eingebunden (kein Google-Fonts-CDN) – wichtig für die DSGVO in Deutschland. */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+:root {
+  color-scheme: light;
+  --felt: #0e4b3b;
+  --felt-deep: #0a3128;
+  --felt-soft: #e3efe9;
+  --paper: #f5f7f6;
+  --surface: #ffffff;
+  --ink: #17201d;
+  --ink-soft: #4a5753;
+  --line: #d3ddd9;
+  --chip: #b8312f;
+  --chip-soft: #fbe9e7;
+  --brass: #9a7426;
+  --focus: #1d6fd1;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.75rem;
+  --step-3: 2.375rem;
+  --step-4: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+
+  --radius-s: 6px;
+  --radius-l: 14px;
+  --measure: 68ch;
+  --wide: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --felt: #5cc49c;
+    --felt-deep: #0b1f19;
+    --felt-soft: #15302a;
+    --paper: #0f1614;
+    --surface: #16201d;
+    --ink: #e5ece9;
+    --ink-soft: #a8b6b1;
+    --line: #2a3834;
+    --chip: #f0857d;
+    --chip-soft: #3a1b1a;
+    --brass: #d9b35f;
+    --focus: #79b0ff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-2);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-4);
+  font-weight: 750;
+}
+h2 {
+  font-size: var(--step-3);
+  font-weight: 700;
+  margin-top: var(--space-4);
+}
+h3 {
+  font-size: var(--step-1);
+  font-weight: 650;
+  margin-top: var(--space-3);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--felt);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, var(--wide));
+  margin-inline: auto;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose li {
+  margin-bottom: 0.35rem;
+}
+
+.lead {
+  font-size: var(--step-1);
+  color: var(--ink-soft);
+  max-width: 58ch;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+}
+
+/* Tabellen: scrollen innerhalb ihres Containers, nie die ganze Seite */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+tr:last-child > * {
+  border-bottom: 0;
+}
+thead th {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  background: var(--felt-soft);
+}
+
+.button {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 650;
+  background: var(--felt);
+  color: var(--paper);
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-s);
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--felt-deep);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  .button {
+    color: var(--felt-deep);
+  }
+  .button:hover {
+    background: #7fd6b3;
+    color: var(--felt-deep);
+  }
+}
+
+.button[aria-disabled='true'] {
+  background: var(--line);
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.notice {
+  border-left: 4px solid var(--chip);
+  background: var(--chip-soft);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  max-width: var(--measure);
+}
+.notice p:last-child {
+  margin-bottom: 0;
+}
+
+section + section {
+  margin-top: var(--space-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

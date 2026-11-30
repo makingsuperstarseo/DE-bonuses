@@ -1,0 +1,291 @@
+---
+// Umsatzrechner: zeigt, wie viel man für einen Bonus umsetzen muss
+// und was das bei einem bestimmten RTP im Schnitt kostet.
+// Die Startwerte werden schon beim Build berechnet – ohne JavaScript ist das Ergebnis sichtbar.
+import { DEFAULT_RTP } from '../consts';
+
+interface Props {
+  deposit?: number;
+  percent?: number;
+  max?: number;
+  wager?: number;
+  base?: 'bonus' | 'deposit_bonus';
+  rtp?: number;
+  heading?: string;
+  headingLevel?: 'h1' | 'h2';
+  id?: string;
+}
+
+const {
+  deposit = 100,
+  percent = 100,
+  max = 100,
+  wager = 40,
+  base = 'bonus',
+  rtp = DEFAULT_RTP,
+  heading = 'Was kostet der Bonus wirklich?',
+  headingLevel = 'h2',
+  id = 'rechner',
+} = Astro.props;
+
+function calc(d: number, p: number, m: number, w: number, b: string, r: number) {
+  const bonus = Math.min((d * p) / 100, m);
+  const turnover = (b === 'deposit_bonus' ? d + bonus : bonus) * w;
+  const loss = turnover * (1 - r / 100);
+  return { bonus, turnover, loss, net: bonus - loss };
+}
+
+const eur = (n: number) =>
+  new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+const r = calc(deposit, percent, max, wager, base, rtp);
+const Heading = headingLevel;
+---
+
+<section class="calc" id={id} data-calc>
+  <div class="calc-intro">
+    <Heading class="calc-title">{heading}</Heading>
+    <p>
+      Trag die Bonusbedingungen ein. Der Rechner zeigt, wie viel du umsetzen musst, bevor du auszahlen kannst – und wie
+      viel davon bei einem RTP von {rtp} % im Schnitt verloren geht.
+    </p>
+  </div>
+
+  <form class="calc-form" onsubmit="return false">
+    <label>
+      <span>Einzahlung</span>
+      <span class="field"><input type="number" name="deposit" value={deposit} min="0" step="5" inputmode="decimal" /><em>€</em></span>
+    </label>
+    <label>
+      <span>Bonus</span>
+      <span class="field"><input type="number" name="percent" value={percent} min="0" step="5" inputmode="decimal" /><em>%</em></span>
+    </label>
+    <label>
+      <span>Maximaler Bonus</span>
+      <span class="field"><input type="number" name="max" value={max} min="0" step="10" inputmode="decimal" /><em>€</em></span>
+    </label>
+    <label>
+      <span>Umsatzbedingung</span>
+      <span class="field"><input type="number" name="wager" value={wager} min="0" step="1" inputmode="decimal" /><em>×</em></span>
+    </label>
+    <label>
+      <span>RTP der Spiele</span>
+      <span class="field"><input type="number" name="rtp" value={rtp} min="80" max="99.9" step="0.1" inputmode="decimal" /><em>%</em></span>
+    </label>
+    <fieldset>
+      <legend>Umsatz gilt für</legend>
+      <label class="radio"><input type="radio" name="base" value="bonus" checked={base === 'bonus'} /> nur den Bonus</label>
+      <label class="radio"><input type="radio" name="base" value="deposit_bonus" checked={base === 'deposit_bonus'} /> Einzahlung + Bonus</label>
+    </fieldset>
+  </form>
+
+  <dl class="calc-result" aria-live="polite">
+    <div>
+      <dt>Bonusguthaben</dt>
+      <dd data-out="bonus">{eur(r.bonus)}</dd>
+    </div>
+    <div class="turnover">
+      <dt>Nötiger Umsatz</dt>
+      <dd data-out="turnover">{eur(r.turnover)}</dd>
+    </div>
+    <div>
+      <dt>Erwarteter Verlust beim Umsetzen</dt>
+      <dd data-out="loss">{eur(r.loss)}</dd>
+    </div>
+    <div class="net" data-net={r.net >= 0 ? 'plus' : 'minus'}>
+      <dt>Bonus minus erwarteter Verlust</dt>
+      <dd data-out="net">{eur(r.net)}</dd>
+    </div>
+  </dl>
+  <p class="calc-note">
+    Durchschnittswerte über sehr viele Spielrunden. Einzelne Sitzungen schwanken stark – nach oben wie nach unten.
+  </p>
+</section>
+
+<script>
+  const fmt = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const update = () => {
+      const f = new FormData(form);
+      const n = (k: string) => Math.max(0, Number(f.get(k)) || 0);
+      const d = n('deposit');
+      const bonus = Math.min((d * n('percent')) / 100, n('max'));
+      const turnover = (f.get('base') === 'deposit_bonus' ? d + bonus : bonus) * n('wager');
+      const loss = turnover * (1 - Math.min(n('rtp'), 100) / 100);
+      const net = bonus - loss;
+      out('bonus').textContent = fmt.format(bonus);
+      out('turnover').textContent = fmt.format(turnover);
+      out('loss').textContent = fmt.format(loss);
+      out('net').textContent = fmt.format(net);
+      root.querySelector<HTMLElement>('.net')!.dataset.net = net >= 0 ? 'plus' : 'minus';
+    };
+    form.addEventListener('input', update);
+  });
+</script>
+
+<style>
+  .calc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: var(--space-3);
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'intro intro'
+      'form result'
+      'note note';
+  }
+  .calc-intro {
+    grid-area: intro;
+  }
+  .calc-intro p {
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .calc-title {
+    font-size: var(--step-3);
+    margin-top: 0;
+  }
+  .calc-form {
+    grid-area: form;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    align-content: start;
+  }
+  .calc-form label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--paper);
+  }
+  .field:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+  .field input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step-0);
+    font-variant-numeric: tabular-nums;
+    padding: 0.55rem 0.7rem;
+  }
+  .field input:focus {
+    outline: none;
+  }
+  .field em {
+    font-style: normal;
+    padding-right: 0.7rem;
+    color: var(--ink-soft);
+  }
+  fieldset {
+    grid-column: 1 / -1;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  legend {
+    width: 100%;
+    margin-bottom: 0.35rem;
+  }
+  .calc-form .radio {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    color: var(--ink);
+    font-size: var(--step-0);
+  }
+  .radio input {
+    accent-color: var(--felt);
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .calc-result {
+    grid-area: result;
+    margin: 0;
+    display: grid;
+    gap: 0;
+    align-content: start;
+    border-left: 1px solid var(--line);
+    padding-left: var(--space-3);
+  }
+  .calc-result div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .calc-result div:last-child {
+    border-bottom: 0;
+  }
+  .calc-result dt {
+    color: var(--ink-soft);
+  }
+  .calc-result dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .calc-result .turnover {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: 0.4rem 0.9rem;
+  }
+  .calc-result .turnover dd {
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--felt);
+  }
+  .net[data-net='minus'] dd {
+    color: var(--chip);
+  }
+  .net[data-net='plus'] dd {
+    color: var(--felt);
+  }
+  .calc-note {
+    grid-area: note;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  @media (max-width: 52rem) {
+    .calc {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'intro' 'form' 'result' 'note';
+      padding: var(--space-2);
+    }
+    .calc-result {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      padding-top: var(--space-2);
+    }
+  }
+</style>

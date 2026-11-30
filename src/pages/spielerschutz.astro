@@ -1,0 +1,47 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib/url';
+---
+
+<Page
+  title="Spielerschutz: Hilfe, Limits und Selbstsperre"
+  description="Anzeichen für problematisches Spielen, kostenlose Hilfe in Deutschland, Einzahlungslimits und Selbstsperre über OASIS – alles an einem Ort."
+  h1="Spielerschutz: Hilfe und Werkzeuge"
+  lead="Glücksspiel soll Unterhaltung bleiben. Wenn es das nicht mehr ist, gibt es kostenlose und anonyme Hilfe."
+  crumbs={[{ label: 'Spielerschutz', href: '/spielerschutz/' }]}
+  updated={new Date('2026-11-30')}
+>
+  <h2>Sofort Hilfe bekommen</h2>
+  <p>
+    Das Infotelefon zur Glücksspielsucht berät kostenlos und anonym unter
+    <a href="tel:+498001372700">0800 1 37 27 00</a>. Online findest du Selbsttests, Beratung und Adressen von
+    Beratungsstellen in deiner Nähe auf <a href="https://www.check-dein-spiel.de" rel="noopener">check-dein-spiel.de</a>.
+  </p>
+
+  <h2>Warnzeichen</h2>
+  <ul>
+    <li>Du spielst länger oder mit mehr Geld als geplant.</li>
+    <li>Du versuchst, Verluste durch weiteres Spielen zurückzuholen.</li>
+    <li>Du verheimlichst dein Spielen vor Familie oder Freunden.</li>
+    <li>Du leihst dir Geld, um zu spielen, oder vernachlässigst Rechnungen.</li>
+    <li>Du bist gereizt oder unruhig, wenn du nicht spielen kannst.</li>
+  </ul>
+  <p>Trifft einer dieser Punkte auf dich zu, sprich mit einer Beratungsstelle. Das ist kein Eingeständnis, sondern ein kluger Schritt.</p>
+
+  <h2>Werkzeuge bei erlaubten Anbietern</h2>
+  <ul>
+    <li><strong>Einzahlungslimit:</strong> standardmäßig höchstens 1.000 € im Monat über alle Anbieter. Du kannst es jederzeit senken.</li>
+    <li><strong>Panikknopf:</strong> sperrt dich sofort für 24 Stunden.</li>
+    <li><strong>Selbstsperre über OASIS:</strong> gilt bundesweit bei allen erlaubten Anbietern und in Spielhallen.</li>
+  </ul>
+  <p>
+    Wie das Einzahlungslimit funktioniert, erklärt der Ratgeber
+    <a href={url('/ratgeber/einzahlungslimit-lugas/')}>Einzahlungslimit und LUGAS</a>.
+  </p>
+
+  <h2>Glücksspiel ist erst ab 18</h2>
+  <p>
+    Minderjährige dürfen nicht an Glücksspielen teilnehmen. Eltern können Jugendschutzfilter auf Geräten einrichten,
+    um Glücksspielseiten zu blockieren.
+  </p>
+</Page>

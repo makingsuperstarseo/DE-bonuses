@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import WagerCalculator from '../components/WagerCalculator.astro';
+import CasinoTable from '../components/CasinoTable.astro';
+import Notice18 from '../components/Notice18.astro';
+import { getCollection } from 'astro:content';
+import { url } from '../lib/url';
+
+const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Casino-Boni nachgerechnet: Umsatz und echte Kosten | Bonuslupe"
+  description="Wie viel musst du für einen Casino-Bonus wirklich umsetzen? Unser Rechner zeigt Umsatz und erwarteten Verlust – dazu Vergleich und GGL-Regeln."
+>
+  <section class="hero">
+    <h1>Casino-Boni, nachgerechnet</h1>
+    <p class="lead">
+      Ein Bonus von 100 % klingt nach geschenktem Geld. Ob er sich lohnt, entscheiden die Umsatzbedingungen. Rechne nach,
+      bevor du einzahlst.
+    </p>
+  </section>
+
+  <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
+
+  <section>
+    <h2>Demo-Casinos im Vergleich</h2>
+    <p class="prose">
+      Alle Anbieter auf dieser Seite sind fiktiv und dienen als Beispiele. Wie wir bewerten, steht in unserer
+      <a href={url('/online-casinos/testmethode/')}>Testmethode</a>. Die vollständige Übersicht findest du unter
+      <a href={url('/online-casinos/')}>Online Casinos</a>.
+    </p>
+    <CasinoTable />
+  </section>
+
+  <section>
+    <h2>Erst verstehen, dann spielen</h2>
+    <ul class="guide-list">
+      {
+        ratgeber.map((r) => (
+          <li>
+            <a href={url(`/ratgeber/${r.id}/`)}>{r.data.h1}</a>
+            <p>{r.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Was in Deutschland gilt</h2>
+    <div class="prose">
+      <p>
+        Seit dem Glücksspielstaatsvertrag 2021 dürfen in Deutschland nur Anbieter mit Erlaubnis virtuelle
+        Automatenspiele anbieten. Welche das sind, steht in der amtlichen Whitelist der Gemeinsamen
+        Glücksspielbehörde der Länder (GGL). Für Spieler gelten feste Regeln: höchstens 1 € Einsatz pro Spin, mindestens
+        5 Sekunden pro Spielrunde und ein anbieterübergreifendes Einzahlungslimit von standardmäßig 1.000 € im Monat.
+      </p>
+      <p>
+        Mehr dazu erklären wir unter <a href={url('/online-casinos/ggl-whitelist/')}>GGL-Whitelist erklärt</a> und
+        <a href={url('/ratgeber/einzahlungslimit-lugas/')}>Einzahlungslimit und LUGAS</a>.
+      </p>
+    </div>
+    <Notice18 />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: var(--space-2) var(--space-3);
+  }
+  .hero h1 {
+    max-width: 14ch;
+  }
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .guide-list li {
+    border-top: 3px solid var(--felt);
+    padding-top: var(--space-2);
+  }
+  .guide-list a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+  .guide-list p {
+    color: var(--ink-soft);
+    margin-top: 0.4rem;
+  }
+  .notice {
+    margin-top: var(--space-3);
+  }
+</style>

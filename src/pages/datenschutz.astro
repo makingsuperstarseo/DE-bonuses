@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+import { url } from '../lib/url';
+---
+
+<Page
+  title="Datenschutzerklärung"
+  description="Datenschutzerklärung von Bonuslupe: Hosting über GitHub Pages, Server-Logdateien, lokal eingebundene Schriften und deine Rechte nach der DSGVO."
+  h1="Datenschutzerklärung"
+  crumbs={[{ label: 'Datenschutz', href: '/datenschutz/' }]}
+  noindex
+>
+  <p class="placeholder">Platzhalter – vor der Veröffentlichung vervollständigen und rechtlich prüfen lassen.</p>
+
+  <h2>Verantwortlicher</h2>
+  <p>Verantwortlich ist die im <a href={url('/impressum/')}>Impressum</a> genannte Person.</p>
+
+  <h2>Hosting über GitHub Pages</h2>
+  <p>
+    Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub Inc., USA. Beim Aufruf verarbeitet
+    GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie den aufgerufenen Pfad, um die
+    Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. [Angaben zur
+    Datenübermittlung in die USA ergänzen.]
+  </p>
+
+  <h2>Schriftarten</h2>
+  <p>
+    Die verwendeten Schriften sind lokal auf diesem Server eingebunden. Beim Seitenaufruf wird keine Verbindung zu
+    Servern Dritter wie Google Fonts aufgebaut.
+  </p>
+
+  <h2>Cookies und Analyse</h2>
+  <p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.</p>
+
+  <h2>Deine Rechte</h2>
+  <p>
+    Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und
+    Widerspruch sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.
+  </p>
+</Page>
+
+<style>
+  .placeholder {
+    background: var(--chip-soft);
+    color: var(--chip);
+    font-weight: 700;
+    border-radius: var(--radius-s);
+    padding: var(--space-2);
+  }
+</style>

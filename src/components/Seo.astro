@@ -1,0 +1,66 @@
+---
+// Ein zentraler Ort für alle Meta-Tags im <head>.
+import { SITE } from '../consts';
+import { absoluteUrl } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, noindex = false, ogType = 'website', schema = [] } = Astro.props;
+
+// Canonical aus der site-Konfiguration, ohne Query-Parameter (z. B. UTM)
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const ogImage = absoluteUrl('/og-default.jpg', Astro.site);
+const robots = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+
+const siteId = absoluteUrl('/#website', Astro.site);
+const orgId = absoluteUrl('/#organization', Astro.site);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: SITE.name,
+      url: absoluteUrl('/', Astro.site),
+      logo: absoluteUrl('/favicon.svg', Astro.site),
+      publishingPrinciples: absoluteUrl('/online-casinos/testmethode/', Astro.site),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': siteId,
+      url: absoluteUrl('/', Astro.site),
+      name: SITE.name,
+      inLanguage: 'de-DE',
+      publisher: { '@id': orgId },
+    },
+    ...schema,
+  ],
+};
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+{!noindex && <link rel="canonical" href={canonical} />}
+
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
