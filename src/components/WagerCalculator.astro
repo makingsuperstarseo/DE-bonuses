@@ -1,8 +1,9 @@
 ---
-// Umsatzrechner: zeigt, wie viel man für einen Bonus umsetzen muss
-// und was das bei einem bestimmten RTP im Schnitt kostet.
-// Die Startwerte werden schon beim Build berechnet – ohne JavaScript ist das Ergebnis sichtbar.
+// Bonusrechner: Umsatz, Spielzeit, erwarteter Verlust, Freispiele und eine Simulation,
+// wie oft man den Umsatz mit dem Guthaben überhaupt schafft.
+// Startwerte werden beim Build berechnet: ohne JavaScript ist das Ergebnis sichtbar.
 import { DEFAULT_RTP } from '../consts';
+import { getCasinos } from '../lib/casinos';
 
 interface Props {
   deposit?: number;
@@ -14,6 +15,7 @@ interface Props {
   heading?: string;
   headingLevel?: 'h1' | 'h2';
   id?: string;
+  preset?: string;
 }
 
 const {
@@ -23,112 +25,285 @@ const {
   wager = 40,
   base = 'bonus',
   rtp = DEFAULT_RTP,
-  heading = 'Was kostet der Bonus wirklich?',
+  heading = 'Bonusrechner: Was kostet der Bonus wirklich?',
   headingLevel = 'h2',
   id = 'rechner',
+  preset = '',
 } = Astro.props;
 
-function calc(d: number, p: number, m: number, w: number, b: string, r: number) {
-  const bonus = Math.min((d * p) / 100, m);
-  const turnover = (b === 'deposit_bonus' ? d + bonus : bonus) * w;
-  const loss = turnover * (1 - r / 100);
-  return { bonus, turnover, loss, net: bonus - loss };
-}
+// Anbieter-Vorlagen für die Auswahl
+const zahl = (s: string | null) => (s ? Number((s.match(/[\d,.]+/) || ['0'])[0].replace(',', '.')) || 0 : 0);
+const tage = (s: string | null) => {
+  if (!s) return 0;
+  const t = s.match(/(\d+)\s*Tag/);
+  if (t) return Number(t[1]);
+  const h = s.match(/(\d+)\s*Stunden/);
+  return h ? Math.max(1, Math.round(Number(h[1]) / 24)) : 0;
+};
+const vorlagen = (await getCasinos()).map((c) => ({
+  id: c.id,
+  name: c.data.name,
+  percent: c.data.bonusPercent,
+  max: c.data.bonusMax,
+  minDeposit: c.data.minDeposit,
+  wager: c.data.wagerCash,
+  base: c.data.wagerBase,
+  fs: c.data.freeSpins,
+  wagerFs: c.data.wagerFs ?? 0,
+  maxBet: zahl(c.data.maxEinsatz),
+  days: tage(c.data.frist),
+}));
+const start = vorlagen.find((v) => v.id === preset);
 
+const fs = start?.fs ?? 0;
+const wagerFs = start?.wagerFs ?? 40;
+const days = start?.days ?? 0;
+const maxBet = start?.maxBet ?? 0;
+
+// Startergebnis (gleiche Formeln wie im Script)
+const bonus = Math.min((deposit * percent) / 100, max);
+const turnover = (base === 'deposit_bonus' ? deposit + bonus : bonus) * wager;
+const loss = turnover * (1 - rtp / 100);
+const net = bonus - loss;
 const eur = (n: number) =>
-  new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
-const r = calc(deposit, percent, max, wager, base, rtp);
+  new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace('-', '−');
 const Heading = headingLevel;
 ---
 
-<section class="calc" id={id} data-calc>
+<section class="calc" id={id} data-calc data-vorlagen={JSON.stringify(vorlagen)}>
   <div class="calc-intro">
     <Heading class="calc-title">{heading}</Heading>
     <p>
-      Trag die Bonusbedingungen ein. Der Rechner zeigt, wie viel du umsetzen musst, bevor du auszahlen kannst – und wie
-      viel davon bei einem RTP von {rtp} % im Schnitt verloren geht.
+      Wähle einen Anbieter oder trag eigene Bedingungen ein. Der Rechner zeigt Umsatz, Spielzeit und was der Bonus im
+      Schnitt wert ist. Die Simulation spielt den Bonus tausendfach durch und zeigt, wie oft du den Umsatz überhaupt
+      schaffst.
     </p>
   </div>
 
   <form class="calc-form" onsubmit="return false">
-    <label>
-      <span>Einzahlung</span>
-      <span class="field"><input type="number" name="deposit" value={deposit} min="0" step="5" inputmode="decimal" /><em>€</em></span>
+    <label class="full">
+      <span>Anbieter übernehmen</span>
+      <select name="preset" class="field">
+        <option value="">Eigene Werte</option>
+        {vorlagen.map((v) => <option value={v.id} selected={v.id === preset}>{v.name}: {v.percent} % bis {v.max.toLocaleString('de-DE')} €, {v.wager === 0 ? 'ohne Umsatz' : `${v.wager}×`}</option>)}
+      </select>
     </label>
-    <label>
-      <span>Bonus</span>
-      <span class="field"><input type="number" name="percent" value={percent} min="0" step="5" inputmode="decimal" /><em>%</em></span>
-    </label>
-    <label>
-      <span>Maximaler Bonus</span>
-      <span class="field"><input type="number" name="max" value={max} min="0" step="10" inputmode="decimal" /><em>€</em></span>
-    </label>
-    <label>
-      <span>Umsatzbedingung</span>
-      <span class="field"><input type="number" name="wager" value={wager} min="0" step="1" inputmode="decimal" /><em>×</em></span>
-    </label>
-    <label>
-      <span>RTP der Spiele</span>
-      <span class="field"><input type="number" name="rtp" value={rtp} min="80" max="99.9" step="0.1" inputmode="decimal" /><em>%</em></span>
-    </label>
+
+    <p class="gruppe">Bonus</p>
+    <label><span>Einzahlung</span><span class="field"><input type="number" name="deposit" value={deposit} min="0" step="5" inputmode="decimal" /><em>€</em></span></label>
+    <label><span>Bonus</span><span class="field"><input type="number" name="percent" value={percent} min="0" step="5" inputmode="decimal" /><em>%</em></span></label>
+    <label><span>Maximaler Bonus</span><span class="field"><input type="number" name="max" value={max} min="0" step="10" inputmode="decimal" /><em>€</em></span></label>
+    <label><span>Umsatzbedingung</span><span class="field"><input type="number" name="wager" value={wager} min="0" step="1" inputmode="decimal" /><em>×</em></span></label>
     <fieldset>
       <legend>Umsatz gilt für</legend>
       <label class="radio"><input type="radio" name="base" value="bonus" checked={base === 'bonus'} /> nur den Bonus</label>
       <label class="radio"><input type="radio" name="base" value="deposit_bonus" checked={base === 'deposit_bonus'} /> Einzahlung + Bonus</label>
     </fieldset>
+    <p class="hint full" data-out="maxhint"></p>
+
+    <p class="gruppe">Freispiele</p>
+    <label><span>Anzahl</span><span class="field"><input type="number" name="fs" value={fs} min="0" step="10" inputmode="decimal" /><em>FS</em></span></label>
+    <label><span>Wert pro Freispiel</span><span class="field"><input type="number" name="fsValue" value="0.10" min="0" step="0.05" inputmode="decimal" /><em>€</em></span></label>
+    <label><span>Umsatz auf FS-Gewinne</span><span class="field"><input type="number" name="wagerFs" value={wagerFs} min="0" step="1" inputmode="decimal" /><em>×</em></span></label>
+
+    <p class="gruppe">So spielst du</p>
+    <label><span>Einsatz pro Dreh</span><span class="field"><input type="number" name="bet" value="1" min="0.1" step="0.1" inputmode="decimal" /><em>€</em></span></label>
+    <label><span>RTP der Spiele</span><span class="field"><input type="number" name="rtp" value={rtp} min="80" max="99.9" step="0.1" inputmode="decimal" /><em>%</em></span></label>
+    <label><span>Spiel zählt zum Umsatz</span><span class="field"><input type="number" name="weight" value="100" min="1" max="100" step="5" inputmode="decimal" /><em>%</em></span></label>
+    <label><span>Frist für den Umsatz</span><span class="field"><input type="number" name="days" value={days || ''} min="0" step="1" placeholder="keine" inputmode="decimal" /><em>Tage</em></span></label>
+    <input type="hidden" name="maxBet" value={maxBet || ''} />
   </form>
 
-  <dl class="calc-result" aria-live="polite">
-    <div>
-      <dt>Bonusguthaben</dt>
-      <dd data-out="bonus">{eur(r.bonus)}</dd>
+  <div class="calc-result" aria-live="polite">
+    <dl>
+      <div><dt>Startguthaben (Einzahlung + Bonus)</dt><dd data-out="balance">{eur(deposit + bonus)}</dd></div>
+      <div class="turnover"><dt>Nötiger Umsatz</dt><dd data-out="turnover">{eur(turnover)}</dd></div>
+      <div><dt>Drehs bei deinem Einsatz</dt><dd data-out="spins">{Math.ceil(turnover).toLocaleString('de-DE')}</dd></div>
+      <div><dt>Spielzeit (ca. 6 Sek. pro Dreh)</dt><dd data-out="time">–</dd></div>
+      <div><dt>Erwarteter Verlust beim Umsetzen</dt><dd data-out="loss">{eur(loss)}</dd></div>
+      <div data-row="fs" hidden={fs === 0}><dt>Wert der Freispiele nach Umsatz</dt><dd data-out="fsvalue">–</dd></div>
+      <div class="net" data-net={net >= 0 ? 'plus' : 'minus'}><dt>Bonuswert</dt><dd data-out="net">{eur(net)}</dd></div>
+    </dl>
+    <p class="verdict" data-out="verdict"></p>
+    <ul class="warn" data-out="warn"></ul>
+  </div>
+
+  <div class="sim">
+    <div class="sim-head">
+      <p class="gruppe">Simulation: Schaffst du den Umsatz?</p>
+      <label class="vol">
+        <span>Volatilität des Slots</span>
+        <select name="vol" class="field" form="">
+          <option value="low">niedrig</option>
+          <option value="mid" selected>mittel</option>
+          <option value="high">hoch</option>
+        </select>
+      </label>
+      <button type="button" class="button" data-sim>Simulation starten</button>
     </div>
-    <div class="turnover">
-      <dt>Nötiger Umsatz</dt>
-      <dd data-out="turnover">{eur(r.turnover)}</dd>
-    </div>
-    <div>
-      <dt>Erwarteter Verlust beim Umsetzen</dt>
-      <dd data-out="loss">{eur(r.loss)}</dd>
-    </div>
-    <div class="net" data-net={r.net >= 0 ? 'plus' : 'minus'}>
-      <dt>Bonus minus erwarteter Verlust</dt>
-      <dd data-out="net">{eur(r.net)}</dd>
-    </div>
-  </dl>
+    <dl class="sim-result" data-out="sim" hidden>
+      <div><dt>Umsatz geschafft</dt><dd data-out="simok">–</dd></div>
+      <div><dt>Guthaben vorher verspielt</dt><dd data-out="simbust">–</dd></div>
+      <div><dt>Ø Auszahlung, wenn geschafft</dt><dd data-out="simpay">–</dd></div>
+      <div><dt>Ø Ergebnis über alle Versuche</dt><dd data-out="simavg">–</dd></div>
+    </dl>
+    <p class="calc-note" data-out="simnote">
+      Spielt den Bonus mehrere hundert Mal mit einem vereinfachten Slot-Modell durch: Einzahlung und Bonus als ein
+      Guthaben, fester Einsatz pro Dreh, bis der Umsatz erfüllt oder das Guthaben aufgebraucht ist. Ein Richtwert, keine
+      Vorhersage.
+    </p>
+  </div>
+
   <p class="calc-note">
-    Durchschnittswerte über sehr viele Spielrunden. Einzelne Sitzungen schwanken stark – nach oben wie nach unten.
+    Durchschnittswerte über sehr viele Spielrunden bei {rtp} % RTP, wenn nicht anders eingestellt. Einzelne Sitzungen
+    schwanken stark, nach oben wie nach unten.
   </p>
 </section>
 
 <script>
-  const fmt = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const fmt = (n: number) =>
+    new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace('-', '−');
+  const num = (n: number) => Math.round(n).toLocaleString('de-DE');
+
+  // Gewinn eines Drehs als Vielfaches des Einsatzes: mit Wahrscheinlichkeit p ein Pareto-verteilter Gewinn,
+  // skaliert auf den gewählten RTP. Je höher die Volatilität, desto seltener und größer die Gewinne.
+  const MODELL = { low: { p: 0.35, a: 3.2 }, mid: { p: 0.25, a: 2.3 }, high: { p: 0.13, a: 1.7 } } as const;
+
   document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
     const form = root.querySelector('form')!;
+    const vorlagen = JSON.parse(root.dataset.vorlagen || '[]');
     const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
-    const update = () => {
+    const feld = (k: string) => form.elements.namedItem(k) as HTMLInputElement;
+
+    const werte = () => {
       const f = new FormData(form);
-      const n = (k: string) => Math.max(0, Number(f.get(k)) || 0);
-      const d = n('deposit');
-      const bonus = Math.min((d * n('percent')) / 100, n('max'));
-      const turnover = (f.get('base') === 'deposit_bonus' ? d + bonus : bonus) * n('wager');
-      const loss = turnover * (1 - Math.min(n('rtp'), 100) / 100);
-      const net = bonus - loss;
-      out('bonus').textContent = fmt.format(bonus);
-      out('turnover').textContent = fmt.format(turnover);
-      out('loss').textContent = fmt.format(loss);
-      out('net').textContent = fmt.format(net);
-      root.querySelector<HTMLElement>('.net')!.dataset.net = net >= 0 ? 'plus' : 'minus';
+      const n = (k: string) => Math.max(0, Number(String(f.get(k)).replace(',', '.')) || 0);
+      const deposit = n('deposit');
+      const percent = n('percent');
+      const max = n('max');
+      const bonus = Math.min((deposit * percent) / 100, max);
+      const rtp = Math.min(n('rtp') || 96, 100) / 100;
+      const weight = Math.min(n('weight') || 100, 100) / 100;
+      const base = f.get('base') === 'deposit_bonus' ? deposit + bonus : bonus;
+      const turnover = (base * n('wager')) / weight;
+      const bet = n('bet') || 1;
+      return { deposit, percent, max, bonus, rtp, weight, base, wager: n('wager'), turnover, bet,
+        fs: n('fs'), fsValue: n('fsValue'), wagerFs: n('wagerFs'), days: n('days'), maxBet: n('maxBet') };
     };
-    form.addEventListener('input', update);
+
+    const update = () => {
+      const v = werte();
+      const loss = v.turnover * v.weight * (1 - v.rtp);
+      const fsWin = v.fs * v.fsValue * v.rtp;
+      const fsLoss = fsWin * v.wagerFs * (1 - v.rtp);
+      const fsNet = fsWin - fsLoss;
+      const net = v.bonus - loss + (v.fs ? fsNet : 0);
+      const spins = v.turnover / v.bet;
+      const hours = (spins * 6) / 3600;
+
+      out('balance').textContent = fmt(v.deposit + v.bonus);
+      out('turnover').textContent = fmt(v.turnover);
+      out('spins').textContent = num(spins);
+      out('time').textContent = spins === 0 ? '–' : hours < 1 ? `${Math.max(1, Math.round(hours * 60))} Min.` : `${hours.toLocaleString('de-DE', { maximumFractionDigits: 1 })} Std.`;
+      out('loss').textContent = fmt(loss);
+      root.querySelector<HTMLElement>('[data-row="fs"]')!.hidden = v.fs === 0;
+      out('fsvalue').textContent = fmt(fsNet);
+      out('net').textContent = fmt(net);
+      root.querySelector<HTMLElement>('.net')!.dataset.net = net >= 0 ? 'plus' : 'minus';
+
+      // Wann würde sich der Bonus rechnen?
+      const grenze = v.base > 0 ? v.bonus / (v.base * (1 - v.rtp)) : 0;
+      out('verdict').textContent =
+        v.bonus === 0
+          ? 'Mit diesen Werten gibt es keinen Bonus.'
+          : net >= 0
+            ? `Rechnerisch lohnt sich der Bonus: Im Schnitt bleiben ${fmt(net)} übrig.`
+            : `Das Umsetzen kostet im Schnitt ${fmt(-net)} mehr, als der Bonus bringt. Lohnend wäre er nur bis etwa ${Math.floor(grenze)}× Umsatz. Ohne Bonus kannst du Gewinne jederzeit auszahlen.`;
+
+      const hinweise: string[] = [];
+      if (v.maxBet && v.bet > v.maxBet) hinweise.push(`Dein Einsatz liegt über dem erlaubten Höchsteinsatz von ${v.maxBet} € pro Dreh. Das kann Bonus und Gewinne kosten.`);
+      if (v.days) {
+        const proTag = hours / v.days;
+        hinweise.push(`In ${v.days} ${v.days === 1 ? 'Tag' : 'Tagen'} heißt das rund ${proTag.toLocaleString('de-DE', { maximumFractionDigits: 1 })} Std. Spielzeit pro Tag.`);
+      }
+      if (v.weight < 1) hinweise.push(`Weil dein Spiel nur zu ${Math.round(v.weight * 100)} % zählt, musst du ${Math.round(1 / v.weight)}-mal so viel setzen.`);
+      out('warn').replaceChildren(...hinweise.map((h) => Object.assign(document.createElement('li'), { textContent: h })));
+
+      // Hinweis, ab welcher Einzahlung der volle Bonus kommt
+      const voll = v.percent > 0 ? v.max / (v.percent / 100) : 0;
+      out('maxhint').textContent = voll && v.deposit < voll ? `Den vollen Bonus von ${fmt(v.max)} gibt es ab ${fmt(voll)} Einzahlung.` : '';
+      out('sim').hidden = true;
+    };
+
+    const simulieren = () => {
+      const v = werte();
+      const vol = (root.querySelector<HTMLSelectElement>('select[name="vol"]')!.value || 'mid') as keyof typeof MODELL;
+      const { p, a } = MODELL[vol];
+      const xm = ((v.rtp / p) * (a - 1)) / a;
+      const ziel = v.turnover * v.weight; // Einsätze, die tatsächlich gesetzt werden müssen, gewichtet
+      const start = v.deposit + v.bonus;
+      const bet = v.bet;
+      if (ziel <= 0) {
+        out('simnote').textContent = 'Ohne Umsatzbedingung gibt es nichts zu simulieren: Gewinne aus dem Bonus sind sofort auszahlbar (Gewinnlimits beachten).';
+        return;
+      }
+      if (start < bet) {
+        out('simnote').textContent = 'Der Einsatz pro Dreh ist höher als dein Guthaben. Senke den Einsatz.';
+        return;
+      }
+      const spinsMax = v.turnover / bet;
+      const n = Math.max(200, Math.min(2000, Math.floor(8e6 / Math.max(spinsMax, 1))));
+      let ok = 0, sumPay = 0;
+      for (let i = 0; i < n; i++) {
+        let bal = start, done = 0;
+        while (done < v.turnover && bal >= bet) {
+          bal -= bet;
+          done += bet;
+          if (Math.random() < p) bal += bet * Math.min(xm / Math.pow(Math.random() || 1e-9, 1 / a), 5000);
+        }
+        if (done >= v.turnover) { ok++; sumPay += bal; }
+      }
+      out('simok').textContent = `${Math.round((ok / n) * 100)} %`;
+      out('simbust').textContent = `${Math.round(((n - ok) / n) * 100)} %`;
+      out('simpay').textContent = ok ? fmt(sumPay / ok) : '–';
+      out('simavg').textContent = fmt(sumPay / n - v.deposit);
+      out('sim').hidden = false;
+      out('simnote').textContent = `${num(n)} Durchläufe mit ${vol === 'low' ? 'niedriger' : vol === 'high' ? 'hoher' : 'mittlerer'} Volatilität. „Ø Ergebnis“ ist die durchschnittliche Auszahlung minus deiner Einzahlung. Vereinfachtes Modell: ein Richtwert, keine Vorhersage.`;
+    };
+
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'preset' && t.value) {
+        const c = vorlagen.find((x: { id: string }) => x.id === t.value);
+        if (c) {
+          feld('percent').value = c.percent; feld('max').value = c.max; feld('wager').value = c.wager;
+          feld('deposit').value = String(Math.max(c.minDeposit, 100));
+          feld('fs').value = c.fs; feld('wagerFs').value = c.wagerFs || 0;
+          feld('days').value = c.days || ''; feld('maxBet').value = c.maxBet || '';
+          (form.querySelector(`input[name="base"][value="${c.base}"]`) as HTMLInputElement).checked = true;
+        }
+      }
+      update();
+    });
+    root.querySelector('[data-sim]')!.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      btn.textContent = 'Rechne …';
+      btn.disabled = true;
+      setTimeout(() => {
+        simulieren();
+        btn.textContent = 'Simulation wiederholen';
+        btn.disabled = false;
+      }, 30);
+    });
+    update();
   });
 </script>
 
 <style>
   .calc {
     background: var(--surface);
-    border: 1px solid var(--line);
     border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
     padding: var(--space-3);
     display: grid;
     gap: var(--space-3);
@@ -136,20 +311,12 @@ const Heading = headingLevel;
     grid-template-areas:
       'intro intro'
       'form result'
+      'sim sim'
       'note note';
   }
-  .calc-intro {
-    grid-area: intro;
-  }
-  .calc-intro p {
-    color: var(--ink-soft);
-    max-width: 60ch;
-    margin: 0;
-  }
-  .calc-title {
-    font-size: var(--step-3);
-    margin-top: 0;
-  }
+  .calc-intro { grid-area: intro; }
+  .calc-intro p { color: var(--ink-soft); max-width: 62ch; margin: 0; }
+  .calc-title { font-size: var(--step-3); margin-top: 0; }
   .calc-form {
     grid-area: form;
     display: grid;
@@ -157,12 +324,17 @@ const Heading = headingLevel;
     gap: var(--space-2);
     align-content: start;
   }
-  .calc-form label {
-    display: grid;
-    gap: 0.3rem;
-    font-size: var(--step--1);
-    color: var(--ink-soft);
+  .calc-form label { display: grid; gap: 0.3rem; font-size: var(--step--1); color: var(--ink-soft); }
+  .full, .gruppe, .hint { grid-column: 1 / -1; }
+  .gruppe {
+    margin: var(--space-1) 0 -0.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: var(--step-0);
   }
+  .hint { margin: -0.5rem 0 0; font-size: var(--step--1); color: var(--brass); min-height: 0; }
+  .hint:empty { display: none; }
   .field {
     display: flex;
     align-items: center;
@@ -170,122 +342,69 @@ const Heading = headingLevel;
     border-radius: var(--radius-s);
     background: var(--paper);
   }
-  .field:focus-within {
-    outline: 3px solid var(--focus);
-    outline-offset: 1px;
-  }
+  select.field { width: 100%; padding: 0.55rem 0.7rem; color: var(--ink); font: inherit; font-size: var(--step-0); }
+  .field:focus-within, select.field:focus { outline: 3px solid var(--focus); outline-offset: 1px; }
   .field input {
-    width: 100%;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-size: var(--step-0);
-    font-variant-numeric: tabular-nums;
-    padding: 0.55rem 0.7rem;
+    width: 100%; min-width: 0; border: 0; background: transparent; color: var(--ink);
+    font: inherit; font-size: var(--step-0); font-variant-numeric: tabular-nums; padding: 0.55rem 0.7rem;
   }
-  .field input:focus {
-    outline: none;
-  }
-  .field em {
-    font-style: normal;
-    padding-right: 0.7rem;
-    color: var(--ink-soft);
-  }
+  .field input:focus { outline: none; }
+  .field em { font-style: normal; padding-right: 0.7rem; color: var(--ink-soft); }
   fieldset {
-    grid-column: 1 / -1;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-    font-size: var(--step--1);
-    color: var(--ink-soft);
+    grid-column: 1 / -1; border: 0; padding: 0; margin: 0;
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: var(--step--1); color: var(--ink-soft);
   }
-  legend {
-    width: 100%;
-    margin-bottom: 0.35rem;
-  }
-  .calc-form .radio {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-    color: var(--ink);
-    font-size: var(--step-0);
-  }
-  .radio input {
-    accent-color: var(--felt);
-    width: 1.1rem;
-    height: 1.1rem;
-  }
+  legend { width: 100%; margin-bottom: 0.35rem; }
+  .calc-form .radio { display: inline-flex; gap: 0.4rem; align-items: center; color: var(--ink); font-size: var(--step-0); }
+  .radio input { accent-color: var(--felt); width: 1.1rem; height: 1.1rem; }
   .calc-result {
     grid-area: result;
-    margin: 0;
-    display: grid;
-    gap: 0;
-    align-content: start;
     border-left: 1px solid var(--line);
     padding-left: var(--space-3);
+    align-self: start;
+    position: sticky;
+    top: var(--space-2);
   }
-  .calc-result div {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding-block: 0.6rem;
-    border-bottom: 1px solid var(--line);
+  .calc-result dl, .sim-result { margin: 0; display: grid; }
+  .calc-result dl div, .sim-result div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding-block: 0.55rem; border-bottom: 1px solid var(--line);
   }
-  .calc-result div:last-child {
-    border-bottom: 0;
+  .calc-result dl div[hidden] { display: none; }
+  .calc-result dt, .sim-result dt { color: var(--ink-soft); }
+  .calc-result dd, .sim-result dd {
+    margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-1);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .calc-result dt {
-    color: var(--ink-soft);
+  .calc-result .turnover { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 0.3rem 0.8rem; }
+  .calc-result .turnover dd { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; letter-spacing: -0.03em; color: var(--felt); }
+  .net { border-bottom: 0 !important; }
+  .net dd { font-size: var(--step-2) !important; }
+  .net[data-net='minus'] dd { color: var(--chip); }
+  .net[data-net='plus'] dd { color: var(--felt); }
+  .verdict {
+    margin: var(--space-1) 0 0; padding: 0.75rem 1rem; border-radius: var(--radius-s);
+    background: var(--felt-soft); font-size: var(--step--1); line-height: 1.5;
   }
-  .calc-result dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--step-1);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  .verdict:empty { display: none; }
+  .warn { margin: var(--space-1) 0 0; padding-left: 1.1rem; font-size: var(--step--1); color: var(--ink-soft); }
+  .warn li + li { margin-top: 0.3rem; }
+  .sim {
+    grid-area: sim;
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-2);
+    display: grid;
+    gap: var(--space-2);
   }
-  .calc-result .turnover {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    padding-block: 0.4rem 0.9rem;
-  }
-  .calc-result .turnover dd {
-    font-size: clamp(2.75rem, 6vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--felt);
-  }
-  .net[data-net='minus'] dd {
-    color: var(--chip);
-  }
-  .net[data-net='plus'] dd {
-    color: var(--felt);
-  }
-  .calc-note {
-    grid-area: note;
-    font-size: var(--step--1);
-    color: var(--ink-soft);
-    margin: 0;
-  }
+  .sim-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2); }
+  .sim-head .gruppe { flex: 1 1 100%; margin: 0; }
+  .vol { display: grid; gap: 0.3rem; font-size: var(--step--1); color: var(--ink-soft); min-width: 12rem; }
+  .sim-result { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 var(--space-3); }
+  .sim-result[hidden] { display: none; }
+  .calc-note { grid-area: note; font-size: var(--step--1); color: var(--ink-soft); margin: 0; }
+  .sim .calc-note { grid-area: auto; }
   @media (max-width: 52rem) {
-    .calc {
-      grid-template-columns: 1fr;
-      grid-template-areas: 'intro' 'form' 'result' 'note';
-      padding: var(--space-2);
-    }
-    .calc-result {
-      border-left: 0;
-      padding-left: 0;
-      border-top: 1px solid var(--line);
-      padding-top: var(--space-2);
-    }
+    .calc { grid-template-columns: 1fr; grid-template-areas: 'intro' 'form' 'result' 'sim' 'note'; padding: var(--space-2); }
+    .calc-result { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: var(--space-2); position: static; }
   }
 </style>

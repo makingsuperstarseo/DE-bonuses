@@ -55,9 +55,21 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
     </tbody>
   </table>
 </div>
+  <p class="legende">
+    <strong>Bonuswert</strong> = Bonus minus dem, was beim Umsetzen im Schnitt verloren geht (bei 96 % Auszahlungsquote,
+    voller Bonus). Ein Minus heißt: Das Umsetzen kostet im Schnitt mehr, als der Bonus bringt. Das ist bei fast jedem
+    Bonus mit mehr als 25× Umsatz so; je kleiner das Minus, desto günstiger der Bonus. Eigene Beträge rechnest du im
+    <a href={url('/#rechner')}>Bonusrechner</a> nach.
+  </p>
 )}
 
 <style>
+  .legende {
+    margin-top: var(--space-1);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    max-width: 70ch;
+  }
   .sr-only {
     position: absolute;
     width: 1px;

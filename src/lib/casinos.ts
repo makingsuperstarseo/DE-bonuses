@@ -36,7 +36,7 @@ export function bonusWert(d: {
 }
 
 export const eur = (n: number) =>
-  new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+  new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace('-', '−');
 
 // Zahlungsmethoden aus den Testberichten. Eine eigene Seite entsteht erst ab MIN_ANBIETER Casinos,
 // damit keine dünnen Seiten mit nur einem Eintrag entstehen.

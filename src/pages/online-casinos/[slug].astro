@@ -189,7 +189,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
           <p class="offer-label">Willkommensbonus</p>
           <p class="offer-bonus">{c.bonus}</p>
           <dl class="offer-facts">
-            {wert && <div><dt>Bonuswert</dt><dd class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{eur(wert.wert)}</dd></div>}
+            {wert && <div><dt>Bonuswert (voller Bonus)</dt><dd class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{eur(wert.wert)}</dd></div>}
             <div><dt>Umsatz</dt><dd>{c.wagerCash === 0 ? 'ohne' : `${c.wagerCash}×`}</dd></div>
             <div><dt>Mindesteinzahlung</dt><dd>{eur(c.minDeposit)}</dd></div>
             {wert && <div><dt>Nötiger Umsatz</dt><dd>{eur(wert.umsatz)}</dd></div>}
@@ -302,7 +302,8 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     <div id="bonusrechner" class="rechner-wrap">
       <WagerCalculator
         heading={`${c.name} Bonus nachrechnen`}
-        deposit={Math.max(c.minDeposit, Math.round(c.bonusMax / Math.max(c.bonusPercent / 100, 0.01)))}
+        deposit={Math.max(c.minDeposit, 100)}
+        preset={casino.id}
         percent={c.bonusPercent}
         max={c.bonusMax}
         wager={c.wagerCash}
