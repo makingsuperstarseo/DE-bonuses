@@ -1,6 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// lastmod für die Sitemap aus dem Feld „updated“ der Inhaltsdateien
+const lastmod = {};
+for (const [ordner, pfad] of [['casinos', 'online-casinos'], ['ratgeber', 'ratgeber'], ['spiele', 'spiele']]) {
+  for (const datei of readdirSync(`./src/content/${ordner}`).filter((f) => f.endsWith('.md'))) {
+    const m = readFileSync(`./src/content/${ordner}/${datei}`, 'utf-8').match(/^updated:\s*(\d{4}-\d{2}-\d{2})/m);
+    if (m) lastmod[`/${pfad}/${datei.replace(/\.md$/, '')}/`] = new Date(m[1]).toISOString();
+  }
+}
 
 const BASE = '/DE-bonuses';
 
@@ -19,6 +29,11 @@ export default defineConfig({
     sitemap({
       // noindex-Seiten und Weiterleitungen gehören nicht in die Sitemap
       filter: (page) => !/\/(404|impressum|datenschutz)\/?$/.test(page) && !page.includes('/go/'),
+      serialize(item) {
+        const pfad = new URL(item.url).pathname.replace(BASE, '');
+        if (lastmod[pfad]) item.lastmod = lastmod[pfad];
+        return item;
+      },
     }),
   ],
 });

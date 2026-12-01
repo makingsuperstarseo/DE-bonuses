@@ -6,15 +6,15 @@ import { url } from '../../lib/url';
 ---
 
 <Base
-  title="Online Casino Test & Erfahrungen: Anbieter im Vergleich"
-  description="Online Casinos im Vergleich: Willkommensbonus, Mindesteinzahlung und Umsatzbedingungen übersichtlich gegenübergestellt und nachgerechnet."
+  title="Online Casino Vergleich 2026: 10 Anbieter nachgerechnet"
+  description="Online Casinos im Vergleich: Willkommensbonus, Mindesteinzahlung, Umsatz und Bonuswert von 10 Anbietern, sortiert nach dem, was ein Bonus wirklich wert ist."
   crumbs={[{ label: 'Online Casinos', href: '/online-casinos/' }]}
 >
   <Fragment slot="head">
     <h1>Online Casinos im Vergleich</h1>
     <p class="lead">
-      Bonus, Mindesteinzahlung und Umsatzbedingungen auf einen Blick. Die Bewertung richtet sich nach den echten Kosten
-      eines Bonus, nicht nach seiner Höhe.
+      Bonus, Mindesteinzahlung und Umsatzbedingungen auf einen Blick. Sortiert nach Bonuswert: dem, was ein Bonus nach
+      dem Umsetzen im Schnitt wert ist, nicht nach seiner Höhe in der Werbung.
     </p>
   </Fragment>
 
@@ -24,15 +24,36 @@ import { url } from '../../lib/url';
     <h2>So liest du die Tabelle</h2>
     <p>
       Der Umsatz gibt an, wie oft du einen Betrag einsetzen musst, bevor Bonusgeld auszahlbar wird. Steht dort
-      „Einz. + Bonus“, zählt auch deine Einzahlung zur Berechnung – das verdoppelt den nötigen Umsatz oft. Rechne die
-      Bedingungen jedes Anbieters in seinem Test mit dem eingebauten Rechner nach oder stelle bis zu drei Anbieter im
-      <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a> nebeneinander.
+      „Einz. + Bonus“, zählt auch deine Einzahlung zur Berechnung, das verdoppelt den nötigen Umsatz. Der Bonuswert zieht
+      vom Bonus ab, was beim Umsetzen im Schnitt verloren geht. Jeden Anbieter rechnest du in seiner Bonus-Analyse mit dem
+      eingebauten Rechner nach, bis zu drei stellst du im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>
+      nebeneinander.
     </p>
-    <h2>Wie wir bewerten</h2>
+
+    <h2>So findest du das passende Online Casino</h2>
+    <ol>
+      <li><strong>Bonus nachrechnen:</strong> Ein hoher Bonus mit hohem Umsatz ist oft weniger wert als ein kleiner. Der Bonuswert in der Tabelle zeigt es.</li>
+      <li><strong>Zahlungsmethoden prüfen:</strong> Gibt es deine Methode, und ist sie für den Bonus zugelassen? Alle Methoden stehen unter <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>.</li>
+      <li><strong>Auszahlungslimits beachten:</strong> Viele Casinos zahlen pro Tag, Woche oder Monat nur einen Höchstbetrag aus. Siehe <a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a>.</li>
+      <li><strong>Spielangebot abgleichen:</strong> Live Casino, Sportwetten oder vor allem Slots? Passende Übersichten: <a href={url('/live-casino/')}>Live Casino</a>, <a href={url('/casino-mit-sportwetten/')}>Casino mit Sportwetten</a>, <a href={url('/spiele/spielautomaten/')}>Spielautomaten</a>.</li>
+      <li><strong>Lizenz und Betreiber prüfen:</strong> Beides steht im Footer der Casino-Website. Keiner der Anbieter in unserem Vergleich hat eine Erlaubnis der deutschen GGL.</li>
+      <li><strong>Limits setzen:</strong> Lege vor der ersten Einzahlung ein Einzahlungs- und Zeitlimit fest. Mehr unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.</li>
+    </ol>
+
+    <h2>Woher unsere Angaben stammen</h2>
     <p>
-      Jeden Anbieter testen wir mit echter Einzahlung und Auszahlung. Nach welchen Kriterien die Note entsteht, steht in
-      unserer <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
+      Wir zahlen bei den Anbietern nicht selbst ein. Bonus, Mindesteinzahlung und Umsatz stammen aus den Bonusbedingungen
+      der Anbieter, weitere Angaben aus den Anbieterseiten und unserer Recherche, jeweils mit Stand-Datum. Wie wir rechnen
+      und sortieren, steht unter <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
     </p>
+
+    <h2>Häufige Fragen</h2>
+    <h3>Welches Online Casino hat den besten Bonus?</h3>
+    <p>Nach Bonuswert liegt der Anbieter oben in der Tabelle vorn. Ein Bonus ohne Umsatzbedingungen schneidet fast immer besser ab als ein großer Bonus mit hohem Umsatz.</p>
+    <h3>Welches Online Casino hat die niedrigste Mindesteinzahlung?</h3>
+    <p>In unserem Vergleich beginnen mehrere Anbieter bei 10 €. Die Übersicht steht unter <a href={url('/casino-10-euro-einzahlung/')}>Casino mit 10 € Einzahlung</a>.</p>
+    <h3>Sind Online Casinos in Deutschland legal?</h3>
+    <p>Legal sind in Deutschland Anbieter mit Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Die Anbieter in unserem Vergleich haben diese Erlaubnis nicht. Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.</p>
     <Notice18 />
   </div>
 </Base>

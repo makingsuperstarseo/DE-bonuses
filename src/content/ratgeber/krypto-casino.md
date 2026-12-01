@@ -3,7 +3,7 @@ title: "Krypto Casino: Ein- und Auszahlung mit Bitcoin erklärt"
 description: "Wie Ein- und Auszahlungen mit Bitcoin und anderen Kryptowährungen im Online Casino funktionieren, was sie kosten und welche Fehler dich Geld kosten können."
 h1: "Krypto-Casinos: So funktionieren Ein- und Auszahlungen mit Bitcoin & Co."
 order: 4
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Viele Online Casinos akzeptieren neben Karte und E-Wallet auch Kryptowährungen wie Bitcoin, Ethereum, Litecoin oder den an den US-Dollar gekoppelten Stablecoin USDT. Das kann schnell und günstig sein, hat aber eigene Risiken.
@@ -37,3 +37,23 @@ Welche Variante ein Anbieter nutzt, steht in unseren [Bonus-Analysen](../../onli
 ## Steuern
 
 Ob beim Ein- und Auszahlen von Kryptowährungen Steuern anfallen, hängt von deinem Wohnsitzland und deiner Haltedauer ab. In Deutschland kann zum Beispiel der Tausch von Krypto innerhalb eines Jahres nach dem Kauf steuerpflichtig sein. Klär das im Zweifel mit einer Steuerberatung.
+
+## Welche Kryptowährung wofür
+
+| Coin | Typisch | Gut für |
+|---|---|---|
+| Bitcoin | am weitesten verbreitet, Gebühren schwanken | größere Beträge |
+| Ethereum | schnelle Bestätigung, Gebühren in Spitzenzeiten hoch | mittlere Beträge |
+| Litecoin | niedrige Gebühren, schnelle Bestätigung | kleine und mittlere Beträge |
+| Tether (USDT) | an den US-Dollar gekoppelt | wer Kursschwankungen meiden will |
+| Dogecoin | sehr niedrige Gebühren | kleine Beträge |
+
+Welche Coins die einzelnen Casinos annehmen, zeigt die Übersicht [Krypto Casinos](../../krypto-casinos/); Details zu jeder Währung stehen unter [Zahlungsmethoden](../../zahlungsmethoden/).
+
+## Häufige Fragen
+
+**Sind Krypto-Auszahlungen schneller?** Laut den Anbietern meist ja, oft innerhalb weniger Stunden. Die erste Auszahlung wartet trotzdem auf die Verifizierung deines Kontos.
+
+**Gilt der Willkommensbonus auch bei Krypto-Einzahlung?** Meist ja, manche Anbieter haben sogar eigene Krypto-Boni. Prüfe die Bonusbedingungen vor der Einzahlung.
+
+**Was passiert, wenn ich das falsche Netzwerk wähle?** Die Coins können verloren gehen. Prüfe vor jeder Überweisung, ob Netzwerk und Adresse zur Angabe in der Casino-Kasse passen.

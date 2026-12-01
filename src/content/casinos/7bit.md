@@ -30,7 +30,7 @@ bonusCode: null           # например "WELCOME100"; null = код не н
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
 maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
 frist: "14 Tage"
-maxGewinn: "100 $ aus Freispielen (laut Testberichten)"
+maxGewinn: "100 $ aus Freispielen (laut Recherche)"
 spielgewichtung: "Slots 100 %, andere Spiele 5 %, Live-Spiele 0 %, Jackpots ausgeschlossen"
 ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 

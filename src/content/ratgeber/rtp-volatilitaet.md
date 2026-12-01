@@ -3,7 +3,7 @@ title: "RTP und Volatilität einfach erklärt"
 description: "Was RTP und Volatilität bei Spielautomaten bedeuten, wie sie deinen erwarteten Verlust bestimmen und warum 96 % nicht 96 % für dich heißt."
 h1: "RTP und Volatilität: Was die Zahlen wirklich bedeuten"
 order: 1
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Jeder Spielautomat hat zwei Kennzahlen, die mehr über ihn verraten als jedes Thema und jede Grafik: den RTP und die Volatilität.
@@ -38,3 +38,27 @@ Beide Automaten können denselben RTP haben. Für das Freispielen eines Bonus is
 ## Das Wichtigste in Kürze
 
 Der RTP bestimmt den durchschnittlichen Verlust, die Volatilität die Schwankungen auf dem Weg dorthin. Kein RTP unter 100 % macht Glücksspiel auf Dauer profitabel.
+
+## Was ein Prozent RTP-Unterschied kostet
+
+Ein Prozentpunkt klingt nach wenig. Beim Umsetzen eines Bonus summiert er sich schnell:
+
+| Umsatz | Verlust bei 97 % RTP | Verlust bei 96 % RTP | Verlust bei 94 % RTP |
+|---|---|---|---|
+| 1.000 € | 30 € | 40 € | 60 € |
+| 4.000 € | 120 € | 160 € | 240 € |
+| 10.000 € | 300 € | 400 € | 600 € |
+
+Bei 4.000 € Umsatz macht der Unterschied zwischen 97 % und 94 % RTP im Schnitt 120 € aus, mehr als viele Boni wert sind.
+
+## Derselbe Slot, unterschiedlicher RTP
+
+Viele Hersteller liefern ihre Spiele in mehreren RTP-Versionen aus, und das Casino entscheidet, welche es einsetzt. Derselbe Slot kann deshalb bei zwei Anbietern unterschiedlich viel auszahlen. Verlass dich nicht auf Angaben aus Werbung oder Listen, sondern prüfe den Wert im Info-Bereich des Spiels beim jeweiligen Anbieter. Wie Slots funktionieren, erklärt die Seite [Online Spielautomaten](../../spiele/spielautomaten/).
+
+## Häufige Fragen
+
+**Welcher RTP ist gut?** Bei Slots gelten 96 % und mehr als gut. Werte unter 94 % solltest du meiden, vor allem beim Umsetzen eines Bonus.
+
+**Bedeutet ein hoher RTP, dass ich gewinne?** Nein. Der RTP ist ein Durchschnitt über sehr viele Runden. In einer einzelnen Sitzung ist jedes Ergebnis möglich.
+
+**Wo finde ich den RTP eines Spiels?** Im Info- oder Hilfebereich des Spiels, meist hinter einem „i“ oder Fragezeichen.

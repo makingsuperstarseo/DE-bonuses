@@ -3,7 +3,7 @@ title: "Casino Verifizierung (KYC): Dokumente, Dauer, Tipps"
 description: "Welche Dokumente Online Casinos bei der Verifizierung verlangen, wie lange die Prüfung dauert und wie du Verzögerungen bei der Auszahlung vermeidest."
 h1: "Casino-Verifizierung: Welche Dokumente du brauchst und wie lange es dauert"
 order: 3
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 Fast jedes Online Casino will vor der ersten Auszahlung wissen, wer du bist. Diese Prüfung heißt Verifizierung oder KYC (*Know Your Customer*). Sie ist der häufigste Grund, warum eine Auszahlung länger dauert als erwartet.
@@ -36,3 +36,22 @@ Das reicht von wenigen Stunden bis zu mehreren Tagen. Richtwerte der Anbieter zu
 ## Wenn die Verifizierung hängt
 
 Frag zuerst beim Kundendienst nach, welches Dokument fehlt, und lass dir die Antwort schriftlich geben. Notiere Datum und Inhalt jeder Anfrage. Werden immer neue Dokumente verlangt, ohne dass ein Grund genannt wird, ist das ein Warnsignal. Zahle bei diesem Anbieter dann kein weiteres Geld ein.
+
+## Verifizierung und Bonus
+
+Ein aktiver Bonus und eine fehlende Verifizierung bremsen die erste Auszahlung doppelt: Erst muss der Umsatz erfüllt sein, dann prüft das Casino deine Dokumente. Wer schnell an sein Geld will, verifiziert direkt nach der Anmeldung. Welche Anbieter welche Auszahlungslimits haben, steht unter [Schnelle Auszahlung](../../schnelle-auszahlung/).
+
+## Dokumente sicher hochladen
+
+- Lade Dokumente nur im Kundenkonto auf der offiziellen Website hoch, nie per E-Mail an unbekannte Adressen.
+- Schwärze auf Kontoauszügen alles, was nicht verlangt ist, etwa einzelne Buchungen.
+- Achte auf die richtige Adresse der Website: Von manchen Casinos sind Kopien unter ähnlichen Domains im Umlauf.
+- Verwende für dein Casino-Konto ein eigenes, starkes Passwort.
+
+## Häufige Fragen
+
+**Kann ich ohne Verifizierung spielen?** Einzahlen und spielen ist oft vor der Prüfung möglich, auszahlen in der Regel nicht.
+
+**Warum wird ein Selfie verlangt?** Damit das Casino prüfen kann, dass der Ausweis wirklich dir gehört.
+
+**Was passiert, wenn die Daten nicht übereinstimmen?** Die Auszahlung wird zurückgehalten, bis die Abweichung geklärt ist. Name und Adresse im Konto müssen mit den Dokumenten übereinstimmen.

@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
     `> ${SITE.description}`,
     '',
     '## Bonus-Analysen',
-    ...casinos.map((c) => `- [${c.data.name} Erfahrungen](${absoluteUrl(`/online-casinos/${c.id}/`, site)}): ${c.data.summary}`),
+    ...casinos.map((c) => `- [${c.data.name} Bonus](${absoluteUrl(`/online-casinos/${c.id}/`, site)}): ${c.data.summary}`),
     '',
     '## Übersichten',
     `- [Casino Bonus Vergleich](${absoluteUrl('/casino-bonus/', site)}): Boni nach Bonuswert sortiert`,
