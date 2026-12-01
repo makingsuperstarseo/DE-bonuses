@@ -7,6 +7,12 @@ export function url(path = '/'): string {
   return `${BASE}${clean}`;
 }
 
+// Vorschaubild einer Seite, erzeugt von og-images.mjs: /og/<pfad>.jpg (Startseite: /og/index.jpg)
+export function ogImagePath(pathname: string): string {
+  const p = pathname.replace(BASE, '').replace(/^\/|\/$/g, '');
+  return `/og/${p || 'index'}.jpg`;
+}
+
 export function absoluteUrl(path: string, site: URL | undefined): string {
   return new URL(url(path), site).href;
 }

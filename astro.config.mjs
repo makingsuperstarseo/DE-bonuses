@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import ogImages from './og-images.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // lastmod für die Sitemap aus dem Feld „updated“ der Inhaltsdateien
@@ -35,5 +36,6 @@ export default defineConfig({
         return item;
       },
     }),
+    ogImages(),
   ],
 });

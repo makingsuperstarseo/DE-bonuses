@@ -1,7 +1,7 @@
 ---
 // Ein zentraler Ort für alle Meta-Tags im <head>.
 import { SITE, INDEXING_ENABLED } from '../consts';
-import { absoluteUrl } from '../lib/url';
+import { absoluteUrl, ogImagePath } from '../lib/url';
 
 interface Props {
   title: string;
@@ -17,7 +17,7 @@ const noindex = pageNoindex || !INDEXING_ENABLED;
 // Canonical aus der site-Konfiguration, ohne Query-Parameter (z. B. UTM)
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
-const ogImage = absoluteUrl('/og-default.jpg', Astro.site);
+const ogImage = absoluteUrl(ogImagePath(Astro.url.pathname), Astro.site);
 const robots = noindex
   ? 'noindex, follow'
   : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';

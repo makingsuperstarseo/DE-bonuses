@@ -77,7 +77,7 @@ const articleSchema = {
   author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
   publisher: { '@id': absoluteUrl('/#organization', Astro.site) },
   mainEntityOfPage: absoluteUrl(path, Astro.site),
-  image: absoluteUrl('/og-default.jpg', Astro.site),
+  image: absoluteUrl(`/og/online-casinos/${casino.id}.jpg`, Astro.site),
 };
 
 // Eckdaten in Gruppen. Leere Felder (null) werden nicht angezeigt:
@@ -372,11 +372,35 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
   {weitere.length > 0 && (
     <aside class="weitere" aria-labelledby="weitere-tests">
       <h2 id="weitere-tests">Alternativen zu {c.name}</h2>
-      <ul>
-        {weitere.map((w) => (
-          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Bonus</a> <span>{w.data.bonus}</span></li>
-        ))}
-      </ul>
+      <p>{c.name} im direkten Vergleich mit ähnlichen Anbietern aus unserem Vergleich:</p>
+      <div class="table-scroll">
+        <table class="alt-table">
+          <thead>
+            <tr>
+              <th scope="col">Anbieter</th>
+              <th scope="col">Willkommensbonus</th>
+              <th scope="col" class="num">Min. Einzahlung</th>
+              <th scope="col" class="num">Umsatz</th>
+              <th scope="col" class="num">Bonuswert</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[casino, ...weitere].map((w) => {
+              const bw = bonusWert(w.data);
+              return (
+                <tr class:list={{ aktuell: w.id === casino.id }}>
+                  <th scope="row">{w.id === casino.id ? w.data.name : <a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Bonus</a>}</th>
+                  <td>{w.data.bonus}</td>
+                  <td class="num">{eur(w.data.minDeposit)}</td>
+                  <td class="num">{w.data.wagerCash === 0 ? 'ohne' : `${w.data.wagerCash}×`}</td>
+                  <td class:list={['num', 'wert', bw && (bw.wert >= 0 ? 'plus' : 'minus')]}>{bw ? `${bw.wert > 0 ? '+' : ''}${eur(Math.round(bw.wert))}` : '–'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p class="small-link">Alle Anbieter im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a> oder bis zu drei nebeneinander im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.</p>
     </aside>
   )}
 </Base>
@@ -773,6 +797,14 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     margin-top: 0.25rem;
     color: var(--ink-soft);
     font-size: var(--step--1);
+  }
+
+  .alt-table {
+    min-width: 40rem;
+  }
+  .alt-table tr.aktuell > * {
+    background: var(--felt-soft);
+    font-weight: 700;
   }
 
   /* ── Mobile Angebotsleiste ── */
