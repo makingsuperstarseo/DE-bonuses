@@ -8,8 +8,10 @@ import { url } from '../lib/url';
   description="Diese Seite gibt es nicht oder nicht mehr. Über die Startseite und die Bereiche Online Casinos, Spiele und Ratgeber findest du weiter."
   noindex
 >
-  <h1>Diese Seite gibt es nicht</h1>
-  <p class="lead">Vielleicht hat sich die Adresse geändert. Hier geht es weiter:</p>
+  <Fragment slot="head">
+    <h1>Diese Seite gibt es nicht</h1>
+    <p class="lead">Vielleicht hat sich die Adresse geändert. Hier geht es weiter:</p>
+  </Fragment>
   <ul>
     <li><a href={url('/')}>Startseite mit Umsatzrechner</a></li>
     <li><a href={url('/online-casinos/')}>Online Casinos im Vergleich</a></li>

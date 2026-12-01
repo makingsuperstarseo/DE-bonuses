@@ -39,8 +39,10 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
     { label: 'Vergleich', href: '/online-casinos/vergleich/' },
   ]}
 >
-  <h1>Online Casinos vergleichen</h1>
-  <p class="lead">Wähle bis zu drei Anbieter. Die Tabelle zeigt sie direkt nebeneinander.</p>
+  <Fragment slot="head">
+    <h1>Online Casinos vergleichen</h1>
+    <p class="lead">Wähle bis zu drei Anbieter. Die Tabelle zeigt sie direkt nebeneinander.</p>
+  </Fragment>
 
   <fieldset class="auswahl" data-auswahl hidden>
     <legend>Anbieter auswählen (max. 3)</legend>

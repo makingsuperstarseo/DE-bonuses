@@ -165,13 +165,13 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
   ogType="article"
   noindex={c.entwurf}
 >
+  <header class="review-head" slot="head">
+    <h1>{voll} Erfahrungen {jahr}</h1>
+    <p class="lead">{c.summary}</p>
+    <p class="meta">Zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
+  </header>
   {c.entwurf && <p class="draft-flag">Entwurf: Dieser Test ist noch nicht fertig und für Suchmaschinen gesperrt. Mit <code>entwurf: true</code> wird er beim Einschalten der Indexierung automatisch ausgeblendet.</p>}
   <article>
-    <header class="review-head">
-      <h1>{voll} Erfahrungen {jahr}</h1>
-      <p class="lead">{c.summary}</p>
-      <p class="meta">Zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
-    </header>
 
     <div class="review-layout">
       {/* Seitenleiste: auf dem Desktop rechts und mitlaufend, auf dem Handy direkt unter der Überschrift */}

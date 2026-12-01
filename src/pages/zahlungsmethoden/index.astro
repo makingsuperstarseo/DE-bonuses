@@ -11,12 +11,17 @@ const methoden = await getZahlungsmethoden();
   crumbs={[{ label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' }]}
   noindex={methoden.length === 0}
 >
-  <h1>Zahlungsmethoden im Online Casino</h1>
-  <p class="lead">Welche Casinos du mit welcher Methode nutzen kannst und wie schnell die Auszahlung in unserem Test ankam.</p>
+  <Fragment slot="head">
+    <h1>Zahlungsmethoden im Online Casino</h1>
+    <p class="lead">Welche Casinos du mit welcher Methode nutzen kannst und wie schnell die Auszahlung in unserem Test ankam.</p>
+  </Fragment>
   {methoden.length ? (
     <ul class="methoden">
       {methoden.map((m) => (
-        <li><a href={url(`/zahlungsmethoden/${m.slug}/`)}>Online Casinos mit {m.name}</a> <span>{m.casinos.length} Anbieter</span></li>
+        <li>
+          <a href={url(`/zahlungsmethoden/${m.slug}/`)}><span class="name">{m.name}</span><span class="sr-only"> – Online Casinos mit {m.name}</span></a>
+          <span class="count">{m.casinos.length} {m.casinos.length === 1 ? 'Anbieter' : 'Anbieter'}</span>
+        </li>
       ))}
     </ul>
   ) : (
@@ -28,16 +33,53 @@ const methoden = await getZahlungsmethoden();
   .methoden {
     list-style: none;
     padding: 0;
-    max-width: var(--measure);
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
   }
   .methoden li {
-    border-top: 1px solid var(--line);
-    padding-block: 0.75rem;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    padding: var(--space-2) var(--space-3);
+    border-left: 4px solid var(--felt);
   }
-  .methoden span {
+  .methoden li:hover {
+    box-shadow: var(--shadow-2);
+  }
+  .methoden a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .methoden a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .methoden li:hover .name {
+    color: var(--felt);
+    text-decoration: underline;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+  .count {
     color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 </style>

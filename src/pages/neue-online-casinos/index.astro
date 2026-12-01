@@ -17,8 +17,10 @@ const neu = (await getCasinos())
   crumbs={[{ label: 'Neue Online Casinos', href: '/neue-online-casinos/' }]}
   noindex={neu.length === 0}
 >
-  <h1>Neue Online Casinos</h1>
-  <p class="lead">Anbieter, die seit {jahr - 2} gestartet sind, mit unserem Testurteil.</p>
+  <Fragment slot="head">
+    <h1>Neue Online Casinos</h1>
+    <p class="lead">Anbieter, die seit {jahr - 2} gestartet sind, mit unserem Testurteil.</p>
+  </Fragment>
 
   {neu.length ? (
     <div class="table-scroll">

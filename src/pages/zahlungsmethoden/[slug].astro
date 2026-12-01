@@ -21,11 +21,13 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
     { label: m.name, href: `/zahlungsmethoden/${m.slug}/` },
   ]}
 >
-  <h1>Online Casinos mit {m.name}</h1>
-  <p class="lead">
-    {m.casinos.length} der von uns getesteten Casinos akzeptieren {m.name}. Die Auszahlungsdauer stammt aus unseren
-    eigenen Tests, nicht aus den Angaben der Anbieter.
-  </p>
+  <Fragment slot="head">
+    <h1>Online Casinos mit {m.name}</h1>
+    <p class="lead">
+      {m.casinos.length} der von uns getesteten Casinos akzeptieren {m.name}. Die Auszahlungsdauer stammt aus unseren
+      eigenen Tests, nicht aus den Angaben der Anbieter.
+    </p>
+  </Fragment>
   <div class="table-scroll">
     <table>
       <thead>

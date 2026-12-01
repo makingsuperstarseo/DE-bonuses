@@ -10,11 +10,13 @@ import { url } from '../../lib/url';
   description="Online Casinos im Vergleich: Willkommensbonus, Mindesteinzahlung und Umsatzbedingungen übersichtlich gegenübergestellt und nachgerechnet."
   crumbs={[{ label: 'Online Casinos', href: '/online-casinos/' }]}
 >
-  <h1>Online Casinos im Vergleich</h1>
-  <p class="lead">
-    Bonus, Mindesteinzahlung und Umsatzbedingungen auf einen Blick. Die Bewertung richtet sich nach den echten Kosten
-    eines Bonus, nicht nach seiner Höhe.
-  </p>
+  <Fragment slot="head">
+    <h1>Online Casinos im Vergleich</h1>
+    <p class="lead">
+      Bonus, Mindesteinzahlung und Umsatzbedingungen auf einen Blick. Die Bewertung richtet sich nach den echten Kosten
+      eines Bonus, nicht nach seiner Höhe.
+    </p>
+  </Fragment>
 
   <CasinoTable />
 

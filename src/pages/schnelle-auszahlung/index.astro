@@ -19,11 +19,13 @@ const jahr = new Date().getFullYear();
   crumbs={[{ label: 'Schnelle Auszahlung', href: '/schnelle-auszahlung/' }]}
   noindex={getestet.length === 0}
 >
-  <h1>Online Casinos mit schneller Auszahlung</h1>
-  <p class="lead">
-    Fast jedes Casino wirbt mit „sofortiger Auszahlung“. Wir verlassen uns nicht darauf: Die Zeiten unten haben wir
-    selbst gemessen, von der Auszahlungsanfrage bis zum Geldeingang.
-  </p>
+  <Fragment slot="head">
+    <h1>Online Casinos mit schneller Auszahlung</h1>
+    <p class="lead">
+      Fast jedes Casino wirbt mit „sofortiger Auszahlung“. Wir verlassen uns nicht darauf: Die Zeiten unten haben wir
+      selbst gemessen, von der Auszahlungsanfrage bis zum Geldeingang.
+    </p>
+  </Fragment>
 
   {getestet.length ? (
     <div class="table-scroll">
@@ -46,7 +48,14 @@ const jahr = new Date().getFullYear();
       </table>
     </div>
   ) : (
-    <p>Die Rangliste erscheint, sobald unsere ersten Auszahlungstests abgeschlossen sind.</p>
+    <div class="leer card">
+      <p class="leer-titel">Die ersten Auszahlungstests laufen</p>
+      <p>
+        Wir zahlen bei jedem Casino echtes Geld ein und messen, wie lange die Auszahlung bis aufs Konto braucht. Sobald
+        das Geld angekommen ist, erscheint der Anbieter hier mit seiner Zeit. Bis dahin findest du alle Anbieter mit
+        Bonus und Bewertung unter <a href={url('/online-casinos/')}>Online Casinos</a>.
+      </p>
+    </div>
   )}
 
   <div class="prose mehr">
@@ -66,6 +75,19 @@ const jahr = new Date().getFullYear();
 </Base>
 
 <style>
+  .leer {
+    max-width: var(--measure);
+    border-left: 4px solid var(--brass);
+  }
+  .leer-titel {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    margin-bottom: 0.4rem;
+  }
+  .leer p:last-child {
+    margin-bottom: 0;
+  }
   .mehr {
     margin-top: var(--space-4);
   }

@@ -29,12 +29,35 @@ const hubs = [
   title="Casino-Boni nachgerechnet: Umsatz und echte Kosten | Bonuslupe"
   description="Wie viel musst du für einen Casino-Bonus wirklich umsetzen? Unser Rechner zeigt Umsatz und erwarteten Verlust – dazu Testberichte im Vergleich."
 >
-  <section class="hero">
-    <h1>Casino-Boni, nachgerechnet</h1>
-    <p class="lead">
-      Ein Bonus von 100 % klingt nach geschenktem Geld. Ob er sich lohnt, entscheiden die Umsatzbedingungen. Rechne nach,
-      bevor du einzahlst.
-    </p>
+  <section class="hero" slot="head">
+    <div>
+      <h1>Casino-Boni, nachgerechnet</h1>
+      <p class="lead">
+        Ein Bonus von 100 % klingt nach geschenktem Geld. Ob er sich lohnt, entscheiden die Umsatzbedingungen. Rechne nach,
+        bevor du einzahlst.
+      </p>
+    </div>
+    {/* Motiv: die Lupe über dem Kleingedruckten eines Bonusangebots */}
+    <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Eine Lupe vergrößert im Kleingedruckten eines Bonusangebots die Umsatzbedingung 40×">
+      <g transform="rotate(-4 200 150)">
+        <rect x="40" y="40" width="300" height="210" rx="16" fill="#f3f6f4"/>
+        <text x="66" y="92" font-family="Bricolage Grotesque Variable, sans-serif" font-weight="750" font-size="40" fill="#0a3128">100 % Bonus</text>
+        <text x="66" y="124" font-family="Atkinson Hyperlegible Next Variable, sans-serif" font-size="17" fill="#4a5753">bis zu 100 € für Neukunden</text>
+        <g fill="#c9d4cf">
+          <rect x="66" y="158" width="244" height="6" rx="3"/>
+          <rect x="66" y="174" width="210" height="6" rx="3"/>
+          <rect x="66" y="190" width="232" height="6" rx="3"/>
+          <rect x="66" y="206" width="150" height="6" rx="3"/>
+          <rect x="66" y="222" width="196" height="6" rx="3"/>
+        </g>
+      </g>
+      <g>
+        <line x1="335" y1="262" x2="392" y2="292" stroke="#c89b3c" stroke-width="16" stroke-linecap="round"/>
+        <circle cx="290" cy="222" r="62" fill="#ffffff" stroke="#c89b3c" stroke-width="10"/>
+        <text x="290" y="218" text-anchor="middle" font-family="Bricolage Grotesque Variable, sans-serif" font-weight="750" font-size="40" fill="#b8312f">40×</text>
+        <text x="290" y="244" text-anchor="middle" font-family="Atkinson Hyperlegible Next Variable, sans-serif" font-size="15" fill="#17201d">Umsatz</text>
+      </g>
+    </svg>
   </section>
 
   <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
@@ -87,11 +110,25 @@ const hubs = [
 
 <style>
   .hero {
-    padding-block: var(--space-2) 0;
+    display: grid;
+    gap: var(--space-3);
+    align-items: center;
+    padding-top: var(--space-2);
   }
-  /* Rechner direkt unter der Einleitung, ohne großes Loch */
-  .hero + :global(section) {
-    margin-top: var(--space-3);
+  .hero-art {
+    display: none;
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+    .hero-art {
+      display: block;
+      width: 100%;
+      max-width: 26rem;
+      justify-self: end;
+      filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.25));
+    }
   }
   .hubs {
     list-style: none;

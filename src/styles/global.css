@@ -7,7 +7,7 @@
   --felt: #0e4b3b;
   --felt-deep: #0a3128;
   --felt-soft: #e3efe9;
-  --paper: #f5f7f6;
+  --paper: #f3f6f4;
   --surface: #ffffff;
   --ink: #17201d;
   --ink-soft: #4a5753;
@@ -16,6 +16,8 @@
   --chip-soft: #fbe9e7;
   --brass: #9a7426;
   --focus: #1d6fd1;
+  --band: #0a3128;
+  --band-ink-soft: #c3d9cf;
 
   --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
@@ -220,6 +222,9 @@ tr:last-child > * {
 .num {
   text-align: right;
   white-space: nowrap;
+}
+tbody tr:hover > * {
+  background: var(--felt-soft);
 }
 thead th {
   font-family: var(--font-display);

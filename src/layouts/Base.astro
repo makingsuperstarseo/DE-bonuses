@@ -31,6 +31,8 @@ const nav = [
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(url(href));
 const year = new Date().getFullYear();
+// Seitenkopf im grünen Filz-Band, wenn die Seite einen Slot „head“ liefert
+const hasHead = Astro.slots.has('head');
 ---
 
 <!doctype html>
@@ -75,9 +77,19 @@ const year = new Date().getFullYear();
       </div>
     </header>
 
-    <main id="inhalt" class="wrap main">
-      {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
-      <slot />
+    <main id="inhalt">
+      {hasHead && (
+        <div class="band">
+          <div class="wrap band-inner">
+            {crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+            <slot name="head" />
+          </div>
+        </div>
+      )}
+      <div class:list={['sheet', { 'on-band': hasHead }]}>
+        {!hasHead && crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
+        <slot />
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -133,8 +145,9 @@ const year = new Date().getFullYear();
 
 <style>
   .site-header {
-    background: var(--felt-deep);
+    background: var(--band);
     color: #f2f7f4;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
   .header-inner {
     display: flex;
@@ -186,15 +199,85 @@ const year = new Date().getFullYear();
     padding: 0.1rem 0.55rem;
     font-size: 0.9rem;
   }
-  .main {
+  /* Grünes Filz-Band: Brotkrumen, H1, Einleitung. Feines Rauschen als Filzstruktur, ein Lupenring als Motiv. */
+  .band {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--band);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(110% 120% at 30% -20%, #155c48 0%, transparent 60%);
+    color: var(--band-ink-soft);
+    padding-block: var(--space-2) calc(var(--space-4) + 3rem);
+  }
+  .band::after {
+    content: '';
+    position: absolute;
+    right: max(-8rem, calc(50% - 44rem));
+    top: -9rem;
+    width: 26rem;
+    aspect-ratio: 1;
+    border: 2.2rem solid rgb(255 255 255 / 0.035);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .band-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .band :global(h1) {
+    color: #fff;
+    margin-top: var(--space-2);
+    max-width: 22ch;
+  }
+  .band :global(.lead) {
+    color: var(--band-ink-soft);
+    margin-bottom: 0;
+  }
+  .band :global(.meta),
+  .band :global(.updated) {
+    color: #9dbcaf;
+  }
+  .band :global(a) {
+    color: #e3f1ea;
+  }
+  .band :global(.crumbs),
+  .band :global(.crumbs *) {
+    color: #9dbcaf !important;
+  }
+  .band :global(.crumbs a:hover) {
+    color: #fff !important;
+  }
+
+  /* Papierbogen, der auf dem Band liegt */
+  .sheet {
+    width: min(100% - 2.5rem, var(--wide));
+    margin-inline: auto;
     padding-block: var(--space-4) var(--space-5);
-    min-height: 60vh;
+    min-height: 50vh;
+  }
+  .sheet.on-band {
+    position: relative;
+    width: min(100% - 1rem, calc(var(--wide) + 5rem));
+    margin-top: -3rem;
+    padding-inline: clamp(0.75rem, 3vw, 2.5rem);
+    background: var(--paper);
+    border-radius: 22px 22px 0 0;
+  }
+  /* Kein doppelter Abstand oben im Bogen */
+  .sheet.on-band > :global(:first-child),
+  .sheet.on-band > :global(:first-child > h2:first-child),
+  .sheet.on-band > :global(section:first-child > h2:first-child) {
+    margin-top: 0;
   }
   .site-footer {
-    border-top: 1px solid var(--line);
-    background: var(--surface);
+    border-top: 3px solid var(--brass);
+    background: var(--band);
     font-size: var(--step--1);
-    color: var(--ink-soft);
+    color: var(--band-ink-soft);
+  }
+  .site-footer a {
+    color: #e3f1ea;
   }
   .footer-grid {
     display: grid;
@@ -206,7 +289,7 @@ const year = new Date().getFullYear();
     font-family: var(--font-display);
     font-weight: 750;
     font-size: var(--step-1);
-    color: var(--ink);
+    color: #fff;
   }
   .footer-grid li {
     margin-bottom: 0.4rem;
@@ -219,19 +302,19 @@ const year = new Date().getFullYear();
   .footer-head {
     font-family: var(--font-display);
     font-weight: 700;
-    color: var(--ink);
+    color: #fff;
     margin-bottom: 0.5rem;
   }
   .footer-nav a {
-    color: var(--ink-soft);
+    color: var(--band-ink-soft);
     text-decoration: none;
   }
   .footer-nav a:hover {
-    color: var(--felt);
+    color: #fff;
     text-decoration: underline;
   }
   .footer-base {
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
     padding-block: var(--space-2);
   }
   .footer-base p {

@@ -21,8 +21,10 @@ const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.p
 ---
 
 <Base title={title} description={description} crumbs={[{ label, href: path }]} noindex={casinos.length < 2}>
-  <h1>{h1}</h1>
-  <p class="lead">{lead}</p>
+  <Fragment slot="head">
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+  </Fragment>
 
   {casinos.length ? (
     <div class="table-scroll">

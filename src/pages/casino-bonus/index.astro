@@ -19,11 +19,13 @@ const jahr = new Date().getFullYear();
   description="Casino-Boni nach echtem Wert sortiert: Willkommensbonus, Umsatz, Bonus Codes und Bonus ohne Einzahlung aller getesteten Casinos im Vergleich."
   crumbs={[{ label: 'Casino Bonus', href: '/casino-bonus/' }]}
 >
-  <h1>Casino Bonus Vergleich</h1>
-  <p class="lead">
-    Die meisten Vergleiche sortieren nach der Höhe des Bonus. Wir sortieren nach seinem Wert: Bonus minus dem
-    Geld, das beim Umsetzen im Schnitt verloren geht.
-  </p>
+  <Fragment slot="head">
+    <h1>Casino Bonus Vergleich</h1>
+    <p class="lead">
+      Die meisten Vergleiche sortieren nach der Höhe des Bonus. Wir sortieren nach seinem Wert: Bonus minus dem
+      Geld, das beim Umsetzen im Schnitt verloren geht.
+    </p>
+  </Fragment>
 
   <h2>Willkommensbonus: Rangliste nach Bonuswert</h2>
   <div class="table-scroll">

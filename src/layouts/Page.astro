@@ -18,10 +18,12 @@ const dateText = updated?.toLocaleDateString('de-DE', { day: 'numeric', month: '
 ---
 
 <Base title={title} description={description} crumbs={crumbs} noindex={noindex} schema={schema}>
-  <article class="prose">
+  <Fragment slot="head">
     <h1>{h1}</h1>
     {lead && <p class="lead">{lead}</p>}
     {updated && <p class="updated">Aktualisiert am <time datetime={updated.toISOString().slice(0, 10)}>{dateText}</time></p>}
+  </Fragment>
+  <article class="prose">
     <slot />
   </article>
 </Base>

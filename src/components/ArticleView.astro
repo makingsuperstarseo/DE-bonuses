@@ -41,7 +41,7 @@ const articleSchema = {
   schema={[articleSchema]}
   ogType="article"
 >
-  <header class="article-head">
+  <header class="article-head" slot="head">
     <h1>{entry.data.h1}</h1>
     <p class="meta">
       <span>Von der <a href={url('/ueber-uns/')}>{SITE.author}</a></span>
