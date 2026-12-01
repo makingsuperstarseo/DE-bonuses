@@ -119,10 +119,107 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
     mit eigenem Umsatz gutgeschrieben wird: Nur Echtgeld-Cashback ist sofort auszahlbar.
   </p>
 
+  <h2>Bonusarten im Überblick</h2>
+  <ul class="arten">
+    <li><a href={url('/freispiele/')}><strong>Freispiele</strong><span>Gratis-Drehs an Slots, Gewinne meist mit eigenem Umsatz.</span></a></li>
+    <li><a href={url('/cashback-casino/')}><strong>Cashback</strong><span>Ein Teil der Verluste kommt zurück, als Echt- oder Bonusgeld.</span></a></li>
+    <li><a href={url('/casino-10-euro-einzahlung/')}><strong>Bonus ab 10 €</strong><span>Willkommensbonus schon mit kleiner Einzahlung.</span></a></li>
+    <li><a href={url('/krypto-casinos/')}><strong>Krypto-Bonus</strong><span>Boni für Einzahlungen mit Bitcoin und anderen Coins.</span></a></li>
+    <li><a href={url('/casino-mit-sportwetten/')}><strong>Sportbonus</strong><span>Eigenes Angebot für Wetten, meist statt des Casino-Bonus.</span></a></li>
+    <li><a href={url('/live-casino/')}><strong>Live-Casino-Bonus</strong><span>Selten: Live-Spiele zählen beim Umsatz meist kaum.</span></a></li>
+  </ul>
+
+  <section class="faq" aria-labelledby="faq-bonus">
+    <h2 id="faq-bonus">Häufige Fragen zum Casino Bonus</h2>
+    <details>
+      <summary>Wie wird der Bonuswert berechnet?</summary>
+      <p>Bonus minus erwarteter Verlust beim Umsetzen. Der Verlust ist der nötige Umsatz mal 4 % Hausvorteil (bei 96 % Auszahlungsquote). Die genaue Formel steht unter <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.</p>
+    </details>
+    <details>
+      <summary>Warum ist ein großer Bonus oft weniger wert als ein kleiner?</summary>
+      <p>Weil der nötige Umsatz mit dem Bonus wächst. 8.000 € Bonus mit 35× Umsatz bedeuten 280.000 € Einsätze; dabei gehen im Schnitt 11.200 € verloren. Ein kleiner Bonus mit gleichem Umsatz kostet absolut viel weniger.</p>
+    </details>
+    <details>
+      <summary>Was ist ein Sticky-Bonus?</summary>
+      <p>Bei einem Sticky-Bonus sind Einzahlung und Bonus bis zum Ende des Umsatzes zusammen gesperrt. Bei einem Non-Sticky-Bonus spielst du zuerst mit deinem eigenen Geld und kannst Gewinne daraus auszahlen, bevor das Bonusgeld ins Spiel kommt.</p>
+    </details>
+    <details>
+      <summary>Welche Zahlungsmethoden sind vom Bonus ausgeschlossen?</summary>
+      <p>Häufig E-Wallets wie Skrill und Neteller. Welche Methoden ein Anbieter ausschließt, steht in der jeweiligen Bonus-Analyse unter „Kein Bonus bei Einzahlung mit“.</p>
+    </details>
+  </section>
+
   <Notice18 />
 </Base>
 
 <style>
+  .faq details {
+    background: var(--surface);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-1);
+    margin-bottom: 0.6rem;
+    max-width: 52rem;
+  }
+  .faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.85rem var(--space-2);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--felt);
+    transition: transform 0.15s;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq details p {
+    margin: 0;
+    padding: 0 var(--space-2) var(--space-2);
+    color: var(--ink-soft);
+  }
+  .arten {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .arten a {
+    display: grid;
+    gap: 0.25rem;
+    height: 100%;
+    padding: var(--space-2);
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    border-left: 4px solid var(--felt);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .arten a:hover {
+    box-shadow: var(--shadow-2);
+  }
+  .arten a:hover strong {
+    color: var(--felt);
+    text-decoration: underline;
+  }
+  .arten span {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
   .duo {
     display: grid;
     gap: var(--space-2);

@@ -7,6 +7,7 @@ import Notice18 from '../../components/Notice18.astro';
 import Toc from '../../components/Toc.astro';
 import { url, absoluteUrl } from '../../lib/url';
 import { SITE, AUTHOR } from '../../consts';
+import { getZahlungsmethoden, methodenSlug } from '../../lib/casinos';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
 import { getCasinos, bonusWert, eur, schwesterCasinos } from '../../lib/casinos';
 
@@ -76,11 +77,14 @@ const articleSchema = {
   author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
   publisher: { '@id': absoluteUrl('/#organization', Astro.site) },
   mainEntityOfPage: absoluteUrl(path, Astro.site),
+  image: absoluteUrl('/og-default.jpg', Astro.site),
 };
 
 // Eckdaten in Gruppen. Leere Felder (null) werden nicht angezeigt:
 // eine Zeile mit „–“ hilft niemandem und macht die Tabelle nur länger.
-type Row = { label: string; value: string | null; kind?: 'wert' | 'code' };
+type Row = { label: string; value: string | null; kind?: 'wert' | 'code' | 'methoden' };
+// Zahlungsmethoden mit eigener Seite (ab 2 Anbietern) werden verlinkt
+const methodenMitSeite = new Set((await getZahlungsmethoden()).map((m) => m.slug));
 const leer = (v: unknown) => v === null || v === undefined || v === '';
 const jaNeinOderNull = (v: boolean | null) => (v === null ? null : v ? 'ja' : 'nein');
 const factGroups: { title: string; rows: Row[] }[] = [
@@ -106,7 +110,7 @@ const factGroups: { title: string; rows: Row[] }[] = [
     rows: [
       { label: 'Auszahlungsdauer (Richtwert)', value: c.auszahlungsdauer },
       { label: 'Auszahlungslimit', value: c.maxAuszahlung },
-      { label: 'Zahlungsmethoden', value: c.zahlungsmethoden.join(', ') || null },
+      { label: 'Zahlungsmethoden', value: c.zahlungsmethoden.join(', ') || null, kind: 'methoden' },
     ],
   },
   {
@@ -206,6 +210,10 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
                 <td>
                   {r.kind === 'wert' && wert ? (
                     <strong class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{r.value}</strong>
+                  ) : r.kind === 'methoden' ? (
+                    c.zahlungsmethoden.map((zm, i) => (
+                      <>{i > 0 && ', '}{methodenMitSeite.has(methodenSlug(zm)) ? <a href={url(`/zahlungsmethoden/${methodenSlug(zm)}/`)}>{zm}</a> : zm}</>
+                    ))
                   ) : r.kind === 'code' ? (
                     <code class="code">{r.value}</code>
                   ) : (

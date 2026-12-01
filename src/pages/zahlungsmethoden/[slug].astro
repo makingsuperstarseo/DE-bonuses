@@ -3,18 +3,20 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
 import { getZahlungsmethoden, eur, methodenSlug } from '../../lib/casinos';
+import { ZAHLUNGSINFO } from '../../data/zahlungsinfo';
 
 export async function getStaticPaths() {
   const methoden = await getZahlungsmethoden();
   return methoden.map((m) => ({ params: { slug: m.slug }, props: { m } }));
 }
 const { m } = Astro.props;
+const info = ZAHLUNGSINFO[m.name];
 // Detailangaben je Methode, falls im Testbericht eingetragen
 const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z) => methodenSlug(z.methode) === m.slug);
 ---
 
 <Base
-  title={`Online Casinos mit ${m.name}: ${m.casinos.length} Anbieter im Vergleich`}
+  title={`${m.name} Casinos ${new Date().getFullYear()}: ${m.casinos.length} Anbieter im Vergleich`}
   description={`Online Casinos mit ${m.name} im Vergleich: Mindesteinzahlung, Auszahlungslimit und Bonus von ${m.casinos.length} Anbietern, nachgerechnet und mit Stand-Datum.`}
   crumbs={[
     { label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' },
@@ -46,8 +48,32 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
       </tbody>
     </table>
   </div>
+  {info && (
+    <div class="prose info">
+      <h2>So funktioniert {m.name} im Online Casino</h2>
+      <p>{info.was}</p>
+      <div class="pc">
+        <div class="card"><h3>Vorteile</h3><ul>{info.plus.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="card"><h3>Nachteile</h3><ul>{info.minus.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <h2>Bonus mit {m.name}</h2>
+      <p>
+        Prüfe vor der Einzahlung, ob {m.name} für den Willkommensbonus zugelassen ist: Manche Anbieter schließen einzelne
+        Zahlungsmethoden vom Bonus aus. Was ein Bonus nach dem Umsetzen wert ist, zeigt der
+        <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
+      </p>
+    </div>
+  )}
   <p>
-    Alle Anbieter nebeneinander vergleichst du im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.
+    Alle Zahlungsmethoden im Überblick findest du unter <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>, alle
+    Anbieter nebeneinander im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.
   </p>
   <Notice18 />
 </Base>
+
+<style>
+  .info { margin-top: var(--space-4); }
+  .pc { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-bottom: var(--space-3); }
+  .pc h3 { margin: 0 0 0.5rem; }
+  .pc ul { margin: 0; }
+</style>

@@ -20,6 +20,15 @@ interface Props {
 }
 const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.props;
 const hatLinks = casinos.some((c) => c.data.partnerUrl);
+// Kurzfazit aus den Daten: beantwortet die Suchanfrage, bevor die Tabelle kommt
+const mitWert = casinos.map((c) => ({ c, w: bonusWert(c.data) })).filter((x) => x.w);
+const besterWert = [...mitWert].sort((a, b) => b.w!.wert - a.w!.wert)[0];
+const minEinz = Math.min(...casinos.map((c) => c.data.minDeposit));
+const guenstig = casinos.filter((c) => c.data.minDeposit === minEinz).map((c) => c.data.name);
+const mitUmsatz = casinos.filter((c) => c.data.wagerCash > 0);
+const minUmsatz = mitUmsatz.length ? Math.min(...mitUmsatz.map((c) => c.data.wagerCash)) : null;
+const niedrigUmsatz = mitUmsatz.filter((c) => c.data.wagerCash === minUmsatz).map((c) => c.data.name);
+const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
 ---
 
 <Base title={title} description={description} crumbs={[{ label, href: path }]} noindex={casinos.length < 2}>
@@ -28,6 +37,17 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
     <p class="lead">{lead}</p>
   </Fragment>
 
+  {casinos.length >= 2 && (
+    <div class="kurz card">
+      <p class="kurz-titel">Das Wichtigste in Kürze</p>
+      <ul>
+        {besterWert && <li><strong>Bester Bonuswert:</strong> <a href={url(`/online-casinos/${besterWert.c.id}/`)}>{besterWert.c.data.name}</a> mit {besterWert.w!.wert > 0 ? '+' : ''}{eur(Math.round(besterWert.w!.wert))}</li>}
+        <li><strong>Niedrigste Mindesteinzahlung:</strong> {eur(minEinz)} bei {liste(guenstig)}</li>
+        {minUmsatz !== null && <li><strong>Niedrigster Umsatz auf Bonusgeld:</strong> {minUmsatz}× bei {liste(niedrigUmsatz)}</li>}
+        <li><strong>Anbieter im Vergleich:</strong> {casinos.length}, Stand November 2026</li>
+      </ul>
+    </div>
+  )}
   {casinos.length ? (
     <div class="table-scroll">
       <table>
@@ -85,6 +105,23 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
     white-space: nowrap;
     color: var(--brass);
     font-weight: 700;
+  }
+  .kurz {
+    margin-bottom: var(--space-3);
+    border-left: 4px solid var(--brass);
+    max-width: 46rem;
+  }
+  .kurz-titel {
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .kurz ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .kurz li + li {
+    margin-top: 0.25rem;
   }
   .mehr {
     margin-top: var(--space-4);
