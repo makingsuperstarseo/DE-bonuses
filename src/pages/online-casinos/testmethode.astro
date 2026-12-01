@@ -5,8 +5,8 @@ import { DEFAULT_RTP } from '../../consts';
 ---
 
 <Page
-  title="So rechnen wir: Bonuswert und Vergleich erklärt"
-  description="Wie Bonuslupe Casino-Boni vergleicht: Quellen, Formel für den Bonuswert, Reihenfolge und was wir ausdrücklich nicht prüfen. Offen und nachrechenbar."
+  title="So rechnen wir: Bonuswert per Simulation erklärt"
+  description="Wie Bonuslupe Casino-Boni vergleicht: Quellen, Simulation mit 100 € Einzahlung, Bonuswert, Reihenfolge und Grenzen der Rechnung. Offen und nachvollziehbar."
   h1="So rechnen wir"
   lead="Unser Vergleich beruht auf den veröffentlichten Bonusbedingungen und einer offenen Formel. Hier steht, wie sie funktioniert und wo ihre Grenzen liegen."
   crumbs={[
@@ -30,31 +30,44 @@ import { DEFAULT_RTP } from '../../consts';
     beim Anbieter: Boni ändern sich oft.
   </p>
 
-  <h2>Die Formel für den Bonuswert</h2>
+  <h2>So entsteht der Bonuswert</h2>
+  <p>
+    Die einfache Rechnung „Bonus minus Umsatz mal Hausvorteil“ übertreibt bei großen Boni: Sie kann einen Verlust ergeben,
+    der größer ist als dein ganzes Guthaben. In Wirklichkeit endet das Spiel, sobald das Guthaben aufgebraucht ist.
+    Deshalb spielen wir jeden Bonus durch, statt ihn nur zu verrechnen:
+  </p>
   <ol>
-    <li><strong>Einzahlung:</strong> so hoch, dass der maximale Bonus ausgelöst wird.</li>
-    <li><strong>Nötiger Umsatz:</strong> Bonus mal Umsatzbedingung, bei „Einzahlung + Bonus“ entsprechend mehr.</li>
-    <li><strong>Erwarteter Verlust:</strong> Umsatz mal Hausvorteil. Wir rechnen mit einer Auszahlungsquote von {DEFAULT_RTP} %, also {100 - DEFAULT_RTP} % Hausvorteil.</li>
-    <li><strong>Bonuswert:</strong> Bonus minus erwarteter Verlust.</li>
+    <li><strong>Einzahlung:</strong> 100 €, oder die Mindesteinzahlung, wenn sie höher ist.</li>
+    <li><strong>Guthaben:</strong> Einzahlung plus Bonus laut Bonusbedingungen.</li>
+    <li><strong>Spiel:</strong> 1 € Einsatz pro Dreh an einem Slot mit mittlerer Volatilität und {DEFAULT_RTP} % Auszahlungsquote, bis der Umsatz erfüllt oder das Guthaben aufgebraucht ist.</li>
+    <li><strong>Wiederholung:</strong> 4.000 Durchläufe je Bonus, mit festem Startwert, damit die Zahlen bei jeder Aktualisierung gleich bleiben.</li>
+    <li><strong>Bonuswert:</strong> durchschnittliche Auszahlung minus Einzahlung. Dazu zeigen wir, in wie vielen Fällen der Umsatz geschafft wird.</li>
   </ol>
   <p>
-    Ein Beispiel: 100 € Bonus mit 40-fachem Umsatz bedeuten 4.000 € Einsätze. Bei {100 - DEFAULT_RTP} % Hausvorteil gehen
-    dabei im Schnitt 160 € verloren, der Bonus ist also rechnerisch −60 € wert. Mit eigenen Zahlen probierst du das im
-    <a href={url('/')}>Bonusrechner</a> aus.
+    Zum Vergleich spielen wir dieselbe Spielweise ohne Bonus durch. So siehst du in jeder Bonus-Analyse, ob du mit Bonus
+    besser dastehst als ohne, wenn du ohnehin spielen willst.
+  </p>
+
+  <h2>Was die Zahlen bedeuten</h2>
+  <p>
+    Ein Bonuswert von −15 € heißt: Von 100 € Einzahlung bekommst du im Schnitt 85 € zurück. Fast alle Werte sind negativ,
+    weil das Casino bei jedem Einsatz im Mittel einen kleinen Teil behält. Positiv sind sie bei Boni ohne oder mit sehr
+    niedrigem Umsatz. Mit einem Slot hoher Volatilität und höheren Einsätzen fällt der Durchschnitt oft besser aus, dafür
+    schaffst du den Umsatz seltener; das kannst du im <a href={url('/#rechner')}>Bonusrechner</a> ausprobieren.
   </p>
 
   <h2>Reihenfolge</h2>
   <p>
-    Unsere Ranglisten sind nach Bonuswert sortiert: Oben steht der Bonus, der nach dem Umsetzen im Schnitt am meisten
-    übrig lässt. Die Höhe des Bonus in der Werbung spielt dafür keine Rolle, und kein Anbieter kann sich einen Platz
-    kaufen.
+    Unsere Ranglisten sind nach Bonuswert sortiert. Die Höhe des Bonus in der Werbung spielt dafür keine Rolle, und kein
+    Anbieter kann sich einen Platz kaufen.
   </p>
 
   <h2>Grenzen der Rechnung</h2>
   <p>
-    Der Bonuswert ist ein Durchschnitt über sehr viele Spielrunden. Einzelne Sitzungen schwanken stark. Er sagt nichts
-    darüber, ob du gewinnst, sondern nur, wie teuer die Bedingungen im Mittel sind. Freispiele, Höchsteinsatz und
-    Fristen fließen nicht in die Zahl ein; sie stehen in jeder Bonus-Analyse gesondert.
+    Das Slot-Modell ist vereinfacht, und echte Spiele unterscheiden sich. Viele Willkommensboni verteilen sich außerdem auf
+    mehrere Einzahlungen; wir rechnen den angegebenen Prozentsatz auf eine Einzahlung, was bei solchen Paketen eher zu
+    günstig ist. Freispiele, Höchsteinsatz und Fristen fließen nicht in die Zahl ein; sie stehen in jeder Bonus-Analyse
+    gesondert.
   </p>
 
   <h2>Finanzierung</h2>

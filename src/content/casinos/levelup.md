@@ -75,7 +75,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "LevelUP Casino Bonus im Check: 350 % bis 8.000 € plus 350 Freispiele bei 35× Umsatz. Voll ausgeschöpft ist er rechnerisch −3.200 € wert."
+summary: "LevelUP Casino Bonus im Check: 350 % bis 8.000 € plus 350 Freispiele bei 35× Umsatz."
 pros:
   - "Höchster Maximalbonus in unserem Vergleich: bis 8.000 € plus 350 Freispiele"
   - "Umsatz 35× statt der verbreiteten 40×"
@@ -117,9 +117,9 @@ Der LevelUP Casino Bonus bringt 350 % bis 8.000 € plus 350 Freispiele. Die Min
 
 ## LevelUP Bonus nachgerechnet
 
-Für den vollen Bonus von 8.000 € zahlst du 2.286 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Unterm Strich ist der volle Bonus rechnerisch −3.200 € wert.
+Für den vollen Bonus von 8.000 € zahlst du 2.286 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 70 € Bonus, musst 2.450 € umsetzen und verlierst dabei im Schnitt 98 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## LevelUP Freispiele
 

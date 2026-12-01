@@ -69,7 +69,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "55Bet Casino Bonus im Check: 100 % bis 500 € bei 35× Umsatz. Voll ausgeschöpft ist er rechnerisch −200 € wert."
+summary: "55Bet Casino Bonus im Check: 100 % bis 500 € bei 35× Umsatz."
 pros:
   - "30 Tage Zeit für den Umsatz"
   - "Hohes Auszahlungslimit von 10.000 € pro Tag"
@@ -113,9 +113,9 @@ Der 55Bet Casino Bonus bringt 100 % bis 500 €. Die Mindesteinzahlung liegt bei
 
 ## 55Bet Bonus nachgerechnet
 
-Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 17.500 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 700 € verloren. Unterm Strich ist der volle Bonus rechnerisch −200 € wert.
+Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 17.500 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 700 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 10 € Einzahlung bekommst du 10 € Bonus, musst 350 € umsetzen und verlierst dabei im Schnitt 14 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Bonusbedingungen und 55Bet Bonus Code
 

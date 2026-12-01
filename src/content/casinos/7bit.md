@@ -74,7 +74,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "7bit Casino Bonus im Check: 400 % bis 7.000 € plus 250 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −4.200 € wert."
+summary: "7bit Casino Bonus im Check: 400 % bis 7.000 € plus 250 Freispiele bei 40× Umsatz."
 pros:
   - "Seit 2014 am Markt, der älteste Anbieter in unserem Vergleich"
   - "Starker Krypto-Fokus"
@@ -116,9 +116,9 @@ Der 7bit Casino Bonus bringt 400 % bis 7.000 € plus 250 Freispiele. Die Mindes
 
 ## 7bit Bonus nachgerechnet
 
-Für den vollen Bonus von 7.000 € zahlst du 1.750 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Unterm Strich ist der volle Bonus rechnerisch −4.200 € wert.
+Für den vollen Bonus von 7.000 € zahlst du 1.750 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 80 € Bonus, musst 3.200 € umsetzen und verlierst dabei im Schnitt 128 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## 7bit Freispiele
 

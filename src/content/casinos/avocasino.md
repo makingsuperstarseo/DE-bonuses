@@ -70,7 +70,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "Avocasino Bonus im Check: 400 % bis 4.000 € plus 200 Freispiele bei 30× Umsatz. Voll ausgeschöpft ist er rechnerisch −800 € wert."
+summary: "Avocasino Bonus im Check: 400 % bis 4.000 € plus 200 Freispiele bei 30× Umsatz."
 pros:
   - "Niedrigster Umsatz auf Bonusgeld in unserem Vergleich: 30×"
   - "Treue-Shop mit Münzen"
@@ -112,9 +112,9 @@ Der Avocasino Bonus bringt 400 % bis 4.000 € plus 200 Freispiele. Die Mindeste
 
 ## Avocasino Bonus nachgerechnet
 
-Für den vollen Bonus von 4.000 € zahlst du 1.000 € ein. Bei 30-fachem Umsatz auf das Bonusgeld musst du 120.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 4.800 € verloren. Unterm Strich ist der volle Bonus rechnerisch −800 € wert.
+Für den vollen Bonus von 4.000 € zahlst du 1.000 € ein. Bei 30-fachem Umsatz auf das Bonusgeld musst du 120.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 4.800 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 80 € Bonus, musst 2.400 € umsetzen und verlierst dabei im Schnitt 96 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Avocasino Freispiele
 

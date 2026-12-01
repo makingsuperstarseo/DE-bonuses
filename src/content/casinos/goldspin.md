@@ -75,7 +75,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "Goldspin Casino Bonus im Check: 100 % bis 1.500 € plus 100 Freispiele bei 35× Umsatz. Voll ausgeschöpft ist er rechnerisch −600 € wert."
+summary: "Goldspin Casino Bonus im Check: 100 % bis 1.500 € plus 100 Freispiele bei 35× Umsatz."
 pros:
   - "Mindesteinzahlung nur 10 €"
   - "Umsatz 35× auf Bonus und Freispiele"
@@ -115,9 +115,9 @@ Der Goldspin Casino Bonus bringt 100 % bis 1.500 € plus 100 Freispiele. Die Mi
 
 ## Goldspin Bonus nachgerechnet
 
-Für den vollen Bonus von 1.500 € zahlst du 1.500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 52.500 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 2.100 € verloren. Unterm Strich ist der volle Bonus rechnerisch −600 € wert.
+Für den vollen Bonus von 1.500 € zahlst du 1.500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 52.500 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 2.100 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 10 € Einzahlung bekommst du 10 € Bonus, musst 350 € umsetzen und verlierst dabei im Schnitt 14 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Goldspin Freispiele
 

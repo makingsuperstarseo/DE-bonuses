@@ -71,7 +71,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "Fortuneplay Casino Bonus im Check: 275 % bis 5.000 € plus 300 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −3.000 € wert."
+summary: "Fortuneplay Casino Bonus im Check: 275 % bis 5.000 € plus 300 Freispiele bei 40× Umsatz."
 pros:
   - "300 Freispiele im Willkommenspaket"
   - "Regelmäßige Reload-Boni mit Codes"
@@ -113,9 +113,9 @@ Der Fortuneplay Casino Bonus bringt 275 % bis 5.000 € plus 300 Freispiele. Die
 
 ## Fortuneplay Bonus nachgerechnet
 
-Für den vollen Bonus von 5.000 € zahlst du 1.818 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 199.980 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 7.999 € verloren. Unterm Strich ist der volle Bonus rechnerisch −3.000 € wert.
+Für den vollen Bonus von 5.000 € zahlst du 1.818 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 199.980 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 7.999 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 55 € Bonus, musst 2.200 € umsetzen und verlierst dabei im Schnitt 88 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Fortuneplay Freispiele
 

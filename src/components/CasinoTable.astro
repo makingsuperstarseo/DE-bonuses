@@ -2,7 +2,7 @@
 // Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
 import { url } from '../lib/url';
 import TableCta from './TableCta.astro';
-import { getCasinos, bonusWert } from '../lib/casinos';
+import { getCasinos, bonusWert, prozent } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
@@ -25,7 +25,8 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
         <th scope="col" class="num">Min. Einzahlung</th>
         <th scope="col" class="num">Umsatz Bonus</th>
         <th scope="col" class="num">Umsatz Freispiele</th>
-        <th scope="col" class="num"><abbr title="Bonus minus erwarteter Verlust beim Umsetzen (RTP 96 %)">Bonuswert</abbr></th>
+        <th scope="col" class="num"><abbr title="Was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zur Einzahlung (Simulation, RTP 96 %)">Bonuswert</abbr></th>
+        <th scope="col" class="num"><abbr title="Wie oft der Umsatz in der Simulation geschafft wird">Umsatz geschafft</abbr></th>
         {hatLinks && <th scope="col"><span class="sr-only">Partnerlink</span></th>}
       </tr>
     </thead>
@@ -47,6 +48,7 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
             <td class="num">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
             <td class="num">{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
             <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+            <td class="num">{w ? prozent(w.chance) : '–'}</td>
             {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
           </tr>
           );
@@ -56,10 +58,11 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
   </table>
 </div>
   <p class="legende">
-    <strong>Bonuswert</strong> = Bonus minus dem, was beim Umsetzen im Schnitt verloren geht (bei 96 % Auszahlungsquote,
-    voller Bonus). Ein Minus heißt: Das Umsetzen kostet im Schnitt mehr, als der Bonus bringt. Das ist bei fast jedem
-    Bonus mit mehr als 25× Umsatz so; je kleiner das Minus, desto günstiger der Bonus. Eigene Beträge rechnest du im
-    <a href={url('/#rechner')}>Bonusrechner</a> nach.
+    <strong>Bonuswert</strong> = was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zu deiner
+    Einzahlung. Wir haben jeden Bonus mehrere tausend Mal durchgespielt (1 € Einsatz, RTP 96 %). „−15 €“ heißt: Von 100 €
+    bekommst du im Schnitt 85 € zurück. <strong>Umsatz geschafft</strong> zeigt, wie oft das Guthaben bis zum Ende reicht.
+    Eigene Beträge rechnest du im <a href={url('/#rechner')}>Bonusrechner</a> nach, die Methode steht unter
+    <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
   </p>
 )}
 

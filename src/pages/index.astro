@@ -27,7 +27,7 @@ const hubs = [
     icon: '<circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4zM9.5 12h4.5a2 2 0 0 1 0 4H9.5zM9.5 6.5v11M11.5 6.5V8M11.5 16v1.5"/>' },
   { href: '/cashback-casino/', title: 'Cashback Casinos', text: 'Anbieter, die einen Teil deiner Verluste erstatten.',
     icon: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>' },
-  { href: '/online-casinos/testmethode/', title: 'So rechnen wir', text: 'Wie Bonuswert und Reihenfolge entstehen.',
+  { href: '/online-casinos/testmethode/', title: 'So rechnen wir', text: 'Wie wir jeden Bonus tausendfach durchspielen.',
     icon: '<path d="M9 11l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>' },
 ];
 const rangliste = (await getCasinos()).map((c) => ({ c, w: bonusWert(c.data)! })).filter((x) => x.w);
@@ -73,7 +73,7 @@ const top = rangliste[0];
   <section>
     <h2>Online Casinos im Vergleich</h2>
     <p class="prose">
-      Sortiert nach Bonuswert, also nach dem, was ein Bonus nach dem Umsetzen im Schnitt wert ist. Alle Boni nach echtem Wert sortiert siehst du im
+      Sortiert nach Bonuswert: was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt. Alle Boni nach echtem Wert sortiert siehst du im
       <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>, bis zu drei Anbieter nebeneinander im
       <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>. Wie wir rechnen, steht unter
       <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>. Die vollständige Übersicht findest du unter
@@ -133,9 +133,10 @@ const top = rangliste[0];
     <details>
       <summary>Lohnt sich ein Casino-Bonus überhaupt?</summary>
       <p>
-        Nur selten rechnerisch. Bei 96 % Auszahlungsquote kostet das Umsetzen im Schnitt 4 % der Einsätze. Ein Bonus mit
-        hohem Umsatz verliert dadurch oft mehr, als er bringt. Ausnahmen sind Boni mit niedrigem oder gar keinem Umsatz.
-        Eigene Beträge rechnest du oben im Bonusrechner nach.
+        Kommt darauf an, womit du vergleichst. Gegenüber gar nicht spielen kostet ein Bonus mit 35- bis 40-fachem Umsatz im
+        Schnitt etwas Geld, bei 100 € Einzahlung meist 10 bis 35 €. Wenn du ohnehin spielen willst, stehst du mit Bonus
+        aber meist besser da als ohne. Boni ohne oder mit niedrigem Umsatz lohnen sich fast immer. Eigene Beträge rechnest
+        du im Bonusrechner nach.
       </p>
     </details>
     <details>

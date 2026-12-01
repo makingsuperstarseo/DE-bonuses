@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent } from '../../lib/casinos';
 
 const casinos = (await getCasinos())
   .map((c) => ({ c, w: bonusWert(c.data) }))
@@ -37,8 +37,9 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
           <th scope="col">Anbieter</th>
           <th scope="col">Willkommensbonus</th>
           <th scope="col">Umsatz</th>
-          <th scope="col">Nötiger Umsatz</th>
+          <th scope="col">Umsatz bei 100 €</th>
           <th scope="col">Bonuswert</th>
+          <th scope="col">Umsatz geschafft</th>
           {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
         </tr>
       </thead>
@@ -49,7 +50,8 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
             <td>{c.data.bonus}</td>
             <td>{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×${c.data.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`}</td>
             <td>{w ? eur(w.umsatz) : '–'}</td>
-            <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{eur(w.wert)}</strong> : '–'}</td>
+            <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{w.wert > 0 ? '+' : ''}{eur(Math.round(w.wert))}</strong> : '–'}</td>
+            <td>{w ? prozent(w.chance) : '–'}</td>
             {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
           </tr>
         ))}
@@ -57,8 +59,9 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
     </table>
   </div>
   <p class="hinweis">
-    So rechnen wir: Einzahlung in der Höhe, die den maximalen Bonus auslöst, Umsatz laut Bonusbedingungen, Verlust
-    beim Umsetzen bei einer Auszahlungsquote von 96 %. Eigene Werte probierst du im
+    So rechnen wir: 100 € Einzahlung (oder die Mindesteinzahlung, wenn sie höher ist), Umsatz laut Bonusbedingungen,
+    jeder Bonus mehrere tausend Mal durchgespielt mit 1 € Einsatz bei 96 % Auszahlungsquote. Der Bonuswert zeigt, was
+    im Schnitt von deiner Einzahlung übrig bleibt. Eigene Werte probierst du im
     <a href={url('/#rechner')}>Bonusrechner</a> aus. Was hinter dem Umsatz steckt, erklärt der Ratgeber
     <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
   </p>
@@ -133,11 +136,11 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
     <h2 id="faq-bonus">Häufige Fragen zum Casino Bonus</h2>
     <details>
       <summary>Wie wird der Bonuswert berechnet?</summary>
-      <p>Bonus minus erwarteter Verlust beim Umsetzen. Der Verlust ist der nötige Umsatz mal 4 % Hausvorteil (bei 96 % Auszahlungsquote). Die genaue Formel steht unter <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.</p>
+      <p>Wir spielen jeden Bonus mit 100 € Einzahlung mehrere tausend Mal durch: 1 € Einsatz, 96 % Auszahlungsquote, bis der Umsatz erfüllt oder das Guthaben aufgebraucht ist. Der Bonuswert ist das durchschnittliche Ergebnis im Vergleich zur Einzahlung. Details unter <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.</p>
     </details>
     <details>
-      <summary>Warum ist ein großer Bonus oft weniger wert als ein kleiner?</summary>
-      <p>Weil der nötige Umsatz mit dem Bonus wächst. 8.000 € Bonus mit 35× Umsatz bedeuten 280.000 € Einsätze; dabei gehen im Schnitt 11.200 € verloren. Ein kleiner Bonus mit gleichem Umsatz kostet absolut viel weniger.</p>
+      <summary>Warum sind fast alle Werte negativ?</summary>
+      <p>Weil das Casino bei jedem Einsatz im Schnitt einen kleinen Teil behält, bei 96 % Auszahlungsquote 4 %. Bei 35- bis 40-fachem Umsatz summiert sich das. Ein Minus von 15 € heißt: Von 100 € Einzahlung bekommst du im Schnitt 85 € zurück. Gegenüber derselben Spielzeit ohne Bonus stehst du mit Bonus trotzdem meist besser da; das zeigt jede Bonus-Analyse.</p>
     </details>
     <details>
       <summary>Was ist ein Sticky-Bonus?</summary>

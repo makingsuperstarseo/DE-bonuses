@@ -9,7 +9,7 @@ export async function getCasinos() {
     'casinos',
     ({ data }) => import.meta.env.DEV || !INDEXING_ENABLED || !data.entwurf,
   );
-  // Reihenfolge: nach Bonuswert (Bonus minus erwarteter Verlust beim Umsetzen), bester zuerst
+  // Reihenfolge: nach Bonuswert (Ergebnis bei 100 € Einzahlung, simuliert), bester zuerst
   const w = (c: (typeof all)[number]) => bonusWert(c.data)?.wert ?? -Infinity;
   return all.sort((a, b) => w(b) - w(a));
 }
@@ -17,23 +17,74 @@ export async function getCasinos() {
 export const formatRating = (r: number | null) =>
   r === null ? 'in Prüfung' : `${r.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5`;
 
-// Bonuswert: Was ein Bonus im Durchschnitt wirklich wert ist.
-// Einzahlung so gewählt, dass der Maximalbonus erreicht wird; erwarteter Verlust beim Umsetzen bei RTP 96 %.
-// Gleiche Formel wie im Umsatzrechner, damit die Zahlen überall übereinstimmen.
-export function bonusWert(d: {
-  bonusPercent: number;
-  bonusMax: number;
-  minDeposit: number;
-  wagerCash: number;
-  wagerBase: 'bonus' | 'deposit_bonus';
-}, rtp = 96) {
-  if (d.bonusPercent <= 0 || d.bonusMax <= 0) return null;
-  const einzahlung = Math.max(d.minDeposit, Math.round(d.bonusMax / (d.bonusPercent / 100)));
+// Bonuswert: Was dir bei 100 € Einzahlung (mindestens der Mindesteinzahlung) nach dem Umsetzen im Schnitt bleibt,
+// verglichen mit deiner Einzahlung. Berechnet per Simulation, weil man nie mehr als sein Guthaben verlieren kann:
+// Einzahlung und Bonus als ein Guthaben, 1 € Einsatz pro Dreh, Slot mittlerer Volatilität, RTP 96 %,
+// gespielt bis der Umsatz erfüllt oder das Guthaben aufgebraucht ist. Fester Startwert je Anbieter:
+// Jeder Build liefert dieselben Zahlen.
+// Zum Vergleich wird dieselbe Spielweise ohne Bonus simuliert („vorteil“ = mit Bonus minus ohne Bonus).
+export const BONUSWERT_EINZAHLUNG = 100;
+const SIM_DURCHLAEUFE = 4000;
+const P_GEWINN = 0.25; // mittlere Volatilität, wie im Bonusrechner
+const ALPHA = 2.3;
+
+function zufall(seed: number) {
+  // mulberry32: kleiner, reproduzierbarer Zufallsgenerator
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function spiele(start: number, umsatz: number, rtp: number, seed: number) {
+  const rnd = zufall(seed);
+  const xm = ((rtp / P_GEWINN) * (ALPHA - 1)) / ALPHA;
+  let geschafft = 0, summe = 0;
+  for (let i = 0; i < SIM_DURCHLAEUFE; i++) {
+    let bal = start, done = 0;
+    while (done < umsatz && bal >= 1) {
+      bal -= 1;
+      done += 1;
+      if (rnd() < P_GEWINN) bal += Math.min(xm / Math.pow(rnd() || 1e-9, 1 / ALPHA), 5000);
+    }
+    if (done >= umsatz) { geschafft++; summe += bal; }
+  }
+  return { quote: geschafft / SIM_DURCHLAEUFE, schnitt: summe / SIM_DURCHLAEUFE };
+}
+
+type BonusDaten = { bonusPercent: number; bonusMax: number; minDeposit: number; wagerCash: number; wagerBase: 'bonus' | 'deposit_bonus' };
+const cache = new Map<string, ReturnType<typeof rechne>>();
+function rechne(d: BonusDaten, rtp: number) {
+  const einzahlung = Math.max(d.minDeposit, BONUSWERT_EINZAHLUNG);
   const bonus = Math.min((einzahlung * d.bonusPercent) / 100, d.bonusMax);
   const umsatz = (d.wagerBase === 'deposit_bonus' ? einzahlung + bonus : bonus) * d.wagerCash;
-  const verlust = umsatz * (1 - rtp / 100);
-  return { einzahlung, bonus, umsatz, verlust, wert: bonus - verlust };
+  const seed = Math.round(d.bonusPercent * 7919 + d.bonusMax * 31 + d.wagerCash * 101 + einzahlung);
+  if (umsatz === 0) {
+    return { einzahlung, bonus, umsatz, verlust: 0, wert: bonus, chance: 1, vorteil: bonus };
+  }
+  const mit = spiele(einzahlung + bonus, umsatz, rtp / 100, seed);
+  const ohne = spiele(einzahlung, umsatz, rtp / 100, seed + 1);
+  const wert = mit.schnitt - einzahlung;
+  return {
+    einzahlung,
+    bonus,
+    umsatz,
+    verlust: umsatz * (1 - rtp / 100), // rein rechnerischer Verlust ohne Guthabengrenze
+    wert,
+    chance: mit.quote,
+    vorteil: mit.schnitt - ohne.schnitt,
+  };
 }
+export function bonusWert(d: BonusDaten, rtp = 96) {
+  if (d.bonusPercent <= 0 || d.bonusMax <= 0) return null;
+  const key = JSON.stringify([d.bonusPercent, d.bonusMax, d.minDeposit, d.wagerCash, d.wagerBase, rtp]);
+  if (!cache.has(key)) cache.set(key, rechne(d, rtp));
+  return cache.get(key)!;
+}
+export const prozent = (x: number) => `${Math.round(x * 100)} %`;
 
 export const eur = (n: number) =>
   new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace('-', '−');

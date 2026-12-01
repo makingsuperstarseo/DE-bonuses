@@ -24,7 +24,7 @@ Derselbe Faktor 40 kann also das Doppelte bedeuten. Steht in den Bedingungen nic
 | 100 € | 40× | 4.000 € | 160 € |
 | 100 € | 50× | 5.000 € | 200 € |
 
-Schon ab etwa 25× Umsatz kostet das Umsetzen bei 96 % Auszahlungsquote im Schnitt so viel, wie der Bonus wert ist. Die meisten Boni liegen darüber.
+Schon ab etwa 25× Umsatz kostet das Umsetzen bei 96 % Auszahlungsquote im Schnitt so viel, wie der Bonus wert ist. Die meisten Boni liegen darüber. In der Praxis fällt das Ergebnis etwas milder aus, weil du nie mehr als dein Guthaben verlieren kannst; was realistisch übrig bleibt, zeigt der Bonuswert in unseren [Bonus-Analysen](../../online-casinos/).
 
 ## Höchsteinsatz während des Bonus
 

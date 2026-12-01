@@ -10,7 +10,8 @@ const casinos = await getCasinos();
 const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
 const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] = [
   { label: 'Willkommensbonus', value: (c) => c.data.bonus },
-  { label: 'Bonuswert', value: (c) => { const w = bonusWert(c.data); return w ? eur(w.wert) : '–'; } },
+  { label: 'Bonuswert (100 € Einz.)', value: (c) => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; } },
+  { label: 'Umsatz geschafft', value: (c) => { const w = bonusWert(c.data); return w ? (w.umsatz > 0 ? `${Math.round(w.chance * 100)} %` : 'kein Umsatz') : '–'; } },
   { label: 'Umsatz', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}× ${c.data.wagerBase === 'deposit_bonus' ? 'Einz. + Bonus' : 'Bonus'}`) },
   { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? 'keiner' },
   { label: 'Mindesteinzahlung', value: (c) => eur(c.data.minDeposit) },
@@ -72,7 +73,8 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
   </div>
 
   <p class="hinweis">
-    Bonuswert: Bonus minus erwarteter Verlust beim Umsetzen bei 96 % Auszahlungsquote. Alle Boni sortiert nach Wert
+    Bonuswert: was bei 100 € Einzahlung nach dem Umsetzen im Schnitt übrig bleibt, im Vergleich zur Einzahlung
+    (Simulation, 96 % Auszahlungsquote). Alle Boni sortiert nach Wert
     findest du im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
   </p>
   <Notice18 />

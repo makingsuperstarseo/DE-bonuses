@@ -81,7 +81,7 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
 
   <!-- ───────── Modus A: vor der Einzahlung ───────── -->
   <div class="panel" role="tabpanel" id={`${id}-a`} aria-labelledby={`${id}-tab-a`} data-panel="a">
-    <p class="intro">Vor der Einzahlung: Wähle einen Anbieter oder trag die Bedingungen ein. Du siehst sofort, ob sich der Bonus rechnerisch lohnt und wie lange du dafür spielen musst.</p>
+    <p class="intro">Vor der Einzahlung: Wähle einen Anbieter oder trag die Bedingungen ein. Du siehst sofort, was dir im Schnitt von deiner Einzahlung bleibt und wie lange du für den Umsatz spielen musst.</p>
     <div class="grid">
       <form class="form" data-form="a" onsubmit="return false">
         <label class="full"><span>Anbieter</span>
@@ -117,15 +117,15 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
 
       <div class="result" aria-live="polite">
         <div class="verdict" data-out="verdictbox" data-net={net0 >= 0 ? 'plus' : 'minus'}>
-          <p class="v-label" data-out="vlabel">{net0 >= 0 ? 'Lohnt sich rechnerisch' : 'Lohnt sich rechnerisch nicht'}</p>
+          <p class="v-label" data-out="vlabel">Ergebnis im Schnitt</p>
           <p class="v-num" data-out="net">{eur(net0)}</p>
-          <p class="v-text" data-out="vtext">Bonuswert: Bonus minus erwarteter Verlust beim Umsetzen.</p>
+          <p class="v-text" data-out="vtext">Was dir nach dem Umsetzen im Vergleich zur Einzahlung bleibt.</p>
         </div>
         <dl class="rows">
           <div><dt>Bonus</dt><dd data-out="bonus">{eur(bonus0)}</dd></div>
           <div><dt>Du musst umsetzen</dt><dd data-out="turnover">{eur(turnover0)}</dd></div>
           <div><dt>Das sind bei deinem Einsatz</dt><dd data-out="spins">–</dd></div>
-          <div><dt>Erwarteter Verlust dabei</dt><dd data-out="loss">{eur(loss0)}</dd></div>
+          <div><dt>Rechnerischer Verlust dabei</dt><dd data-out="loss">{eur(loss0)}</dd></div>
           <div data-row="fs" hidden={fs === 0}><dt>Freispiele nach Umsatz wert</dt><dd data-out="fsvalue">–</dd></div>
         </dl>
         <ul class="warn" data-out="warn"></ul>
@@ -243,17 +243,28 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
   // Gewinn eines Drehs als Vielfaches des Einsatzes: mit Wahrscheinlichkeit p ein Pareto-verteilter Gewinn,
   // skaliert auf den RTP. Höhere Volatilität = seltenere, größere Gewinne.
   const MODELL = { low: { p: 0.35, a: 3.2 }, mid: { p: 0.25, a: 2.3 }, high: { p: 0.13, a: 1.7 } } as const;
-  function simuliere(start: number, rest: number, bet: number, rtp: number, vol: keyof typeof MODELL, cap: number) {
+  // Gleicher reproduzierbarer Zufallsgenerator wie beim Bonuswert in den Ranglisten (lib/casinos.ts)
+  function mulberry(seed: number) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function simuliere(start: number, rest: number, bet: number, rtp: number, vol: keyof typeof MODELL, cap: number, nMax = 2000, rnd: () => number = Math.random) {
     const { p, a } = MODELL[vol];
     const xm = ((rtp / p) * (a - 1)) / a;
-    const n = Math.max(200, Math.min(2000, Math.floor(8e6 / Math.max(rest / bet, 1))));
+    const n = nMax >= 4000 ? nMax : Math.max(200, Math.min(nMax, Math.floor(8e6 / Math.max(rest / bet, 1))));
     let ok = 0, summe = 0;
     for (let i = 0; i < n; i++) {
       let bal = start, done = 0;
       while (done < rest && bal >= bet) {
         bal -= bet;
         done += bet;
-        if (Math.random() < p) bal += bet * Math.min(xm / Math.pow(Math.random() || 1e-9, 1 / a), 5000);
+        if (rnd() < p) bal += bet * Math.min(xm / Math.pow(rnd() || 1e-9, 1 / a), 5000);
       }
       if (done >= rest) { ok++; summe += cap > 0 ? Math.min(bal, cap) : bal; }
     }
@@ -289,6 +300,7 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
     });
 
     // ── Modus A
+    let simTimer: ReturnType<typeof setTimeout> | undefined;
     const werteA = () => {
       const deposit = val(fa, 'deposit'), percent = val(fa, 'percent'), max = val(fa, 'max');
       const bonus = Math.min((deposit * percent) / 100, max);
@@ -312,18 +324,30 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
       out('loss').textContent = fmt(loss);
       root.querySelector<HTMLElement>('[data-panel="a"] [data-row="fs"]')!.hidden = v.fs === 0;
       out('fsvalue').textContent = fmt(fsNet);
-      out('net').textContent = (net > 0 ? '+' : '') + fmt(net);
-      out('verdictbox').dataset.net = net >= 0 ? 'plus' : 'minus';
-      out('vlabel').textContent = v.bonus === 0 ? 'Kein Bonus' : net >= 0 ? 'Lohnt sich rechnerisch' : 'Lohnt sich rechnerisch nicht';
-      const grenze = v.basis > 0 ? v.bonus / (v.basis * (1 - v.rtp)) : 0;
-      out('vtext').textContent = v.bonus === 0 ? 'Mit diesen Werten gibt es keinen Bonus.'
-        : net >= 0 ? `Im Schnitt bleiben dir ${fmt(net)} mehr als ohne Bonus.`
-        : `Das Umsetzen kostet im Schnitt ${fmt(-net)} mehr, als der Bonus bringt. Lohnend wäre er bis etwa ${Math.floor(grenze)}× Umsatz.`;
+      // Ergebnis wie in unseren Ranglisten: per Simulation, weil man nie mehr als sein Guthaben verlieren kann
+      clearTimeout(simTimer);
+      simTimer = setTimeout(() => {
+        const start = v.deposit + v.bonus;
+        let ergebnis: number, text: string;
+        if (v.bonus === 0) { ergebnis = 0; text = 'Mit diesen Werten gibt es keinen Bonus.'; }
+        else if (v.turnover === 0) { ergebnis = v.bonus; text = `Ohne Umsatz behältst du den Bonus voll. Gewinnlimits beachten.`; }
+        else if (start < v.bet) { ergebnis = -v.deposit; text = 'Der Einsatz pro Dreh ist höher als dein Guthaben.'; }
+        else {
+          const seed = Math.round(v.percent * 7919 + v.max * 31 + val(fa, 'wager') * 101 + v.deposit);
+          const r = simuliere(start, v.turnover, v.bet, v.rtp, 'mid', 0, 4000, mulberry(seed));
+          ergebnis = r.schnitt - v.deposit;
+          text = `Von ${fmt(v.deposit)} Einzahlung bleiben dir nach dem Umsetzen im Schnitt ${fmt(r.schnitt)}. Den Umsatz schaffst du in ${Math.round(r.quote * 100)} von 100 Fällen. Rein rechnerisch, ohne Guthabengrenze, wären es ${fmt(net)}.`;
+        }
+        out('net').textContent = (ergebnis > 0 ? '+' : '') + fmt(ergebnis);
+        out('verdictbox').dataset.net = ergebnis >= 0 ? 'plus' : 'minus';
+        out('vlabel').textContent = v.bonus === 0 ? 'Kein Bonus' : ergebnis >= 0 ? 'Im Schnitt im Plus' : 'Im Schnitt im Minus';
+        out('vtext').textContent = text;
+      }, 300);
       const w: string[] = [];
       if (v.maxBet && v.bet > v.maxBet) w.push(`Dein Einsatz liegt über dem erlaubten Höchsteinsatz von ${v.maxBet} € pro Dreh. Das kann Bonus und Gewinne kosten.`);
       if (v.days && spins > 0) w.push(`Frist ${v.days} ${v.days === 1 ? 'Tag' : 'Tage'}: rund ${((spins * 6) / 3600 / v.days).toLocaleString('de-DE', { maximumFractionDigits: 1 })} Std. Spielzeit pro Tag.`);
       if (v.weight < 1) w.push(`Dein Spiel zählt nur zu ${Math.round(v.weight * 100)} %: Du musst ${Math.round(1 / v.weight)}-mal so viel setzen.`);
-      if (loss > v.deposit + v.bonus) w.push('Der erwartete Verlust ist größer als dein Startguthaben: Im Schnitt ist das Guthaben aufgebraucht, bevor der Umsatz erfüllt ist. Wie oft du es trotzdem schaffst und was dann übrig bleibt, zeigt die Simulation unten.');
+
       out('warn').replaceChildren(...w.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
       const voll = v.percent > 0 ? v.max / (v.percent / 100) : 0;
       out('maxhint').textContent = voll && v.deposit < voll ? `Den vollen Bonus von ${fmt(v.max)} gibt es ab ${fmt(voll)} Einzahlung.` : '';

@@ -73,7 +73,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "Lucky7even Casino Bonus im Check: 325 % bis 2.000 € plus 200 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −1.199 € wert."
+summary: "Lucky7even Casino Bonus im Check: 325 % bis 2.000 € plus 200 Freispiele bei 40× Umsatz."
 pros:
   - "Viele E-Wallets, darunter Skrill und Neteller"
   - "Feste Reload-Tage dreimal pro Woche"
@@ -117,9 +117,9 @@ Der Lucky7even Casino Bonus bringt 325 % bis 2.000 € plus 200 Freispiele. Die 
 
 ## Lucky7even Bonus nachgerechnet
 
-Für den vollen Bonus von 1.999 € zahlst du 615 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 79.950 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 3.198 € verloren. Unterm Strich ist der volle Bonus rechnerisch −1.199 € wert.
+Für den vollen Bonus von 1.999 € zahlst du 615 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 79.950 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 3.198 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
-Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 65 € Bonus, musst 2.600 € umsetzen und verlierst dabei im Schnitt 104 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Lucky7even Freispiele
 

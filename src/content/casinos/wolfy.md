@@ -74,7 +74,7 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "Wolfy Casino Bonus im Check: 100 % bis 200 € ohne Umsatzbedingungen. Rechnerisch +200 € wert, der beste Bonuswert in unserem Vergleich."
+summary: "Wolfy Casino Bonus im Check: 100 % bis 200 € ohne Umsatzbedingungen. Ohne Umsatz bleibt der Bonus voll erhalten: der beste Bonuswert in unserem Vergleich."
 pros:
   - "Einziger Bonus ohne Umsatzbedingungen in unserem Vergleich"
   - "Rechnerisch positiver Bonuswert"

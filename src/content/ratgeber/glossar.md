@@ -26,7 +26,7 @@ Funktion mancher Slots, mit der du die Freispiel-Runde direkt kaufst, meist zum 
 
 ## Bonuswert
 
-Unsere Kennzahl für den echten Wert eines Bonus: Bonus minus erwarteter Verlust beim Umsetzen. Die Formel steht unter [So rechnen wir](../../online-casinos/testmethode/).
+Unsere Kennzahl für den echten Wert eines Bonus: was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zur Einzahlung. Wir ermitteln sie per Simulation; die Methode steht unter [So rechnen wir](../../online-casinos/testmethode/).
 
 ## Cashback
 
