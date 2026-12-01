@@ -57,7 +57,7 @@ const title = c.seoTitle
   ?? (titelMitAngebot && titelMitAngebot.length <= 65 ? titelMitAngebot : `${voll} Bonus ${jahr}: Umsatz und Bonuswert nachgerechnet`);
 // Description ergänzt den Title (dort steht das Angebot) um Bonuswert, Mindesteinzahlung und Umsatz
 const description = wert
-  ? `${voll} Bonus nachgerechnet: Bonuswert ${wert.wert > 0 ? '+' : ''}${eur(Math.round(wert.wert))} bei vollem Bonus, ab ${eur(c.minDeposit)} Einzahlung, Umsatz ${wagerLabel}. Bedingungen und Zahlungsmethoden.`
+  ? `${voll} Bonus nachgerechnet: Bonuswert ${wert.wert > 0 ? '+' : ''}${eur(Math.round(wert.wert))} bei vollem Bonus, ab ${eur(c.minDeposit)} Einzahlung, ${c.wagerCash === 0 ? 'ohne Umsatzbedingungen' : `Umsatz ${wagerLabel}`}. Bedingungen und Zahlungsmethoden.`
   : `${voll} Bonus nachgerechnet: ${c.bonus} ab ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Bedingungen und Zahlungsmethoden.`;
 
 // Inhaltsverzeichnis aus den H2 des Testtexts + feste Abschnitte
