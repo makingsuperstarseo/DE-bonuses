@@ -1,7 +1,7 @@
 ---
 // Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
 import { url } from '../lib/url';
-import { getCasinos, formatRating, bonusWert } from '../lib/casinos';
+import { getCasinos, bonusWert } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
@@ -10,11 +10,11 @@ const wagerText = (w: number | null, base?: string) =>
 ---
 
 {casinos.length === 0 ? (
-  <p class="empty">Die ersten Testberichte erscheinen in Kürze.</p>
+  <p class="empty">Die ersten Bonus-Analysen erscheinen in Kürze.</p>
 ) : (
 <div class="table-scroll">
   <table>
-    <caption class="sr-only">Online Casinos im Vergleich, sortiert nach Bewertung</caption>
+    <caption class="sr-only">Online Casinos im Vergleich, sortiert nach Bonuswert</caption>
     <thead>
       <tr>
         <th scope="col">Rang</th>
@@ -24,7 +24,6 @@ const wagerText = (w: number | null, base?: string) =>
         <th scope="col" class="num">Umsatz Bonus</th>
         <th scope="col" class="num">Umsatz Freispiele</th>
         <th scope="col" class="num"><abbr title="Bonus minus erwarteter Verlust beim Umsetzen (RTP 96 %)">Bonuswert</abbr></th>
-        <th scope="col">Bewertung</th>
       </tr>
     </thead>
     <tbody>
@@ -45,7 +44,6 @@ const wagerText = (w: number | null, base?: string) =>
             <td class="num">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
             <td class="num">{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
             <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
-            <td class="rating">{formatRating(c.data.rating)}</td>
           </tr>
           );
         })
@@ -57,7 +55,7 @@ const wagerText = (w: number | null, base?: string) =>
 
 <style>
   table {
-    min-width: 58rem;
+    min-width: 52rem;
   }
   .name {
     white-space: nowrap;

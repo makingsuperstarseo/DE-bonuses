@@ -9,13 +9,12 @@ import { getCasinos, bonusWert, eur } from '../../lib/casinos';
 const casinos = await getCasinos();
 const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
 const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] = [
-  { label: 'Bewertung', value: (c) => (c.data.rating === null ? 'in Prüfung' : `${c.data.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5`) },
   { label: 'Willkommensbonus', value: (c) => c.data.bonus },
   { label: 'Bonuswert', value: (c) => { const w = bonusWert(c.data); return w ? eur(w.wert) : '–'; } },
   { label: 'Umsatz', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}× ${c.data.wagerBase === 'deposit_bonus' ? 'Einz. + Bonus' : 'Bonus'}`) },
   { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? 'keiner' },
   { label: 'Mindesteinzahlung', value: (c) => eur(c.data.minDeposit) },
-  { label: 'Auszahlungsdauer (gemessen)', value: (c) => c.data.auszahlungsdauer },
+  { label: 'Auszahlungsdauer (Richtwert)', value: (c) => (c.data.auszahlungsdauer.startsWith('TODO') ? '–' : c.data.auszahlungsdauer) },
   { label: 'Auszahlungslimit', value: (c) => c.data.maxAuszahlung ?? '–' },
   { label: 'Cashback', value: (c) => c.data.cashback ?? 'keins' },
   { label: 'VIP-Programm', value: (c) => c.data.vip ?? '–' },
@@ -26,7 +25,7 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
   { label: 'Live Casino', value: (c) => jaNein(c.data.liveCasino) },
   { label: 'Mobil', value: (c) => c.data.mobil ?? '–' },
   { label: 'Support auf Deutsch', value: (c) => jaNein(c.data.supportDeutsch) },
-  { label: 'Lizenz', value: (c) => c.data.license },
+  { label: 'Lizenz', value: (c) => (c.data.license.startsWith('TODO') ? '–' : c.data.license) },
   { label: 'Gegründet', value: (c) => (c.data.gegruendet ? String(c.data.gegruendet) : '–') },
 ];
 ---

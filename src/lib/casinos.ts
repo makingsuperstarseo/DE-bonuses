@@ -9,8 +9,9 @@ export async function getCasinos() {
     'casinos',
     ({ data }) => import.meta.env.DEV || !INDEXING_ENABLED || !data.entwurf,
   );
-  // Лучшая оценка сверху, без оценки — в конце
-  return all.sort((a, b) => (b.data.rating ?? 0) - (a.data.rating ?? 0));
+  // Reihenfolge: nach Bonuswert (Bonus minus erwarteter Verlust beim Umsetzen), bester zuerst
+  const w = (c: (typeof all)[number]) => bonusWert(c.data)?.wert ?? -Infinity;
+  return all.sort((a, b) => w(b) - w(a));
 }
 
 export const formatRating = (r: number | null) =>

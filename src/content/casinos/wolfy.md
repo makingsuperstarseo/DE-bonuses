@@ -2,7 +2,7 @@
 name: "Wolfy"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Пакет до 1 000 € без вейджера: 3-й депозит 50 % до 400 €, 4-й 100 % до 100 € (2-й не указан); крипто-бонус 150 % до 200 € на 1-й депозит
 #   – Sticky или non-sticky — источники расходятся
@@ -61,7 +61,7 @@ turniere: null            # true / false
 sportwetten: null         # true / false
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "Krypto und E-Wallets bis 24 Std."
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -74,78 +74,69 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Wolfy Casino Bonus im Check: 100 % bis 200 € ohne Umsatzbedingungen. Rechnerisch +200 € wert, der beste Bonuswert in unserem Vergleich."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Einziger Bonus ohne Umsatzbedingungen in unserem Vergleich"
+  - "Rechnerisch positiver Bonuswert"
+  - "Wochenend-Boni für Bestandskunden"
 cons:
-  - "TODO: честный минус"
+  - "Mindesteinzahlung 50 €"
+  - "Auszahlung aus dem Bonus auf das Fünffache begrenzt"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Wolfy Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Wolfy Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Wolfy Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Wolfy Bonus wert?"
+    antwort: "Der Bonus bringt bis 200 € ohne Umsatzbedingungen. Rechnerisch ist er damit die vollen 200 € wert; die Auszahlung aus dem Bonus ist allerdings begrenzt."
+  - frage: "Muss ich den Wolfy Bonus umsetzen?"
+    antwort: "Nein. Der Willkommensbonus hat keine Umsatzbedingung. Es gelten aber ein Höchsteinsatz und ein Limit für die Auszahlung aus dem Bonus."
   - frage: "Brauche ich einen Wolfy Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Wolfy App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei Wolfy Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Wolfy?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Wolfy?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Wolfy Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Eine bestätigte Angabe zu einem Bonus Code haben wir nicht."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Wolfy?"
+    antwort: "Für den Willkommensbonus mindestens 50 €."
+  - frage: "Welche Zahlungsmethoden gibt es bei Wolfy?"
+    antwort: "Laut Anbieter unter anderem Bitcoin, Ethereum und Litecoin."
+  - frage: "Hat Wolfy eine deutsche Lizenz?"
+    antwort: "Nein. Wolfy steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Wolfy Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Wolfy Casino Bonus bringt bei der ersten Einzahlung 100 % bis 200 €, und das ohne Umsatzbedingungen. Die Mindesteinzahlung liegt bei 50 €. Hier steht, was der Bonus nachgerechnet wert ist und welche Bedingungen trotzdem gelten.
 
-## Ist Wolfy seriös? Lizenz und Sicherheit
+## Wolfy Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Wolfy seriös», «Wolfy Lizenz», «Wolfy Betrug».]
+Mit 200 € Einzahlung erhältst du den vollen Bonus von 200 €. Weil kein Umsatz verlangt wird, entsteht beim Freispielen des Bonus kein erwarteter Verlust. Rechnerisch ist der Bonus deshalb die vollen +200 € wert, der beste Wert in unserem Vergleich. Einschränkungen gibt es trotzdem: Die Auszahlung aus dem Bonus ist begrenzt, und mit Bonus gilt ein Höchsteinsatz.
 
-## Wolfy Bonus: Willkommensangebot und Bonus Code
+## Bonusbedingungen und Wolfy Bonus Code
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+Eine bestätigte Angabe zu einem Bonus Code haben wir nicht.
 
-## Auszahlung bei Wolfy: unser Test
+- Kein Umsatz: Bonusgewinne sind ohne Umsatzbedingung auszahlbar.
+- Die Auszahlung aus dem Bonus ist auf das Fünffache des Bonusbetrags begrenzt.
+- Höchsteinsatz mit Bonus: 4 $ pro Runde.
+- Live-, virtuelle und Tischspiele sowie Videopoker sind mit Bonus ausgeschlossen.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Wolfy Auszahlung», «Wolfy Auszahlungsdauer».]
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-## Registrierung, Login und Verifizierung
+## Ein- und Auszahlung bei Wolfy
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+Laut Anbieter kannst du bei Wolfy unter anderem mit Bitcoin, Ethereum und Litecoin zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto und E-Wallets bis 24 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-## Spiele und Anbieter
+## Weitere Boni ohne Umsatz
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+Laut Recherche ist das ganze Willkommenspaket umsatzfrei: die dritte Einzahlung bringt 50 % bis 400 €, die vierte 100 % bis 100 €. Für Krypto-Einzahlungen gibt es alternativ 150 % bis 200 €. Am Wochenende gibt es samstags 100 % bis 200 € und sonntags 50 % bis 300 €.
 
-## Wolfy App und mobile Nutzung
+## Lizenz und Betreiber
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+Zum Betreiber nennen unsere Quellen unterschiedliche Firmen; die verbindliche Angabe findest du im Footer der Website. Wolfy hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-## VIP, Cashback und Angebote für Bestandskunden
+## Für wen sich der Wolfy Bonus eignet
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Wolfy Cashback», «Wolfy VIP», «Wolfy Bonus Bestandskunden».]
-
-## Kundendienst
-
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
-
-## Spielerschutz: Limits und Selbstsperre
-
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
-
-## Unser Fazit zu Wolfy Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Wolfy Bonus passt zu dir, wenn du keinen Umsatz abarbeiten willst und 50 € als erste Einzahlung ohnehin geplant hast. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

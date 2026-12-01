@@ -16,7 +16,7 @@ const jahr = new Date().getFullYear();
 
 <Base
   title={`Casino Bonus Vergleich ${jahr}: alle Boni nachgerechnet`}
-  description="Casino-Boni nach echtem Wert sortiert: Willkommensbonus, Umsatz, Bonus Codes und Bonus ohne Einzahlung aller getesteten Casinos im Vergleich."
+  description="Casino-Boni nach echtem Wert sortiert: Willkommensbonus, Umsatz, Bonus Codes und Bonus ohne Einzahlung aller Casinos in unserem Vergleich."
   crumbs={[{ label: 'Casino Bonus', href: '/casino-bonus/' }]}
 >
   <Fragment slot="head">
@@ -69,7 +69,7 @@ const jahr = new Date().getFullYear();
           ))}
         </ul>
       ) : (
-        <p>Aktuell bietet keiner der getesteten Anbieter einen Bonus ohne Einzahlung an.</p>
+        <p>Für keinen Anbieter in unserem Vergleich ist derzeit ein Bonus ohne Einzahlung bestätigt.</p>
       )}
       <p class="prose">
         Ein Bonus ohne Einzahlung ist meist klein und hat oft eine Obergrenze für Gewinne. Lies vor der Aktivierung, wie
@@ -85,7 +85,7 @@ const jahr = new Date().getFullYear();
           ))}
         </ul>
       ) : (
-        <p>Bei den getesteten Anbietern brauchst du derzeit keinen Bonus Code: Der Willkommensbonus wird bei der Einzahlung automatisch angeboten.</p>
+        <p>Für keinen Anbieter in unserem Vergleich ist ein Bonus Code für den Willkommensbonus bestätigt. Ob einer nötig ist, steht in der jeweiligen Bonus-Analyse.</p>
       )}
     </section>
   </div>
@@ -108,7 +108,7 @@ const jahr = new Date().getFullYear();
       </table>
     </div>
   ) : (
-    <p>Die Übersicht der Angebote für Bestandskunden erscheint, sobald die Testberichte ausgefüllt sind.</p>
+    <p>Die Übersicht der Angebote für Bestandskunden erscheint, sobald die Angaben vorliegen.</p>
   )}
   <p class="prose">
     Cashback erstattet einen Teil deiner Verluste, meist wöchentlich. Achte darauf, ob es als Echtgeld oder als Bonus

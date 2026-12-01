@@ -51,17 +51,14 @@ const wert = bonusWert(c);
 const angebotKurz = c.bonusPercent > 0 && c.bonusMax > 0
   ? `${c.bonusPercent} % bis ${c.bonusMax.toLocaleString('de-DE')} €${c.freeSpins > 0 ? ` + ${c.freeSpins} FS` : ''}${c.wagerCash === 0 ? ' ohne Umsatz' : ''}`
   : null;
-const titelMitAngebot = angebotKurz ? `${voll} Erfahrungen ${jahr}: ${angebotKurz}` : null;
+const titelMitAngebot = angebotKurz ? `${voll} Bonus ${jahr}: ${angebotKurz}` : null;
 const title = c.seoTitle
-  ?? (titelMitAngebot && titelMitAngebot.length <= 65 ? titelMitAngebot : `${voll} Erfahrungen ${jahr}: Bonus & Auszahlung im Test`);
-const description = c.auszahlungstest
-  ? `${voll} Erfahrungen: ${c.bonus}, Umsatz ${wagerLabel}. Unsere Auszahlung per ${c.auszahlungstest.methode} dauerte ${c.auszahlungstest.dauer}.`
-  : `${voll} Erfahrungen: ${c.bonus} ab ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Lizenz, Auszahlung und Bonusrechner im Test.`;
+  ?? (titelMitAngebot && titelMitAngebot.length <= 65 ? titelMitAngebot : `${voll} Bonus ${jahr}: Umsatz und Bonuswert nachgerechnet`);
+const description = `${voll} Bonus nachgerechnet: ${c.bonus} ab ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Bonuswert, Bedingungen und Zahlungsmethoden.`;
 
 // Inhaltsverzeichnis aus den H2 des Testtexts + feste Abschnitte
 const toc = [
   { slug: 'ueberblick', text: 'Auf einen Blick' },
-  { slug: 'auszahlungstest', text: 'Unser Auszahlungstest' },
   ...(c.zahlungsdetails.length ? [{ slug: 'zahlungen', text: 'Ein- und Auszahlung je Methode' }] : []),
   { slug: 'bonusrechner', text: 'Bonus nachrechnen' },
   ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
@@ -69,16 +66,16 @@ const toc = [
   ...(c.aenderungen.length ? [{ slug: 'aenderungen', text: 'Änderungsprotokoll' }] : []),
 ];
 
-// Review-Schema nur mit vergebener Note
-const reviewSchema = c.rating === null ? null : {
-  '@type': 'Review',
-  '@id': absoluteUrl(`${path}#review`, Astro.site),
-  name: `${voll} Erfahrungen`,
-  itemReviewed: { '@type': 'Organization', name: c.name },
-  reviewRating: { '@type': 'Rating', ratingValue: c.rating, bestRating: 5, worstRating: 1 },
-  author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
-  datePublished: iso(c.updated),
+const articleSchema = {
+  '@type': 'Article',
+  '@id': absoluteUrl(`${path}#article`, Astro.site),
+  headline: `${voll} Bonus ${jahr}`,
+  description,
   inLanguage: 'de-DE',
+  dateModified: iso(c.updated),
+  author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
+  publisher: { '@id': absoluteUrl('/#organization', Astro.site) },
+  mainEntityOfPage: absoluteUrl(path, Astro.site),
 };
 
 // Eckdaten in Gruppen. Leere Felder (null) werden nicht angezeigt:
@@ -92,8 +89,8 @@ const factGroups: { title: string; rows: Row[] }[] = [
     rows: [
       { label: 'Willkommensbonus', value: c.bonus },
       { label: 'Bonuswert (nachgerechnet)', value: wert ? eur(wert.wert) : null, kind: 'wert' },
-      { label: 'Bonus Code', value: c.bonusCode ?? 'nicht nötig', kind: c.bonusCode ? 'code' : undefined },
-      { label: 'Bonus ohne Einzahlung', value: c.ohneEinzahlung ?? 'keiner' },
+      { label: 'Bonus Code', value: c.bonusCode, kind: 'code' },
+      { label: 'Bonus ohne Einzahlung', value: c.ohneEinzahlung },
       { label: 'Mindesteinzahlung', value: eur(c.minDeposit) },
       { label: 'Umsatz Bonusgeld', value: wagerLabel },
       { label: 'Umsatz Freispiele', value: c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : null },
@@ -107,7 +104,7 @@ const factGroups: { title: string; rows: Row[] }[] = [
   {
     title: 'Ein- und Auszahlung',
     rows: [
-      { label: 'Auszahlungsdauer (gemessen)', value: c.auszahlungstest ? c.auszahlungstest.dauer : c.auszahlungsdauer },
+      { label: 'Auszahlungsdauer (Richtwert)', value: c.auszahlungsdauer },
       { label: 'Auszahlungslimit', value: c.maxAuszahlung },
       { label: 'Zahlungsmethoden', value: c.zahlungsmethoden.join(', ') || null },
     ],
@@ -135,7 +132,7 @@ const factGroups: { title: string; rows: Row[] }[] = [
     ],
   },
 ]
-  .map((g) => ({ ...g, rows: g.rows.filter((r) => !leer(r.value)) }))
+  .map((g) => ({ ...g, rows: g.rows.filter((r) => !leer(r.value) && !String(r.value).startsWith('TODO')) }))
   .filter((g) => g.rows.length > 0);
 
 const merkmale: { label: string; fehlt: (d: typeof c) => boolean; hat: (d: typeof c) => boolean; href?: string }[] = [
@@ -150,8 +147,7 @@ const luecken = merkmale
   .map((m) => ({ ...m, anbieter: alle.filter((x) => x.id !== casino.id && m.hat(x.data)).slice(0, 3) }))
   .filter((m) => m.anbieter.length > 0);
 
-const ratingText = c.rating === null ? 'in Prüfung' : `${c.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5`;
-const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuft';
+const platz = alle.findIndex((x) => x.id === casino.id) + 1;
 
 ---
 
@@ -162,14 +158,14 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
     { label: 'Online Casinos', href: '/online-casinos/' },
     { label: c.name, href: path },
   ]}
-  schema={reviewSchema ? [reviewSchema] : []}
+  schema={[articleSchema]}
   ogType="article"
   noindex={c.entwurf}
 >
   <header class="review-head" slot="head">
-    <h1>{voll} Erfahrungen {jahr}</h1>
+    <h1>{voll} Bonus {jahr} im Check</h1>
     <p class="lead">{c.summary}</p>
-    <p class="meta byline"><AuthorAvatar size={36} /><span>Getestet von <a href={url(AUTHOR.path)}>{AUTHOR.name}</a>, zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time></span></p>
+    <p class="meta byline"><AuthorAvatar size={36} /><span>Analysiert von <a href={url(AUTHOR.path)}>{AUTHOR.name}</a>. Stand: <time datetime={iso(c.updated)}>{datum(c.updated)}</time>, Quelle: Bonusbedingungen und Angaben des Anbieters</span></p>
   </header>
   {c.entwurf && <p class="draft-flag">Entwurf: Dieser Test ist noch nicht fertig und für Suchmaschinen gesperrt. Mit <code>entwurf: true</code> wird er beim Einschalten der Indexierung automatisch ausgeblendet.</p>}
   <article>
@@ -180,7 +176,7 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
         <div class="offer card" data-offer>
           <div class="offer-top">
             <p class="offer-name">{c.name}</p>
-            <p class:list={['rating-pill', { pending: c.rating === null }]} aria-label={c.rating === null ? 'Bewertung ausstehend' : `Bewertung ${ratingText}`}>{ratingText}</p>
+            <p class="rating-pill" title="Platz in unserem Vergleich nach Bonuswert">Platz {platz} von {alle.length}</p>
           </div>
           <p class="offer-label">Willkommensbonus</p>
           <p class="offer-bonus">{c.bonus}</p>
@@ -188,7 +184,7 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
             {wert && <div><dt>Bonuswert</dt><dd class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{eur(wert.wert)}</dd></div>}
             <div><dt>Umsatz</dt><dd>{c.wagerCash === 0 ? 'ohne' : `${c.wagerCash}×`}</dd></div>
             <div><dt>Mindesteinzahlung</dt><dd>{eur(c.minDeposit)}</dd></div>
-            <div><dt>Auszahlung</dt><dd>{auszahlungKurz}</dd></div>
+            {wert && <div><dt>Nötiger Umsatz</dt><dd>{eur(wert.umsatz)}</dd></div>}
           </dl>
           <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" />
           <p class="offer-small">18+. Es gelten die Bedingungen des Anbieters.</p>
@@ -266,24 +262,6 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
       </section>
     )}
 
-    <section class="testprotokoll" aria-labelledby="auszahlungstest">
-      <h2 id="auszahlungstest">Unser Auszahlungstest</h2>
-      {c.auszahlungstest ? (
-        <dl>
-          <div><dt>Datum</dt><dd><time datetime={iso(c.auszahlungstest.datum)}>{datum(c.auszahlungstest.datum)}</time></dd></div>
-          <div><dt>Methode</dt><dd>{c.auszahlungstest.methode}</dd></div>
-          <div><dt>Betrag</dt><dd>{eur(c.auszahlungstest.betrag)}</dd></div>
-          <div><dt>Dauer bis Zahlungseingang</dt><dd>{c.auszahlungstest.dauer}</dd></div>
-        </dl>
-      ) : (
-        <p>Der Auszahlungstest für {c.name} läuft noch. Wir tragen das Ergebnis hier ein, sobald das Geld angekommen ist.</p>
-      )}
-      {c.auszahlungstest?.notiz && <p>{c.auszahlungstest.notiz}</p>}
-      {c.auszahlungstest?.videoUrl && (
-        <p><a href={c.auszahlungstest.videoUrl} rel="noopener" target="_blank">Video des Auszahlungstests ansehen</a></p>
-      )}
-      <p class="small-link"><a href={url('/schnelle-auszahlung/')}>Alle Casinos nach gemessener Auszahlungsdauer</a></p>
-    </section>
 
     {c.zahlungsdetails.length > 0 && (
       <section aria-labelledby="zahlungen">
@@ -376,7 +354,7 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
       <p>Diese Casinos gehören zum selben Betreiber und teilen oft Bonusregeln, Zahlungswege und Support.</p>
       <ul>
         {schwestern.map((w) => (
-          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Erfahrungen</a> <span>{w.data.bonus}</span></li>
+          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Bonus</a> <span>{w.data.bonus}</span></li>
         ))}
       </ul>
     </aside>
@@ -387,7 +365,7 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
       <h2 id="weitere-tests">Alternativen zu {c.name}</h2>
       <ul>
         {weitere.map((w) => (
-          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Erfahrungen</a> <span>{w.data.bonus}</span></li>
+          <li><a href={url(`/online-casinos/${w.id}/`)}>{w.data.name} Bonus</a> <span>{w.data.bonus}</span></li>
         ))}
       </ul>
     </aside>

@@ -2,7 +2,7 @@
 name: "Avocasino"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Спортбук: первая выгрузка «есть», вторая «?» — проверить
 #   – Поддержки по телефону нет; мало акций (минус по обзорам)
@@ -57,7 +57,7 @@ vip: "Treue-Shop: Münzen für Einsätze und Einzahlungen, eintauschbar gegen Bo
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
 turniere: true
 sportwetten: null
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "Krypto und E-Wallets bis 3 Tage, Karten 1–4 Tage"
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -70,78 +70,72 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Avocasino Bonus im Check: 400 % bis 4.000 € plus 200 Freispiele bei 30× Umsatz. Voll ausgeschöpft ist er rechnerisch −800 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Niedrigster Umsatz auf Bonusgeld in unserem Vergleich: 30×"
+  - "Treue-Shop mit Münzen"
+  - "Regelmäßige Turniere"
 cons:
-  - "TODO: честный минус"
+  - "50× Umsatz auf Freispielgewinne"
+  - "Nur eine Auszahlung pro Tag"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Avocasino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Avocasino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Avocasino Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Avocasino Bonus wert?"
+    antwort: "Für den vollen Bonus von 4.000 € musst du 120.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 4.800 € verloren, der Bonus ist rechnerisch also −800 € wert."
+  - frage: "Wie oft muss ich den Avocasino Bonus umsetzen?"
+    antwort: "Das Bonusgeld 30-mal, Gewinne aus den Freispielen 50-mal."
   - frage: "Brauche ich einen Avocasino Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Avocasino App?"
-    antwort: "TODO"
+    antwort: "Eine bestätigte Angabe zu einem Bonus Code haben wir nicht."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Avocasino?"
+    antwort: "Für den Willkommensbonus mindestens 20 €."
   - frage: "Wie hoch ist das Auszahlungslimit bei Avocasino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Avocasino?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Avocasino?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Avocasino Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Eine Auszahlung pro Tag; Gewinne über 50.000 € in monatlichen Raten."
+  - frage: "Hat Avocasino eine deutsche Lizenz?"
+    antwort: "Nein. Avocasino steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Avocasino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Avocasino Bonus bringt 400 % bis 4.000 € plus 200 Freispiele. Die Mindesteinzahlung liegt bei 20 €, das Bonusgeld musst du 30-mal umsetzen, die Gewinne aus den 200 Freispielen 50-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist Avocasino seriös? Lizenz und Sicherheit
+## Avocasino Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Avocasino seriös», «Avocasino Lizenz», «Avocasino Betrug».]
+Für den vollen Bonus von 4.000 € zahlst du 1.000 € ein. Bei 30-fachem Umsatz auf das Bonusgeld musst du 120.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 4.800 € verloren. Unterm Strich ist der volle Bonus rechnerisch −800 € wert.
 
-## Avocasino Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 80 € Bonus, musst 2.400 € umsetzen und verlierst dabei im Schnitt 96 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## Avocasino Freispiele
 
-## Auszahlung bei Avocasino: unser Test
+Zum Willkommenspaket gehören 200 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 50-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 1.000 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Avocasino Auszahlung», «Avocasino Auszahlungsdauer».]
+## Bonusbedingungen und Avocasino Bonus Code
 
-## Registrierung, Login und Verifizierung
+Eine bestätigte Angabe zu einem Bonus Code haben wir nicht.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Frist und Höchsteinsatz nennt der Anbieter in den Bonusbedingungen; prüfe beides vor der Aktivierung.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei Avocasino
 
-## Avocasino App und mobile Nutzung
+Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto und E-Wallets bis 3 Tage, Karten 1–4 Tage. Das Auszahlungslimit liegt bei eine Auszahlung pro Tag; Gewinne über 50.000 € in monatlichen Raten. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Treue-Shop und Turniere
 
-## VIP, Cashback und Angebote für Bestandskunden
+Bei Avocasino sammelst du laut Anbieter für Einsätze und Einzahlungen Münzen, die du im Shop gegen Boni und Freispiele tauschst. Dazu kommen regelmäßige Turniere. Einen Telefon-Support gibt es nicht.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Avocasino Cashback», «Avocasino VIP», «Avocasino Bonus Bestandskunden».]
+## Lizenz und Betreiber
 
-## Kundendienst
+Betrieben wird Avocasino von Fintech Szofver N.V.. Avocasino hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Für wen sich der Avocasino Bonus eignet
 
-## Spielerschutz: Limits und Selbstsperre
-
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
-
-## Unser Fazit zu Avocasino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Avocasino Bonus passt zu dir, wenn du vor allem mit Bonusgeld spielst: Der Umsatz von 30× ist der niedrigste im Vergleich. Die Freispiele sind mit 50× deutlich teurer. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

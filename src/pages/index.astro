@@ -12,7 +12,7 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
 const hubs = [
   { href: '/casino-bonus/', title: 'Casino Bonus Vergleich', text: 'Alle Boni nach echtem Wert sortiert, nicht nach Höhe.',
     icon: '<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>' },
-  { href: '/schnelle-auszahlung/', title: 'Schnelle Auszahlung', text: 'Rangliste nach selbst gemessener Auszahlungsdauer.',
+  { href: '/schnelle-auszahlung/', title: 'Schnelle Auszahlung', text: 'Krypto-Auszahlungen und Auszahlungslimits im Vergleich.',
     icon: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>' },
   { href: '/online-casinos/vergleich/', title: 'Casino-Vergleich', text: 'Bis zu drei Anbieter direkt nebeneinander.',
     icon: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>' },
@@ -20,14 +20,14 @@ const hubs = [
     icon: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>' },
   { href: '/zahlungsmethoden/', title: 'Zahlungsmethoden', text: 'Welche Casinos welche Ein- und Auszahlungswege anbieten.',
     icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>' },
-  { href: '/online-casinos/testmethode/', title: 'So testen wir', text: 'Wie Bewertung und Bonuswert entstehen.',
+  { href: '/online-casinos/testmethode/', title: 'So rechnen wir', text: 'Wie Bonuswert und Reihenfolge entstehen.',
     icon: '<path d="M9 11l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>' },
 ];
 ---
 
 <Base
   title="Casino-Boni nachgerechnet: Umsatz und echte Kosten | Bonuslupe"
-  description="Wie viel musst du für einen Casino-Bonus wirklich umsetzen? Unser Rechner zeigt Umsatz und erwarteten Verlust – dazu Testberichte im Vergleich."
+  description="Wie viel musst du für einen Casino-Bonus wirklich umsetzen? Unser Rechner zeigt Umsatz und erwarteten Verlust – dazu alle Boni im Vergleich."
 >
   <section class="hero" slot="head">
     <div>
@@ -65,10 +65,10 @@ const hubs = [
   <section>
     <h2>Online Casinos im Vergleich</h2>
     <p class="prose">
-      Sortiert nach unserer Bewertung. Alle Boni nach echtem Wert sortiert siehst du im
+      Sortiert nach Bonuswert, also nach dem, was ein Bonus nach dem Umsetzen im Schnitt wert ist. Alle Boni nach echtem Wert sortiert siehst du im
       <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>, bis zu drei Anbieter nebeneinander im
-      <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>. Wie die Bewertung entsteht, steht in unserer
-      <a href={url('/online-casinos/testmethode/')}>Testmethode</a>. Die vollständige Übersicht findest du unter
+      <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>. Wie wir rechnen, steht unter
+      <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>. Die vollständige Übersicht findest du unter
       <a href={url('/online-casinos/')}>Online Casinos</a>.
     </p>
     <CasinoTable />

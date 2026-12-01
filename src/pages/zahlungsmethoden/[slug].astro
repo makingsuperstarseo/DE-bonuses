@@ -14,8 +14,8 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
 ---
 
 <Base
-  title={`Online Casinos mit ${m.name}: ${m.casinos.length} Anbieter im Test`}
-  description={`Online Casinos mit ${m.name} im Vergleich: Mindesteinzahlung, gemessene Auszahlungsdauer und Bonus der ${m.casinos.length} getesteten Anbieter.`}
+  title={`Online Casinos mit ${m.name}: ${m.casinos.length} Anbieter im Vergleich`}
+  description={`Online Casinos mit ${m.name} im Vergleich: Mindesteinzahlung, Auszahlungslimit und Bonus von ${m.casinos.length} Anbietern, nachgerechnet und mit Stand-Datum.`}
   crumbs={[
     { label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' },
     { label: m.name, href: `/zahlungsmethoden/${m.slug}/` },
@@ -24,8 +24,8 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
   <Fragment slot="head">
     <h1>Online Casinos mit {m.name}</h1>
     <p class="lead">
-      {m.casinos.length} der von uns getesteten Casinos akzeptieren {m.name}. Die Auszahlungsdauer stammt aus unseren
-      eigenen Tests, nicht aus den Angaben der Anbieter.
+      {m.casinos.length} Casinos aus unserem Vergleich akzeptieren {m.name}. Auszahlungsdauer und Limits sind Richtwerte
+      laut Anbietern, Stand November 2026.
     </p>
   </Fragment>
   <div class="table-scroll">
@@ -39,7 +39,7 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
             <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
             <td>{detail(c)?.einzahlungMin != null ? eur(detail(c)!.einzahlungMin!) : eur(c.data.minDeposit)}</td>
             <td>{detail(c)?.auszahlungMax ?? c.data.maxAuszahlung ?? '–'}</td>
-            <td>{c.data.auszahlungstest?.methode === m.name ? `${c.data.auszahlungstest.dauer} (gemessen)` : (detail(c)?.dauer ?? c.data.auszahlungsdauer)}</td>
+            <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer.startsWith('TODO') ? '–' : c.data.auszahlungsdauer)}</td>
             <td>{detail(c)?.gebuehr ?? '–'}</td>
           </tr>
         ))}

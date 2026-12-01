@@ -2,7 +2,7 @@
 name: "Zet"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Оператор: Rabidi N.V. или Araxio Development N.V. Не путать с ZetBet
 #   – Число игр: ~1 100 / ~2 000 слотов / «тысячи» — разброс; первая выгрузка 7–8 тыс.
@@ -59,7 +59,7 @@ vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limit
 bestandskunden: "Daily Drops, Reload-Boni, wöchentliches Cashback, Treuepunkte"
 turniere: null            # true / false
 sportwetten: true
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "E-Wallets und Krypto bis 24 Std., Karten 1–3 Tage"
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -72,78 +72,73 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Zet Casino Bonus im Check: 100 % bis 500 € plus 200 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −300 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Kleiner Bonus mit vergleichsweise geringen Kosten"
+  - "Wahl zwischen Casino-, Sport- und Live-Angebot"
+  - "Live Casino und Sportwetten"
 cons:
-  - "TODO: честный минус"
+  - "Kein Bonus bei Einzahlung mit Skrill oder Neteller"
+  - "Umsatz 40× in nur 10 Tagen"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Zet Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Zet Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Zet Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Zet Bonus wert?"
+    antwort: "Für den vollen Bonus von 500 € musst du 20.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 800 € verloren, der Bonus ist rechnerisch also −300 € wert."
+  - frage: "Wie oft muss ich den Zet Bonus umsetzen?"
+    antwort: "Das Bonusgeld 40-mal, Gewinne aus den Freispielen 40-mal."
   - frage: "Brauche ich einen Zet Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Zet App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei Zet Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Zet?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Zet?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Zet Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Eine bestätigte Angabe zu einem Bonus Code haben wir nicht."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Zet?"
+    antwort: "Für den Willkommensbonus mindestens 20 €."
+  - frage: "Hat Zet eine deutsche Lizenz?"
+    antwort: "Nein. Zet steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Zet Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Zet Casino Bonus bringt 100 % bis 500 € plus 200 Freispiele. Die Mindesteinzahlung liegt bei 20 €, das Bonusgeld musst du 40-mal umsetzen, die Gewinne aus den 200 Freispielen 40-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist Zet seriös? Lizenz und Sicherheit
+## Zet Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Zet seriös», «Zet Lizenz», «Zet Betrug».]
+Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 20.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 800 € verloren. Unterm Strich ist der volle Bonus rechnerisch −300 € wert.
 
-## Zet Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 20 € Bonus, musst 800 € umsetzen und verlierst dabei im Schnitt 32 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## Zet Freispiele
 
-## Auszahlung bei Zet: unser Test
+Zum Willkommenspaket gehören 200 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 40-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 800 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Zet Auszahlung», «Zet Auszahlungsdauer».]
+## Bonusbedingungen und Zet Bonus Code
 
-## Registrierung, Login und Verifizierung
+Eine bestätigte Angabe zu einem Bonus Code haben wir nicht.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Frist: 10 Tage. Zwei Boni gleichzeitig sind nicht möglich.
+- Live-Spiele zählen zu 10 % zum Umsatz, Baccarat gar nicht.
+- Kein Bonus bei Einzahlung mit Skrill oder Neteller.
+- Die Freispiele kommen in Tagesraten: 20 sofort, danach 20 pro Tag.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei Zet
 
-## Zet App und mobile Nutzung
+Als Richtwert für die Auszahlungsdauer nennt der Anbieter: E-Wallets und Krypto bis 24 Std., Karten 1–3 Tage. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Casino-Bonus, Sportbonus oder Live-Cashback
 
-## VIP, Cashback und Angebote für Bestandskunden
+Statt des Casino-Bonus kannst du bei Zet laut Anbieter auch ein Sport-Willkommensangebot oder Live-Cashback wählen. Für Bestandskunden gibt es Daily Drops, Reload-Boni, wöchentliches Cashback und Treuepunkte. Zet ist seit 2018 am Markt; nicht zu verwechseln mit der Marke ZetBet.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Zet Cashback», «Zet VIP», «Zet Bonus Bestandskunden».]
+## Lizenz und Betreiber
 
-## Kundendienst
+Zum Betreiber nennen unsere Quellen unterschiedliche Firmen; die verbindliche Angabe findest du im Footer der Website. Zet hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Für wen sich der Zet Bonus eignet
 
-## Spielerschutz: Limits und Selbstsperre
-
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
-
-## Unser Fazit zu Zet Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Zet Bonus passt zu dir, wenn du lieber einen kleinen Bonus mit überschaubaren Kosten nimmst oder statt Casino-Bonus ein Sport- oder Live-Angebot willst. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

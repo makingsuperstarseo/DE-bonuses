@@ -2,7 +2,7 @@
 name: "Goldspin"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Оператор: Softgenius N.V. (на одном домене также Willx N.V.) — нужен футер официального сайта
 #   – Год: 2021 / 2024 / 2025 — источники расходятся
@@ -62,7 +62,7 @@ turniere: true
 sportwetten: true
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "E-Wallets und Krypto bis 24 Std., Karten 1–3 Tage"
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -75,78 +75,76 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Goldspin Casino Bonus im Check: 100 % bis 1.500 € plus 100 Freispiele bei 35× Umsatz. Voll ausgeschöpft ist er rechnerisch −600 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Mindesteinzahlung nur 10 €"
+  - "Umsatz 35× auf Bonus und Freispiele"
+  - "Bonus-Shop, Turniere und Sportwetten"
 cons:
-  - "TODO: честный минус"
+  - "Kein Bonus bei Einzahlung mit Neteller, Volt oder Skrill"
+  - "Kopien der Seite unter ähnlichen Domains im Umlauf"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Goldspin Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Goldspin Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Goldspin Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Goldspin Bonus wert?"
+    antwort: "Für den vollen Bonus von 1.500 € musst du 52.500 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 2.100 € verloren, der Bonus ist rechnerisch also −600 € wert."
+  - frage: "Wie oft muss ich den Goldspin Bonus umsetzen?"
+    antwort: "Das Bonusgeld 35-mal, Gewinne aus den Freispielen 35-mal."
   - frage: "Brauche ich einen Goldspin Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Goldspin App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei Goldspin Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Goldspin?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Goldspin?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Goldspin Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Nein. Der Bonus wird laut Anbieter ohne Code im Bereich „My Bonus“ aktiviert."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Goldspin?"
+    antwort: "Für den Willkommensbonus mindestens 10 €."
+  - frage: "Hat Goldspin eine deutsche Lizenz?"
+    antwort: "Nein. Goldspin steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Goldspin Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Goldspin Casino Bonus bringt 100 % bis 1.500 € plus 100 Freispiele. Die Mindesteinzahlung liegt bei 10 €, das Bonusgeld musst du 35-mal umsetzen, die Gewinne aus den 100 Freispielen 35-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist Goldspin seriös? Lizenz und Sicherheit
+## Goldspin Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Goldspin seriös», «Goldspin Lizenz», «Goldspin Betrug».]
+Für den vollen Bonus von 1.500 € zahlst du 1.500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 52.500 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 2.100 € verloren. Unterm Strich ist der volle Bonus rechnerisch −600 € wert.
 
-## Goldspin Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 10 € Einzahlung bekommst du 10 € Bonus, musst 350 € umsetzen und verlierst dabei im Schnitt 14 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## Goldspin Freispiele
 
-## Auszahlung bei Goldspin: unser Test
+Zum Willkommenspaket gehören 100 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 35-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 700 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Goldspin Auszahlung», «Goldspin Auszahlungsdauer».]
+## Bonusbedingungen und Goldspin Bonus Code
 
-## Registrierung, Login und Verifizierung
+Nein. Der Bonus wird laut Anbieter ohne Code im Bereich „My Bonus“ aktiviert.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Die zweite Einzahlung bringt laut Anbieter weitere 75 % bis 1.000 $.
+- Kein Bonus bei Einzahlung mit Neteller, Volt oder Skrill.
+- Die Freispiele gelten für den Slot Bonanza Billion.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei Goldspin
 
-## Goldspin App und mobile Nutzung
+Als Richtwert für die Auszahlungsdauer nennt der Anbieter: E-Wallets und Krypto bis 24 Std., Karten 1–3 Tage. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Bonus-Shop, Turniere und Sport
 
-## VIP, Cashback und Angebote für Bestandskunden
+Goldspin bietet laut Anbieter einen Bonus-Shop mit Treuemünzen, tägliche Missionen, wöchentliche Challenges und Turniere. In der Live-Roulette-Happy-Hour gibt es täglich 20 % Cashback bis 200 $. Für Sportwetten gibt es ein eigenes Angebot bis 1.000 $ mit 6× Umsatz ab Quote 1,59.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Goldspin Cashback», «Goldspin VIP», «Goldspin Bonus Bestandskunden».]
+## Achtung bei Kopien
 
-## Kundendienst
+Unter ähnlichen Domains sind Kopien der Seite im Umlauf. Nutze nur die offizielle Adresse.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Lizenz und Betreiber
 
-## Spielerschutz: Limits und Selbstsperre
+Zum Betreiber nennen unsere Quellen unterschiedliche Firmen; die verbindliche Angabe findest du im Footer der Website. Goldspin hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
+## Für wen sich der Goldspin Bonus eignet
 
-## Unser Fazit zu Goldspin Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Goldspin Bonus passt zu dir, wenn du mit 10 € einsteigen willst und nicht per E-Wallet einzahlst. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

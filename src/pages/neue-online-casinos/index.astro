@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, formatRating } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
 const neu = (await getCasinos())
@@ -12,34 +12,34 @@ const neu = (await getCasinos())
 ---
 
 <Base
-  title={`Neue Online Casinos ${jahr}: junge Anbieter im Test`}
-  description={`Online Casinos, die seit ${jahr - 2} gestartet sind, im Test: Bonus, Lizenz und gemessene Auszahlung. Worauf du bei neuen Anbietern achten solltest.`}
+  title={`Neue Online Casinos ${jahr}: junge Anbieter im Vergleich`}
+  description={`Online Casinos, die seit ${jahr - 2} gestartet sind, im Vergleich: Bonus, Umsatz und Bonuswert nachgerechnet. Worauf du bei neuen Anbietern achten solltest.`}
   crumbs={[{ label: 'Neue Online Casinos', href: '/neue-online-casinos/' }]}
   noindex={neu.length === 0}
 >
   <Fragment slot="head">
     <h1>Neue Online Casinos</h1>
-    <p class="lead">Anbieter, die seit {jahr - 2} gestartet sind, mit unserem Testurteil.</p>
+    <p class="lead">Anbieter, die seit {jahr - 2} gestartet sind, mit Bonus und nachgerechnetem Bonuswert.</p>
   </Fragment>
 
   {neu.length ? (
     <div class="table-scroll">
       <table>
-        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col">Bewertung</th></tr></thead>
+        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col" class="num">Bonuswert</th></tr></thead>
         <tbody>
           {neu.map((c) => (
             <tr>
               <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
               <td>{c.data.gegruendet}</td>
               <td>{c.data.bonus}</td>
-              <td>{formatRating(c.data.rating)}</td>
+              <td class="num">{(() => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; })()}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   ) : (
-    <p>Sobald wir neu gegründete Anbieter getestet haben, erscheinen sie hier.</p>
+    <p>Sobald neu gegründete Anbieter im Vergleich sind, erscheinen sie hier.</p>
   )}
 
   <div class="prose mehr">
@@ -47,7 +47,7 @@ const neu = (await getCasinos())
     <p>
       Neue Anbieter locken oft mit großen Boni, haben aber noch keine lange Auszahlungshistorie. Prüfe deshalb die
       Lizenz, lies die <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen</a> und zahle zuerst einen kleinen
-      Betrag ein und wieder aus, bevor du mehr Geld einsetzt. Unsere gemessenen Zeiten findest du unter
+      Betrag ein und wieder aus, bevor du mehr Geld einsetzt. Krypto-Auszahlungen und Limits im Vergleich findest du unter
       <a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a>.
     </p>
     <Notice18 />

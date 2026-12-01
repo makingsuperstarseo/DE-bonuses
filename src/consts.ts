@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Bonuslupe',
   tagline: 'Casino-Boni nachgerechnet',
   description:
-    'Bonuslupe rechnet Casino-Boni für Deutschland nach: Umsatzbedingungen, echte Kosten und Testberichte verständlich erklärt.',
+    'Bonuslupe rechnet Casino-Boni für Deutschland nach: Umsatzbedingungen, echte Kosten und Bonusbedingungen verständlich erklärt.',
   locale: 'de_DE',
   lang: 'de',
   author: 'Lukas Berger',
@@ -19,8 +19,8 @@ export const INDEXING_ENABLED = false;
 export const AUTHOR = {
   name: 'Lukas Berger',
   path: '/autor/lukas-berger/',
-  jobTitle: 'Casino-Tester',
+  jobTitle: 'Bonus-Analyst',
   seit: 2014,
   casinos: 180,
-  kurz: 'Spielt und testet Online-Casinos seit 2014 und hat mehr als 180 Anbieter selbst geprüft.',
+  kurz: 'Beschäftigt sich seit 2014 mit Online-Casinos und hat mehr als 180 Anbieter geprüft.',
 };

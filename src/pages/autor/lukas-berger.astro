@@ -26,15 +26,15 @@ const profil = {
 
 const prinzipien = [
   { titel: 'Jeder Bonus wird nachgerechnet', text: 'Umsatzbedingung, Höchsteinsatz und Fristen rechne ich mit dem Bonusrechner durch, bevor ich einen Bonus bewerte.' },
-  { titel: 'Auszahlungen mit echtem Geld', text: 'Pro Casino mache ich mehrere echte Ein- und Auszahlungen und messe, wie lange das Geld bis aufs Konto braucht.' },
-  { titel: 'Keine bezahlten Testberichte', text: 'Ich schreibe nur, was ich selbst geprüft habe. Ein Anbieter kann sich weder eine Bewertung noch einen Platz kaufen.' },
-  { titel: 'Blick ins Kleingedruckte', text: 'Besonders genau schaue ich auf die tatsächliche Auszahlungsdauer und auf Bedingungen, die erst nach der Aktivierung auffallen.' },
+  { titel: 'Quellen mit Datum', text: 'Jede Angabe stammt aus den Bonusbedingungen oder Angaben des Anbieters und trägt einen Stand. Ändert sich etwas, wird die Seite aktualisiert.' },
+  { titel: 'Keine gekauften Plätze', text: 'Die Reihenfolge ergibt sich allein aus dem nachgerechneten Bonuswert. Ein Anbieter kann sich weder Platz noch Text kaufen.' },
+  { titel: 'Blick ins Kleingedruckte', text: 'Besonders genau schaue ich auf Höchsteinsatz, Fristen, Gewinnlimits und Zahlungsarten, die vom Bonus ausgeschlossen sind.' },
 ];
 ---
 
 <Base
   title={`${AUTHOR.name}: Casino-Tester bei ${SITE.name}`}
-  description={`${AUTHOR.name} testet Online-Casinos seit ${AUTHOR.seit}: mehr als ${AUTHOR.casinos} Anbieter geprüft, Boni nachgerechnet, Auszahlungen mit echtem Geld. So arbeitet er.`}
+  description={`${AUTHOR.name} beschäftigt sich seit ${AUTHOR.seit} mit Online-Casinos und rechnet für ${SITE.name} Boni und Umsatzbedingungen nach. So arbeitet er.`}
   crumbs={[{ label: 'Über uns', href: '/ueber-uns/' }, { label: AUTHOR.name, href: AUTHOR.path }]}
   schema={[profil]}
 >
@@ -42,14 +42,14 @@ const prinzipien = [
     <AuthorAvatar size={112} />
     <div>
       <h1>{AUTHOR.name}</h1>
-      <p class="lead">{AUTHOR.jobTitle} bei {SITE.name}. Ich spiele und teste Online-Casinos seit {AUTHOR.seit}.</p>
+      <p class="lead">{AUTHOR.jobTitle} bei {SITE.name}. Ich beschäftige mich seit {AUTHOR.seit} mit Online-Casinos.</p>
     </div>
   </header>
 
   <div class="zahlen">
-    <div><span class="zahl">{AUTHOR.seit}</span><span class="label">teste ich Casinos</span></div>
-    <div><span class="zahl">{AUTHOR.casinos}+</span><span class="label">Anbieter selbst geprüft</span></div>
-    <div><span class="zahl">{casinos.length}</span><span class="label">Testberichte auf {SITE.name}</span></div>
+    <div><span class="zahl">{AUTHOR.seit}</span><span class="label">seit diesem Jahr dabei</span></div>
+    <div><span class="zahl">{AUTHOR.casinos}+</span><span class="label">Anbieter geprüft</span></div>
+    <div><span class="zahl">{casinos.length}</span><span class="label">Bonus-Analysen auf {SITE.name}</span></div>
   </div>
 
   <div class="prose">
@@ -58,6 +58,11 @@ const prinzipien = [
       Seit {AUTHOR.seit} habe ich mehr als {AUTHOR.casinos} Online-Casinos selbst geprüft: Lizenz, Bonusbedingungen,
       Auszahlungsgeschwindigkeit, Kundendienst und mobile Versionen. Dabei habe ich gelernt, dass die Werbung fast nie
       verrät, was ein Bonus kostet. Genau das rechne ich auf {SITE.name} nach.
+    </p>
+    <p>
+      Die Bonus-Analysen auf {SITE.name} beruhen auf den veröffentlichten Bonusbedingungen und Angaben der Anbieter.
+      Eigene Ein- und Auszahlungen bei diesen Anbietern sind nicht Teil der Analyse. Deshalb steht bei jeder Seite ein
+      Stand-Datum, und wir empfehlen, die Bedingungen vor der Einzahlung beim Anbieter gegenzuprüfen.
     </p>
   </div>
 
@@ -69,10 +74,10 @@ const prinzipien = [
   </ul>
   <p class="methode">Die Kriterien und ihre Gewichtung stehen in unserer <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.</p>
 
-  <h2>Meine Testberichte</h2>
+  <h2>Meine Bonus-Analysen</h2>
   <ul class="liste">
     {casinos.map((c) => (
-      <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name} Erfahrungen</a><span>{c.data.bonus}</span></li>
+      <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name} Bonus</a><span>{c.data.bonus}</span></li>
     ))}
   </ul>
 

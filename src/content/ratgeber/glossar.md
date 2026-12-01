@@ -6,11 +6,11 @@ order: 5
 updated: 2026-11-30
 ---
 
-Bonusbedingungen und Testberichte stecken voller Fachbegriffe. Hier findest du die wichtigsten kurz erklärt, mit Links zu den ausführlichen Ratgebern.
+Bonusbedingungen und Casino-Seiten stecken voller Fachbegriffe. Hier findest du die wichtigsten kurz erklärt, mit Links zu den ausführlichen Ratgebern.
 
 ## Auszahlungslimit
 
-Der Höchstbetrag, den ein Casino pro Tag, Woche oder Monat auszahlt. Gewinnst du mehr, wird der Rest in Raten überwiesen. Das Limit steht in jedem unserer [Testberichte](../../online-casinos/) in der Übersicht.
+Der Höchstbetrag, den ein Casino pro Tag, Woche oder Monat auszahlt. Gewinnst du mehr, wird der Rest in Raten überwiesen. Das Limit steht in jeder unserer [Bonus-Analysen](../../online-casinos/) in der Übersicht.
 
 ## Bonus Code
 

@@ -5,7 +5,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
 import { url } from '../lib/url';
-import { bonusWert, eur, formatRating } from '../lib/casinos';
+import { bonusWert, eur } from '../lib/casinos';
 
 interface Props {
   title: string;
@@ -36,7 +36,6 @@ const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.p
             <th scope="col" class="num">Min. Einzahlung</th>
             <th scope="col" class="num">Bonuswert</th>
             {extraCol && <th scope="col">{extraCol.head}</th>}
-            <th scope="col">Bewertung</th>
           </tr>
         </thead>
         <tbody>
@@ -49,7 +48,6 @@ const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.p
                 <td class="num">{eur(c.data.minDeposit)}</td>
                 <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
                 {extraCol && <td>{extraCol.value(c) ?? 'noch nicht geprüft'}</td>}
-                <td class="rating">{formatRating(c.data.rating)}</td>
               </tr>
             );
           })}
@@ -57,7 +55,7 @@ const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.p
       </table>
     </div>
   ) : (
-    <p>Sobald wir passende Anbieter getestet haben, erscheinen sie hier.</p>
+    <p>Sobald passende Anbieter im Vergleich sind, erscheinen sie hier.</p>
   )}
 
   <div class="prose mehr">

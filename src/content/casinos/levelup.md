@@ -2,7 +2,7 @@
 name: "LevelUP"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Оператор: Dama N.V. или Novatrix SRL — источники расходятся (в первой выгрузке Novatrix, на Trustpilot Dama). Нужен футер сайта
 #   – Число игр: 3 900+ слотов или 11 000+ — сильный разброс
@@ -62,7 +62,7 @@ turniere: null            # true / false
 sportwetten: null         # true / false
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "Krypto meist unter 2 Std., E-Wallets bis 24 Std., Karten 1–5 Tage"
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -75,78 +75,74 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "LevelUP Casino Bonus im Check: 350 % bis 8.000 € plus 350 Freispiele bei 35× Umsatz. Voll ausgeschöpft ist er rechnerisch −3.200 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Höchster Maximalbonus in unserem Vergleich: bis 8.000 € plus 350 Freispiele"
+  - "Umsatz 35× statt der verbreiteten 40×"
+  - "Fünf Kryptowährungen für Ein- und Auszahlung"
 cons:
-  - "TODO: честный минус"
+  - "Den vollen Bonus auszuschöpfen ist rechnerisch teuer"
+  - "Betreiberangaben in unseren Quellen widersprüchlich"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist LevelUP Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei LevelUP Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen LevelUP Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der LevelUP Bonus wert?"
+    antwort: "Für den vollen Bonus von 8.000 € musst du 280.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 11.200 € verloren, der Bonus ist rechnerisch also −3.200 € wert."
+  - frage: "Wie oft muss ich den LevelUP Bonus umsetzen?"
+    antwort: "Das Bonusgeld 35-mal, Gewinne aus den Freispielen 35-mal."
   - frage: "Brauche ich einen LevelUP Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine LevelUP App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei LevelUP Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei LevelUP?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie LevelUP?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein LevelUP Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Ob für die Einzahlungsstufen ein Code nötig ist, zeigt der Kassenbereich bei der Einzahlung. Eine bestätigte Angabe dazu haben wir nicht."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei LevelUP?"
+    antwort: "Für den Willkommensbonus mindestens 20 €."
+  - frage: "Welche Zahlungsmethoden gibt es bei LevelUP?"
+    antwort: "Laut Anbieter unter anderem Bitcoin, Ethereum, Litecoin, Tether und Dogecoin."
+  - frage: "Hat LevelUP eine deutsche Lizenz?"
+    antwort: "Nein. LevelUP steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «LevelUP Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der LevelUP Casino Bonus bringt 350 % bis 8.000 € plus 350 Freispiele. Die Mindesteinzahlung liegt bei 20 €, das Bonusgeld musst du 35-mal umsetzen, die Gewinne aus den 350 Freispielen 35-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist LevelUP seriös? Lizenz und Sicherheit
+## LevelUP Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «LevelUP seriös», «LevelUP Lizenz», «LevelUP Betrug».]
+Für den vollen Bonus von 8.000 € zahlst du 2.286 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Unterm Strich ist der volle Bonus rechnerisch −3.200 € wert.
 
-## LevelUP Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 70 € Bonus, musst 2.450 € umsetzen und verlierst dabei im Schnitt 98 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## LevelUP Freispiele
 
-## Auszahlung bei LevelUP: unser Test
+Zum Willkommenspaket gehören 350 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 35-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 700 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «LevelUP Auszahlung», «LevelUP Auszahlungsdauer».]
+## Bonusbedingungen und LevelUP Bonus Code
 
-## Registrierung, Login und Verifizierung
+Ob für die Einzahlungsstufen ein Code nötig ist, zeigt der Kassenbereich bei der Einzahlung. Eine bestätigte Angabe dazu haben wir nicht.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Höchsteinsatz mit Bonus: 5 € pro Runde.
+- Spielgewichtung laut Recherche: Slots zählen voll, Karten- und Tischspiele nur zu 5 %, Jackpot-Spiele sind ausgeschlossen.
+- Vor einer Auszahlung müssen Einzahlungen laut Recherche dreimal umgesetzt werden; die Mindestauszahlung liegt bei 10 €.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei LevelUP
 
-## LevelUP App und mobile Nutzung
+Laut Anbieter kannst du bei LevelUP unter anderem mit Bitcoin, Ethereum, Litecoin, Tether und Dogecoin zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto meist unter 2 Std., E-Wallets bis 24 Std., Karten 1–5 Tage. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Spiele und Live Casino bei LevelUP
 
-## VIP, Cashback und Angebote für Bestandskunden
+LevelUP bietet einen Live-Casino-Bereich mit Tischspielen. Mit aktivem Bonus lohnen sich diese Spiele kaum, weil sie nur zu einem kleinen Teil zum Umsatz zählen. Die mobile Nutzung läuft über den Browser.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «LevelUP Cashback», «LevelUP VIP», «LevelUP Bonus Bestandskunden».]
+## Lizenz und Betreiber
 
-## Kundendienst
+Zum Betreiber nennen unsere Quellen unterschiedliche Firmen; die verbindliche Angabe findest du im Footer der Website. LevelUP hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Für wen sich der LevelUP Bonus eignet
 
-## Spielerschutz: Limits und Selbstsperre
-
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
-
-## Unser Fazit zu LevelUP Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der LevelUP Bonus passt zu dir, wenn du mit kleinen Beträgen einsteigst und den niedrigeren Umsatz von 35× mitnehmen willst. Den vollen Bonus von 8.000 € auszuschöpfen lohnt sich rechnerisch nicht. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

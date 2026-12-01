@@ -7,13 +7,13 @@ const methoden = await getZahlungsmethoden();
 
 <Base
   title="Zahlungsmethoden im Online Casino: Ein- und Auszahlung"
-  description="Welche Zahlungsmethoden die getesteten Online Casinos anbieten: Mindesteinzahlung und gemessene Auszahlungsdauer je Methode im Überblick."
+  description="Welche Zahlungsmethoden die Online Casinos in unserem Vergleich anbieten: Mindesteinzahlung, Auszahlungslimits und Bonus je Methode im Überblick."
   crumbs={[{ label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' }]}
   noindex={methoden.length === 0}
 >
   <Fragment slot="head">
     <h1>Zahlungsmethoden im Online Casino</h1>
-    <p class="lead">Welche Casinos du mit welcher Methode nutzen kannst und wie schnell die Auszahlung in unserem Test ankam.</p>
+    <p class="lead">Welche Casinos du mit welcher Methode nutzen kannst und welche Auszahlungslimits gelten.</p>
   </Fragment>
   {methoden.length ? (
     <ul class="methoden">
@@ -25,7 +25,7 @@ const methoden = await getZahlungsmethoden();
       ))}
     </ul>
   ) : (
-    <p>Die Übersicht entsteht automatisch, sobald in den Testberichten Zahlungsmethoden eingetragen sind.</p>
+    <p>Die Übersicht entsteht automatisch, sobald Zahlungsmethoden eingetragen sind.</p>
   )}
 </Base>
 

@@ -2,7 +2,7 @@
 name: "Slotoro"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Пакет: 1-й депозит 100 % до 500 € + 100 FS (150 FS при депозите в течение 60 мин после регистрации); 2-й 75–125 % + 50–75 FS
 #   – FS по 0,20 €, выдаются частями; Marathon-бонус 150 % до 1 000 € (45×)
@@ -59,7 +59,7 @@ vip: "Treueprogramm mit steigenden Boni und Cashback"
 bestandskunden: "Reload bis 150 % (max. 1.000 €, 40×), Freitags-Highroller bis 3.000 €, wöchentliche Freispiele"
 turniere: true
 sportwetten: true
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "bis 499 €: 5 Min. bis 12 Std.; 500–4.999 €: bis 48 Std."
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -72,78 +72,82 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Slotoro Casino Bonus im Check: 375 % bis 2.500 € plus 250 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −1.500 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Mindesteinzahlung nur 10 €"
+  - "Casino und Sportwetten in einem Konto"
+  - "Wöchentliches Cashback von 3 bis 7 %"
 cons:
-  - "TODO: честный минус"
+  - "Nur 72 Stunden Zeit je Bonusstufe"
+  - "Auszahlungslimit von 5.000 € pro 30 Tage bei hohen Gewinnen"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Slotoro Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Slotoro Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Slotoro Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Slotoro Bonus wert?"
+    antwort: "Für den vollen Bonus von 2.500 € musst du 100.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 4.000 € verloren, der Bonus ist rechnerisch also −1.500 € wert."
+  - frage: "Wie oft muss ich den Slotoro Bonus umsetzen?"
+    antwort: "Das Bonusgeld 40-mal, Gewinne aus den Freispielen 40-mal."
   - frage: "Brauche ich einen Slotoro Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Slotoro App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei Slotoro Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Slotoro?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Slotoro?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Slotoro Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Nein. Der Bonus wird laut Bonusbedingungen ohne Code automatisch angeboten."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Slotoro?"
+    antwort: "Für den Willkommensbonus mindestens 10 €."
+  - frage: "Welche Zahlungsmethoden gibt es bei Slotoro?"
+    antwort: "Laut Anbieter unter anderem Visa, Sofortüberweisung, Jeton, MiFinity, Bitcoin, Ethereum, Litecoin, Tether, Tron und Dogecoin."
+  - frage: "Wie hoch ist das Auszahlungslimit bei Slotoro?"
+    antwort: "5.000 € pro 30 Tage, sobald Auszahlungen und Guthaben das 20-Fache der Einzahlungen erreichen."
+  - frage: "Hat Slotoro eine deutsche Lizenz?"
+    antwort: "Nein. Slotoro steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Slotoro Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Slotoro Casino Bonus bringt 375 % bis 2.500 € plus 250 Freispiele. Die Mindesteinzahlung liegt bei 10 €, das Bonusgeld musst du 40-mal umsetzen, die Gewinne aus den 250 Freispielen 40-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist Slotoro seriös? Lizenz und Sicherheit
+## Slotoro Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Slotoro seriös», «Slotoro Lizenz», «Slotoro Betrug».]
+Für den vollen Bonus von 2.500 € zahlst du 667 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 100.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 4.000 € verloren. Unterm Strich ist der volle Bonus rechnerisch −1.500 € wert.
 
-## Slotoro Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 10 € Einzahlung bekommst du 38 € Bonus, musst 1.500 € umsetzen und verlierst dabei im Schnitt 60 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## Slotoro Freispiele
 
-## Auszahlung bei Slotoro: unser Test
+Zum Willkommenspaket gehören 250 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 40-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 800 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Slotoro Auszahlung», «Slotoro Auszahlungsdauer».]
+## Bonusbedingungen und Slotoro Bonus Code
 
-## Registrierung, Login und Verifizierung
+Nein. Der Bonus wird laut Bonusbedingungen ohne Code automatisch angeboten.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Das Paket verteilt sich auf mehrere Einzahlungen. Die erste bringt 100 % bis 500 € plus 100 Freispiele, bei Einzahlung innerhalb von 60 Minuten nach der Anmeldung 150 Freispiele.
+- Frist: 72 Stunden je Bonusstufe. Das ist knapp und der wichtigste Haken des Angebots.
+- Höchsteinsatz mit Bonus: 5 € pro Runde.
+- Live- und Tischspiele zählen nicht zum Umsatz.
+- Ein Freispiel ist 0,20 € wert; die Freispiele kommen in Paketen über mehrere Tage.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei Slotoro
 
-## Slotoro App und mobile Nutzung
+Laut Anbieter kannst du bei Slotoro unter anderem mit Visa, Sofortüberweisung, Jeton, MiFinity, Bitcoin, Ethereum, Litecoin, Tether, Tron und Dogecoin zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: bis 499 €: 5 Min. bis 12 Std.; 500–4.999 €: bis 48 Std.. Das Auszahlungslimit liegt bei 5.000 € pro 30 Tage, sobald Auszahlungen und Guthaben das 20-Fache der Einzahlungen erreichen. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Angebote für Bestandskunden
 
-## VIP, Cashback und Angebote für Bestandskunden
+Nach dem Willkommenspaket gibt es laut Anbieter einen wöchentlichen Reload-Bonus bis 150 % (maximal 1.000 €, 40× Umsatz), freitags einen Highroller-Bonus bis 3.000 € und je nach Status 3 bis 7 % Cashback pro Woche. Für Sportwetten gibt es ein eigenes Willkommensangebot bis 700 €.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Slotoro Cashback», «Slotoro VIP», «Slotoro Bonus Bestandskunden».]
+## Worauf du achten solltest
 
-## Kundendienst
+In Nutzerberichten tauchen Abweichungen zwischen dem auf dem Banner genannten Umsatz und dem Wert im Bonusbereich auf. Prüfe nach der Aktivierung im Konto, welcher Umsatz tatsächlich gilt, bevor du spielst.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Lizenz und Betreiber
 
-## Spielerschutz: Limits und Selbstsperre
+Betrieben wird Slotoro Casino von Wiraon B.V.. Slotoro hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
+## Für wen sich der Slotoro Bonus eignet
 
-## Unser Fazit zu Slotoro Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Slotoro Bonus passt zu dir, wenn du mit 10 € einsteigen und regelmäßig spielen willst. Wer nur gelegentlich spielt, schafft den Umsatz in 72 Stunden kaum. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

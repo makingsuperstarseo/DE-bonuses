@@ -23,7 +23,7 @@ Den CVV-Code auf der Kartenrückseite brauchst du nie zu zeigen. Decke ihn immer
 
 ## Wie lange die Prüfung dauert
 
-Das reicht von wenigen Stunden bis zu mehreren Tagen. Wie lange es bei einem Anbieter tatsächlich gedauert hat, steht in jedem unserer [Testberichte](../../online-casinos/) im Abschnitt zur Verifizierung.
+Das reicht von wenigen Stunden bis zu mehreren Tagen. Richtwerte der Anbieter zur Auszahlungsdauer findest du in unseren [Bonus-Analysen](../../online-casinos/).
 
 ## So vermeidest du Verzögerungen
 

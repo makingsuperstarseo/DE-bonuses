@@ -1,51 +1,65 @@
 ---
 import Page from '../../layouts/Page.astro';
 import { url } from '../../lib/url';
+import { DEFAULT_RTP } from '../../consts';
 ---
 
 <Page
-  title="Unsere Testmethode für Online Casinos"
-  description="So bewertet Bonuslupe Online Casinos: Lizenz, Umsatzbedingungen, erwartete Bonuskosten, Spielerschutz und Transparenz der Bedingungen."
-  h1="So testen und bewerten wir"
-  lead="Eine Bewertung ist nur so gut wie die Kriterien dahinter. Hier legen wir sie offen."
+  title="So rechnen wir: Bonuswert und Vergleich erklärt"
+  description="Wie Bonuslupe Casino-Boni vergleicht: Quellen, Formel für den Bonuswert, Reihenfolge und was wir ausdrücklich nicht prüfen. Offen und nachrechenbar."
+  h1="So rechnen wir"
+  lead="Unser Vergleich beruht auf den veröffentlichten Bonusbedingungen und einer offenen Formel. Hier steht, wie sie funktioniert und wo ihre Grenzen liegen."
   crumbs={[
     { label: 'Online Casinos', href: '/online-casinos/' },
-    { label: 'Testmethode', href: '/online-casinos/testmethode/' },
+    { label: 'So rechnen wir', href: '/online-casinos/testmethode/' },
   ]}
   updated={new Date('2026-11-30')}
 >
-  <h2>Die fünf Kriterien</h2>
-  <ol>
-    <li>
-      <strong>Lizenz und Regulierung.</strong> Wir prüfen, welche Behörde den Anbieter lizenziert und ob er in der
-      amtlichen Whitelist der GGL steht. Fehlt die deutsche Erlaubnis, weisen wir in jedem Test deutlich darauf hin.
-    </li>
-    <li>
-      <strong>Echte Kosten des Bonus.</strong> Wir rechnen den nötigen Umsatz und den erwarteten Verlust bei einem RTP
-      von 96 % nach. Ein kleiner Bonus mit niedrigem Umsatz schneidet oft besser ab als ein großer.
-    </li>
-    <li>
-      <strong>Klarheit der Bedingungen.</strong> Stehen Umsatz, Fristen, Höchsteinsatz und ausgeschlossene Spiele
-      verständlich an einer Stelle?
-    </li>
-    <li>
-      <strong>Spielerschutz.</strong> Gibt es Limits, Selbstsperre, Pausen und gut erreichbare Hilfeangebote?
-    </li>
-    <li>
-      <strong>Ein- und Auszahlung.</strong> Wir zahlen selbst ein, fordern eine Auszahlung an und messen die Zeit bis
-      zum Zahlungseingang. Dazu kommen Mindestbeträge und Gebühren.
-    </li>
-  </ol>
-
-  <h2>Wie die Note entsteht</h2>
+  <h2>Woher die Angaben stammen</h2>
   <p>
-    Jedes Kriterium bekommt bis zu 5 Punkte und fließt gewichtet in die Gesamtnote ein: Bonuskosten 30 %, Lizenz
-    und Regulierung 20 %, Klarheit 20 %, Spielerschutz 15 %, Zahlungen 15 %.
+    Bonus, Mindesteinzahlung und Umsatzbedingungen übernehmen wir aus den Bonusbedingungen der Anbieter. Weitere
+    Angaben wie Zahlungsmethoden, Auszahlungslimits oder Angebote für Bestandskunden stammen aus den Angaben der
+    Anbieter und unserer Recherche. Jede Seite trägt ein Stand-Datum. Wo Quellen sich widersprechen, lassen wir die
+    Angabe weg, statt zu raten.
   </p>
 
-  <h2>Unabhängigkeit</h2>
+  <h2>Was wir nicht prüfen</h2>
   <p>
-    Partnerlinks kennzeichnen wir. Eine Provision ändert weder die Reihenfolge noch die Note. Wer hinter Bonuslupe
-    steht, erfährst du unter <a href={url('/ueber-uns/')}>Über uns</a>.
+    Wir zahlen bei den Anbietern nicht selbst ein und messen keine Auszahlungszeiten. Angaben zur Auszahlungsdauer sind
+    deshalb Richtwerte der Anbieter, keine eigenen Messungen. Prüfe die Bedingungen vor einer Einzahlung immer direkt
+    beim Anbieter: Boni ändern sich oft.
+  </p>
+
+  <h2>Die Formel für den Bonuswert</h2>
+  <ol>
+    <li><strong>Einzahlung:</strong> so hoch, dass der maximale Bonus ausgelöst wird.</li>
+    <li><strong>Nötiger Umsatz:</strong> Bonus mal Umsatzbedingung, bei „Einzahlung + Bonus“ entsprechend mehr.</li>
+    <li><strong>Erwarteter Verlust:</strong> Umsatz mal Hausvorteil. Wir rechnen mit einer Auszahlungsquote von {DEFAULT_RTP} %, also {100 - DEFAULT_RTP} % Hausvorteil.</li>
+    <li><strong>Bonuswert:</strong> Bonus minus erwarteter Verlust.</li>
+  </ol>
+  <p>
+    Ein Beispiel: 100 € Bonus mit 40-fachem Umsatz bedeuten 4.000 € Einsätze. Bei {100 - DEFAULT_RTP} % Hausvorteil gehen
+    dabei im Schnitt 160 € verloren, der Bonus ist also rechnerisch −60 € wert. Mit eigenen Zahlen probierst du das im
+    <a href={url('/')}>Bonusrechner</a> aus.
+  </p>
+
+  <h2>Reihenfolge</h2>
+  <p>
+    Unsere Ranglisten sind nach Bonuswert sortiert: Oben steht der Bonus, der nach dem Umsetzen im Schnitt am meisten
+    übrig lässt. Die Höhe des Bonus in der Werbung spielt dafür keine Rolle, und kein Anbieter kann sich einen Platz
+    kaufen.
+  </p>
+
+  <h2>Grenzen der Rechnung</h2>
+  <p>
+    Der Bonuswert ist ein Durchschnitt über sehr viele Spielrunden. Einzelne Sitzungen schwanken stark. Er sagt nichts
+    darüber, ob du gewinnst, sondern nur, wie teuer die Bedingungen im Mittel sind. Freispiele, Höchsteinsatz und
+    Fristen fließen nicht in die Zahl ein; sie stehen in jeder Bonus-Analyse gesondert.
+  </p>
+
+  <h2>Finanzierung</h2>
+  <p>
+    Links mit dem Hinweis „Werbung“ sind Partnerlinks. Eröffnest du darüber ein Konto, erhalten wir eine Provision.
+    Auf Formel und Reihenfolge hat das keinen Einfluss.
   </p>
 </Page>

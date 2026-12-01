@@ -2,7 +2,7 @@
 name: "Lucky7even"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Оператор: Metlait SRL (первая выгрузка) или Hollycorn N.V. (вторая) — нужен футер сайта
 #   – Год: 2021 / 2022 / 2023 — источники расходятся
@@ -60,7 +60,7 @@ turniere: null            # true / false
 sportwetten: null         # true / false
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "Krypto meist in Minuten, E-Wallets bis 24 Std., Karten 1–3 Tage"
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -73,78 +73,74 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Lucky7even Casino Bonus im Check: 325 % bis 2.000 € plus 200 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −1.199 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "Viele E-Wallets, darunter Skrill und Neteller"
+  - "Feste Reload-Tage dreimal pro Woche"
+  - "Klar gestaffelte Auszahlungslimits"
 cons:
-  - "TODO: честный минус"
+  - "Umsatz 40× auf Bonus und Freispiele"
+  - "Betreiberangaben in unseren Quellen widersprüchlich"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Lucky7even Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Lucky7even Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Lucky7even Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Lucky7even Bonus wert?"
+    antwort: "Für den vollen Bonus von 1.999 € musst du 79.950 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 3.198 € verloren, der Bonus ist rechnerisch also −1.199 € wert."
+  - frage: "Wie oft muss ich den Lucky7even Bonus umsetzen?"
+    antwort: "Das Bonusgeld 40-mal, Gewinne aus den Freispielen 40-mal."
   - frage: "Brauche ich einen Lucky7even Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Lucky7even App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei Lucky7even Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Lucky7even?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Lucky7even?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Lucky7even Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Eine bestätigte Angabe zu einem Bonus Code haben wir nicht. Ob einer nötig ist, zeigt der Kassenbereich bei der Einzahlung."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Lucky7even?"
+    antwort: "Für den Willkommensbonus mindestens 20 €."
+  - frage: "Welche Zahlungsmethoden gibt es bei Lucky7even?"
+    antwort: "Laut Anbieter unter anderem Skrill, Neteller, MuchBetter, Neosurf, Flexepin, Bitcoin, Ethereum, Litecoin und Tether."
+  - frage: "Wie hoch ist das Auszahlungslimit bei Lucky7even?"
+    antwort: "2.000 € pro Tag, 5.000 € pro Woche, 20.000 € pro Monat."
+  - frage: "Hat Lucky7even eine deutsche Lizenz?"
+    antwort: "Nein. Lucky7even steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Lucky7even Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Lucky7even Casino Bonus bringt 325 % bis 2.000 € plus 200 Freispiele. Die Mindesteinzahlung liegt bei 20 €, das Bonusgeld musst du 40-mal umsetzen, die Gewinne aus den 200 Freispielen 40-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist Lucky7even seriös? Lizenz und Sicherheit
+## Lucky7even Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Lucky7even seriös», «Lucky7even Lizenz», «Lucky7even Betrug».]
+Für den vollen Bonus von 1.999 € zahlst du 615 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 79.950 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 3.198 € verloren. Unterm Strich ist der volle Bonus rechnerisch −1.199 € wert.
 
-## Lucky7even Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 65 € Bonus, musst 2.600 € umsetzen und verlierst dabei im Schnitt 104 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## Lucky7even Freispiele
 
-## Auszahlung bei Lucky7even: unser Test
+Zum Willkommenspaket gehören 200 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 40-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 800 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Lucky7even Auszahlung», «Lucky7even Auszahlungsdauer».]
+## Bonusbedingungen und Lucky7even Bonus Code
 
-## Registrierung, Login und Verifizierung
+Eine bestätigte Angabe zu einem Bonus Code haben wir nicht. Ob einer nötig ist, zeigt der Kassenbereich bei der Einzahlung.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Frist und Höchsteinsatz nennt der Anbieter in den Bonusbedingungen; prüfe beides vor der Aktivierung.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei Lucky7even
 
-## Lucky7even App und mobile Nutzung
+Laut Anbieter kannst du bei Lucky7even unter anderem mit Skrill, Neteller, MuchBetter, Neosurf, Flexepin, Bitcoin, Ethereum, Litecoin und Tether zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto meist in Minuten, E-Wallets bis 24 Std., Karten 1–3 Tage. Das Auszahlungslimit liegt bei 2.000 € pro Tag, 5.000 € pro Woche, 20.000 € pro Monat. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Angebote für Bestandskunden
 
-## VIP, Cashback und Angebote für Bestandskunden
+Nach dem Willkommenspaket gibt es laut Anbieter dienstags, donnerstags und samstags Reload-Boni und Freispiele. Im VIP-Programm ist Cashback bis 15 % möglich.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Lucky7even Cashback», «Lucky7even VIP», «Lucky7even Bonus Bestandskunden».]
+## Lizenz und Betreiber
 
-## Kundendienst
+Zum Betreiber nennen unsere Quellen unterschiedliche Firmen; die verbindliche Angabe findest du im Footer der Website. Lucky7even hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Für wen sich der Lucky7even Bonus eignet
 
-## Spielerschutz: Limits und Selbstsperre
-
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
-
-## Unser Fazit zu Lucky7even Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Lucky7even Bonus passt zu dir, wenn du mit E-Wallets zahlst und nach dem Willkommenspaket regelmäßige Reload-Boni nutzen willst. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

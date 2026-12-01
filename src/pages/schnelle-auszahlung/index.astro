@@ -1,92 +1,106 @@
 ---
-// Rangliste nach GEMESSENER Auszahlungsdauer aus unseren eigenen Tests (Feld auszahlungstest.stunden).
-// Casinos ohne eigenen Test erscheinen hier nicht.
+// Casinos mit Krypto-Auszahlung (laut Anbietern meist der schnellste Weg) und ihren Auszahlungslimits.
+// Keine eigenen Messungen: Dauer und Limits sind Richtwerte laut Anbietern.
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, eur } from '../../lib/casinos';
+import { getCasinos, eur, bonusWert } from '../../lib/casinos';
 
-const getestet = (await getCasinos())
-  .filter((c) => c.data.auszahlungstest)
-  .sort((a, b) => a.data.auszahlungstest!.stunden - b.data.auszahlungstest!.stunden);
-const datum = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
+const KRYPTO = ['Bitcoin', 'Ethereum', 'Litecoin', 'Tether', 'Dogecoin', 'Tron', 'Bitcoin Cash', 'Binance Pay'];
 const jahr = new Date().getFullYear();
+const liste = (await getCasinos())
+  .map((c) => ({ c, krypto: c.data.zahlungsmethoden.filter((m) => KRYPTO.includes(m)) }))
+  .filter((x) => x.krypto.length > 0);
+const richtwert = (s: string) => (s.startsWith('TODO') ? '–' : s);
 ---
 
 <Base
-  title={`Casinos mit schneller Auszahlung ${jahr}: selbst gemessen`}
-  description="Online Casinos nach tatsächlicher Auszahlungsdauer sortiert: Wir haben selbst ausgezahlt und die Zeit bis zum Zahlungseingang gemessen."
+  title={`Casino mit schneller Auszahlung ${jahr}: Krypto & Limits`}
+  description="Online Casinos mit schneller Auszahlung im Vergleich: Krypto-Auszahlung, Auszahlungslimits und Bonuswert. Plus: Was eine Auszahlung wirklich bremst."
   crumbs={[{ label: 'Schnelle Auszahlung', href: '/schnelle-auszahlung/' }]}
-  noindex={getestet.length === 0}
+  noindex={liste.length < 2}
 >
   <Fragment slot="head">
-    <h1>Online Casinos mit schneller Auszahlung</h1>
+    <h1>Casinos mit schneller Auszahlung</h1>
     <p class="lead">
-      Fast jedes Casino wirbt mit „sofortiger Auszahlung“. Wir verlassen uns nicht darauf: Die Zeiten unten haben wir
-      selbst gemessen, von der Auszahlungsanfrage bis zum Geldeingang.
+      Am schnellsten kommt Geld laut den Anbietern meist per Kryptowährung an. Hier stehen alle Casinos aus unserem
+      Vergleich mit Krypto-Auszahlung, ihren Limits und Richtwerten.
     </p>
   </Fragment>
 
-  {getestet.length ? (
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr><th scope="col">Rang</th><th scope="col">Anbieter</th><th scope="col">Gemessene Dauer</th><th scope="col">Methode</th><th scope="col">Betrag</th><th scope="col">Testdatum</th></tr>
-        </thead>
-        <tbody>
-          {getestet.map((c, i) => (
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Anbieter</th>
+          <th scope="col">Kryptowährungen</th>
+          <th scope="col">Auszahlungsdauer (Richtwert)</th>
+          <th scope="col">Auszahlungslimit</th>
+          <th scope="col" class="num">Bonuswert</th>
+        </tr>
+      </thead>
+      <tbody>
+        {liste.map(({ c, krypto }) => {
+          const w = bonusWert(c.data);
+          return (
             <tr>
-              <td>{i + 1}</td>
-              <th scope="row"><a href={url(`/online-casinos/${c.id}/#auszahlungstest`)}>{c.data.name}</a></th>
-              <td><strong>{c.data.auszahlungstest!.dauer}</strong></td>
-              <td>{c.data.auszahlungstest!.methode}</td>
-              <td>{eur(c.data.auszahlungstest!.betrag)}</td>
-              <td>{datum(c.data.auszahlungstest!.datum)}</td>
+              <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+              <td>{krypto.join(', ')}</td>
+              <td>{richtwert(c.data.auszahlungsdauer)}</td>
+              <td>{c.data.maxAuszahlung ?? '–'}</td>
+              <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  ) : (
-    <div class="leer card">
-      <p class="leer-titel">Die ersten Auszahlungstests laufen</p>
-      <p>
-        Wir zahlen bei jedem Casino echtes Geld ein und messen, wie lange die Auszahlung bis aufs Konto braucht. Sobald
-        das Geld angekommen ist, erscheint der Anbieter hier mit seiner Zeit. Bis dahin findest du alle Anbieter mit
-        Bonus und Bewertung unter <a href={url('/online-casinos/')}>Online Casinos</a>.
-      </p>
-    </div>
-  )}
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="hinweis">Richtwerte und Limits laut Anbietern, Stand November 2026. Wir messen keine eigenen Auszahlungszeiten.</p>
 
   <div class="prose mehr">
-    <h2>Wovon die Auszahlungsdauer abhängt</h2>
+    <h2>Was eine Auszahlung wirklich bremst</h2>
     <p>
-      Am meisten Zeit kostet meist nicht die Überweisung, sondern die Prüfung davor. Ist dein Konto noch nicht
-      verifiziert, wartet die Auszahlung auf die Dokumente. Wie du das vorher erledigst, erklärt der Ratgeber
-      <a href={url('/ratgeber/verifizierung-kyc/')}>Casino-Verifizierung</a>.
+      Am meisten Zeit kostet selten die Überweisung, sondern die Prüfung davor. Ist dein Konto noch nicht verifiziert,
+      wartet die erste Auszahlung auf deine Dokumente. Erledige die Verifizierung deshalb direkt nach der Anmeldung. Wie
+      das geht, erklärt der Ratgeber <a href={url('/ratgeber/verifizierung-kyc/')}>Casino-Verifizierung</a>.
     </p>
     <p>
-      Danach zählt die Methode: E-Wallets und Kryptowährungen kommen oft am selben Tag an, Banküberweisungen und
-      Kartenauszahlungen brauchen häufig mehrere Werktage. Ein aktiver Bonus kann die Auszahlung zusätzlich blockieren,
-      bis der Umsatz erfüllt ist.
+      Ein aktiver Bonus blockiert Auszahlungen, bis der Umsatz erfüllt ist. Wer schnell an sein Geld will, spielt ohne
+      Bonus oder wählt einen mit niedrigem Umsatz. Welcher Bonus wie teuer ist, siehst du im
+      <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
+    </p>
+    <h2>Krypto, E-Wallet oder Karte</h2>
+    <p>
+      Kryptowährungen und E-Wallets kommen laut den Anbietern oft innerhalb von Stunden an, Karten und
+      Banküberweisungen brauchen häufig mehrere Werktage. Bei Krypto zahlst du dafür Netzwerkgebühren und trägst das
+      Kursrisiko. Mehr dazu im Ratgeber <a href={url('/ratgeber/krypto-casino/')}>Krypto-Casinos</a>.
+    </p>
+    <h2>Auszahlungslimits beachten</h2>
+    <p>
+      Viele Casinos zahlen pro Tag, Woche oder Monat nur einen Höchstbetrag aus. Ein großer Gewinn kommt dann in Raten.
+      Die Limits stehen in der Tabelle oben und in jeder Bonus-Analyse.
     </p>
     <Notice18 />
   </div>
 </Base>
 
 <style>
-  .leer {
-    max-width: var(--measure);
-    border-left: 4px solid var(--brass);
+  table {
+    min-width: 48rem;
   }
-  .leer-titel {
-    font-family: var(--font-display);
+  .wert {
     font-weight: 700;
-    font-size: var(--step-1);
-    margin-bottom: 0.4rem;
   }
-  .leer p:last-child {
-    margin-bottom: 0;
+  .wert.plus {
+    color: var(--felt);
+  }
+  .wert.minus {
+    color: var(--chip);
+  }
+  .hinweis {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin-top: var(--space-1);
   }
   .mehr {
     margin-top: var(--space-4);

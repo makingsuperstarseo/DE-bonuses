@@ -2,7 +2,7 @@
 name: "Fortuneplay"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
-entwurf: true
+entwurf: false
 # ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
 #   – Оператор: Novatrix SRL (первая выгрузка) или Dama N.V. (вторая) — нужен футер. От этого зависит блок «Weitere Casinos vom selben Betreiber»
 #   – Число игр: 2 000+ / 7 088 слотов / 10 000+
@@ -58,7 +58,7 @@ vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limit
 bestandskunden: "Reload-Boni: Freitag 50 % bis 100 $ + 75 Freispiele (Code ROUTE75), Sonntag 100 % bis 1.000 $ (Code SUN)"
 turniere: null            # true / false
 sportwetten: true
-auszahlungsdauer: "TODO: например 14 Stunden"
+auszahlungsdauer: "Krypto rund 1 Std."
 auszahlungstest: null
 # auszahlungstest:
 #   datum: 2026-12-05
@@ -71,78 +71,72 @@ auszahlungstest: null
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
 
-summary: "TODO: 1–2 предложения на немецком, начни с «<бренд> Casino Erfahrungen:». Это подзаголовок под H1."
+summary: "Fortuneplay Casino Bonus im Check: 275 % bis 5.000 € plus 300 Freispiele bei 40× Umsatz. Voll ausgeschöpft ist er rechnerisch −3.000 € wert."
 pros:
-  - "TODO: конкретный плюс, который ты проверил сам"
+  - "300 Freispiele im Willkommenspaket"
+  - "Regelmäßige Reload-Boni mit Codes"
+  - "Sportwetten und Telefon-Support"
 cons:
-  - "TODO: честный минус"
+  - "Umsatz 40× auf Bonus und Freispiele"
+  - "Betreiberangaben in unseren Quellen widersprüchlich"
+  - "Keine Erlaubnis der GGL für Deutschland"
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
-  - frage: "Ist Fortuneplay Casino seriös?"
-    antwort: "TODO: лицензия, оператор, твой опыт с выплатой."
-  - frage: "Wie lange dauert die Auszahlung bei Fortuneplay Casino?"
-    antwort: "TODO: время из твоего теста и от чего оно зависит."
-  - frage: "Gibt es einen Fortuneplay Bonus ohne Einzahlung?"
-    antwort: "TODO"
+  - frage: "Was ist der Fortuneplay Bonus wert?"
+    antwort: "Für den vollen Bonus von 5.000 € musst du 199.980 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 7.999 € verloren, der Bonus ist rechnerisch also −3.000 € wert."
+  - frage: "Wie oft muss ich den Fortuneplay Bonus umsetzen?"
+    antwort: "Das Bonusgeld 40-mal, Gewinne aus den Freispielen 40-mal."
   - frage: "Brauche ich einen Fortuneplay Bonus Code?"
-    antwort: "TODO"
-  - frage: "Gibt es eine Fortuneplay App?"
-    antwort: "TODO"
-  - frage: "Wie hoch ist das Auszahlungslimit bei Fortuneplay Casino?"
-    antwort: "TODO: лимит в день/неделю/месяц и что происходит с суммой сверх лимита."
-  - frage: "Gibt es Cashback oder ein VIP-Programm bei Fortuneplay?"
-    antwort: "TODO"
-  - frage: "Welche Casinos gehören zum selben Betreiber wie Fortuneplay?"
-    antwort: "TODO: перечисли сестринские бренды, если они есть среди обзоров."
-  - frage: "Wie kann ich mein Fortuneplay Konto schließen oder ein Limit setzen?"
-    antwort: "TODO: где в аккаунте лимиты и самоисключение."
+    antwort: "Für den Willkommensbonus ist uns kein Code bekannt. Einige Reload-Angebote laufen über Codes, etwa ROUTE75 am Freitag und SUN am Sonntag."
+  - frage: "Wie hoch ist die Mindesteinzahlung bei Fortuneplay?"
+    antwort: "Für den Willkommensbonus mindestens 20 €."
+  - frage: "Welche Zahlungsmethoden gibt es bei Fortuneplay?"
+    antwort: "Laut Anbieter unter anderem Bitcoin, Ethereum, Litecoin, Dogecoin, Bitcoin Cash, Binance Pay, MuchBetter, Jeton und MiFinity."
+  - frage: "Hat Fortuneplay eine deutsche Lizenz?"
+    antwort: "Nein. Fortuneplay steht nicht in der Whitelist der GGL und hat damit keine Erlaubnis für Deutschland."
 
 # ── Журнал изменений: добавляй строку при каждом обновлении условий или оценки ──
-aenderungen: []
+aenderungen:
+  - datum: 2026-11-30
+    text: "Erste Fassung der Bonus-Analyse."
 # aenderungen:
 #   - datum: 2026-12-05
 #     text: "Erster Test veröffentlicht."
 ---
 
-[TODO: вводный абзац 2–3 предложения на немецком. Используй «Fortuneplay Casino Erfahrungen» в первом предложении. Кому подходит казино и главный минус.]
+Der Fortuneplay Casino Bonus bringt 275 % bis 5.000 € plus 300 Freispiele. Die Mindesteinzahlung liegt bei 20 €, das Bonusgeld musst du 40-mal umsetzen, die Gewinne aus den 300 Freispielen 40-mal. Hier steht, was das Angebot nachgerechnet wert ist und welche Bedingungen gelten.
 
-## Ist Fortuneplay seriös? Lizenz und Sicherheit
+## Fortuneplay Bonus nachgerechnet
 
-[TODO: оператор, лицензия, как проверить. SSL, верификация. Запросы: «Fortuneplay seriös», «Fortuneplay Lizenz», «Fortuneplay Betrug».]
+Für den vollen Bonus von 5.000 € zahlst du 1.818 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 199.980 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 7.999 € verloren. Unterm Strich ist der volle Bonus rechnerisch −3.000 € wert.
 
-## Fortuneplay Bonus: Willkommensangebot und Bonus Code
+Kleinere Beträge rechnen sich genauso: Bei 20 € Einzahlung bekommst du 55 € Bonus, musst 2.200 € umsetzen und verlierst dabei im Schnitt 88 €. Mit dem Rechner auf dieser Seite probierst du eigene Beträge aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
-[TODO: условия бонуса: срок, максимальная ставка, вклад игр. Нужен ли код, есть ли бонус без депозита. Калькулятор выше уже считает оборот. Ссылка на /ratgeber/bonusbedingungen/.]
+## Fortuneplay Freispiele
 
-## Auszahlung bei Fortuneplay: unser Test
+Zum Willkommenspaket gehören 300 Freispiele. Gewinne daraus werden als Bonusgeld gutgeschrieben und müssen 40-mal umgesetzt werden. Gewinnst du mit den Freispielen 20 €, sind das 800 € Einsätze, bevor du auszahlen kannst.
 
-[TODO: чем вносил, сколько ждал вывода, комиссии и лимиты. Только твои цифры и скриншоты. Таблицу по методам заполни в поле zahlungsdetails. Запросы: «Fortuneplay Auszahlung», «Fortuneplay Auszahlungsdauer».]
+## Bonusbedingungen und Fortuneplay Bonus Code
 
-## Registrierung, Login und Verifizierung
+Für den Willkommensbonus ist uns kein Code bekannt. Einige Reload-Angebote laufen über Codes, etwa ROUTE75 am Freitag und SUN am Sonntag.
 
-[TODO: шаги регистрации, какие документы запросили, сколько шла проверка. Ссылка на /ratgeber/verifizierung-kyc/.]
+- Frist und Höchsteinsatz nennt der Anbieter in den Bonusbedingungen; prüfe beides vor der Aktivierung.
 
-## Spiele und Anbieter
+Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber [Bonusbedingungen verstehen](../../ratgeber/bonusbedingungen/).
 
-[TODO: число игр, провайдеры, живое казино. Ссылка на /spiele/spielautomaten/.]
+## Ein- und Auszahlung bei Fortuneplay
 
-## Fortuneplay App und mobile Nutzung
+Laut Anbieter kannst du bei Fortuneplay unter anderem mit Bitcoin, Ethereum, Litecoin, Dogecoin, Bitcoin Cash, Binance Pay, MuchBetter, Jeton und MiFinity zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto rund 1 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
-[TODO: есть ли приложение или только браузер, как работает на телефоне.]
+## Reload-Boni und Sportwetten
 
-## VIP, Cashback und Angebote für Bestandskunden
+Für Bestandskunden gibt es laut Anbieter freitags 50 % bis 100 $ plus 75 Freispiele (Code ROUTE75) und sonntags 100 % bis 1.000 $ (Code SUN, 40× Umsatz). Dazu kommt ein Sportwettenbereich mit über 65 Sportarten. Den Kundendienst erreichst du per E-Mail, Chat, Telefon und WhatsApp.
 
-[TODO: VIP-программа, кешбэк (живыми деньгами или бонусом?), reload-бонусы, турниры. Запросы: «Fortuneplay Cashback», «Fortuneplay VIP», «Fortuneplay Bonus Bestandskunden».]
+## Lizenz und Betreiber
 
-## Kundendienst
+Zum Betreiber nennen unsere Quellen unterschiedliche Firmen; die verbindliche Angabe findest du im Footer der Website. Fortuneplay hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
-[TODO: какие вопросы задал в чат, через сколько ответили, есть ли немецкий.]
+## Für wen sich der Fortuneplay Bonus eignet
 
-## Spielerschutz: Limits und Selbstsperre
-
-[TODO: какие лимиты и самоисключение есть в аккаунте и где их включить.]
-
-## Unser Fazit zu Fortuneplay Casino
-
-[TODO: итог в 3–4 предложениях и обоснование оценки.]
+Der Fortuneplay Bonus passt zu dir, wenn du viele Freispiele willst und Casino mit Sportwetten kombinierst. Prüfe die Bedingungen vor der Einzahlung direkt beim Anbieter, denn Boni ändern sich oft.

@@ -13,7 +13,7 @@ Viele Online Casinos akzeptieren neben Karte und E-Wallet auch Kryptowährungen 
 - **Umrechnung in Euro:** Deine Einzahlung wird beim Eingang in Euro umgerechnet, du spielst mit Euro-Guthaben. Bei der Auszahlung wird wieder in Krypto zurückgerechnet.
 - **Guthaben in Krypto:** Dein Kontostand bleibt in Bitcoin oder einer anderen Währung. Dann schwankt sein Wert mit dem Kurs, auch wenn du gar nicht spielst.
 
-Welche Variante ein Anbieter nutzt, steht in unseren [Testberichten](../../online-casinos/) bei den Zahlungsmethoden.
+Welche Variante ein Anbieter nutzt, steht in unseren [Bonus-Analysen](../../online-casinos/) bei den Zahlungsmethoden.
 
 ## Vorteile
 
