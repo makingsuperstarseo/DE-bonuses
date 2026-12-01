@@ -1,16 +1,43 @@
 ---
 import { getCollection } from 'astro:content';
 import SectionIndex from '../../components/SectionIndex.astro';
+import { url } from '../../lib/url';
 
 const entries = (await getCollection('spiele')).sort((a, b) => a.data.order - b.data.order);
 const items = entries.map((e) => ({ href: `/spiele/${e.id}/`, h1: e.data.h1, description: e.data.description }));
 ---
 
 <SectionIndex
-  title="Casino-Spiele erklärt: Slots, Roulette, Blackjack"
-  description="Spielautomaten, Roulette und Blackjack erklärt: Regeln, Hausvorteil und was jedes Spiel für das Freispielen eines Casino-Bonus bedeutet."
-  h1="Casino-Spiele erklärt"
-  lead="Wie die beliebtesten Spiele funktionieren und wie hoch der Hausvorteil jeweils ist."
+  title="Online Casino Spiele: Slots, Roulette & Blackjack erklärt"
+  description="Online Casino Spiele im Überblick: Spielautomaten, Roulette und Blackjack mit Regeln, Hausvorteil und wie jedes Spiel beim Bonusumsatz zählt."
+  h1="Online Casino Spiele erklärt"
+  lead="Wie die beliebtesten Spiele funktionieren, wie hoch der Hausvorteil jeweils ist und welches Spiel sich zum Umsetzen eines Bonus eignet."
   section={{ label: 'Spiele', href: '/spiele/' }}
   items={items}
-/>
+>
+  <div class="prose spiele-mehr">
+    <h2>Hausvorteil und Bonus im Vergleich</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Spiel</th><th scope="col">Hausvorteil</th><th scope="col">Zählt zum Bonusumsatz</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href={url('/spiele/spielautomaten/')}>Spielautomaten</a></th><td>meist 3–6 % (RTP 94–97 %)</td><td>meist voll</td></tr>
+          <tr><th scope="row"><a href={url('/spiele/roulette/')}>Roulette (europäisch)</a></th><td>2,70 %</td><td>oft nur teilweise oder gar nicht</td></tr>
+          <tr><th scope="row"><a href={url('/spiele/blackjack/')}>Blackjack (mit Grundstrategie)</a></th><td>rund 0,5 %</td><td>oft nur 5–10 % oder gar nicht</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Je niedriger der Hausvorteil, desto weniger zählt ein Spiel meist zum Bonusumsatz. Willst du einen Bonus umsetzen,
+      führt an Spielautomaten kaum ein Weg vorbei. Spielst du lieber Roulette oder Blackjack, ist es oft günstiger, ohne
+      Bonus zu spielen. Welche Casinos einen Live-Bereich haben, zeigt die Übersicht <a href={url('/live-casino/')}>Live Casino</a>.
+    </p>
+  </div>
+</SectionIndex>
+
+<style>
+  .spiele-mehr {
+    margin-top: var(--space-4);
+    max-width: none;
+  }
+</style>

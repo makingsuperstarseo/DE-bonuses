@@ -60,6 +60,7 @@ const articleSchema = {
     )}
     <article class="prose">
       <Content />
+      <slot />
       {
         related.length > 0 && (
           <aside class="related" aria-label="Weiterlesen">

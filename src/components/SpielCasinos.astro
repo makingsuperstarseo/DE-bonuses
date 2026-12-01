@@ -1,0 +1,79 @@
+---
+// Tabelle „Wo spielen?“ unter den Spiele-Artikeln: Casinos aus dem Vergleich mit den Angaben,
+// die für das jeweilige Spiel zählen (Live-Bereich, Spielgewichtung beim Bonusumsatz, Bonuswert).
+import { url } from '../lib/url';
+import { getCasinos, bonusWert, eur } from '../lib/casinos';
+import TableCta from './TableCta.astro';
+
+interface Props { spiel: string }
+const { spiel } = Astro.props;
+const tisch = spiel === 'roulette' || spiel === 'blackjack';
+const name = spiel === 'roulette' ? 'Roulette' : spiel === 'blackjack' ? 'Blackjack' : 'Spielautomaten';
+const alle = await getCasinos();
+const casinos = tisch ? alle.filter((c) => c.data.liveCasino === true) : alle;
+const hatLinks = casinos.some((c) => c.data.partnerUrl);
+---
+
+{casinos.length > 0 && (
+  <section class="spiel-casinos" aria-labelledby="wo-spielen">
+    <h2 id="wo-spielen">Online Casinos für {name} im Vergleich</h2>
+    <p>
+      {tisch
+        ? `Diese Casinos aus unserem Vergleich haben einen Live-Bereich mit echten Dealern. Die Spalte zeigt, wie Tischspiele laut Bonusbedingungen zum Umsatz zählen.`
+        : `Spielautomaten zählen bei allen Anbietern in unserem Vergleich zum Bonusumsatz. Entscheidend ist deshalb, wie hoch der Umsatz ist und was der Bonus nach dem Umsetzen wert ist.`}
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Anbieter</th>
+            <th scope="col">Willkommensbonus</th>
+            {tisch ? <th scope="col">Tischspiele beim Bonusumsatz</th> : <th scope="col" class="num">Umsatz</th>}
+            <th scope="col" class="num">Bonuswert</th>
+            {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
+          </tr>
+        </thead>
+        <tbody>
+          {casinos.map((c) => {
+            const w = bonusWert(c.data);
+            return (
+              <tr>
+                <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+                <td>{c.data.bonus}</td>
+                {tisch
+                  ? <td>{c.data.spielgewichtung ?? 'keine Angabe'}</td>
+                  : <td class="num">{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×`}</td>}
+                <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+                {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="hinweis">Angaben laut Anbietern, Stand November 2026. Mehr zu den Boni im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.</p>
+  </section>
+)}
+
+<style>
+  .spiel-casinos {
+    margin-top: var(--space-4);
+    max-width: none;
+  }
+  .spiel-casinos table {
+    min-width: 40rem;
+  }
+  .wert {
+    font-weight: 700;
+  }
+  .wert.plus {
+    color: var(--felt);
+  }
+  .wert.minus {
+    color: var(--chip);
+  }
+  .hinweis {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+</style>

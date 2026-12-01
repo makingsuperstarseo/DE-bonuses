@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ArticleView from '../../components/ArticleView.astro';
+import SpielCasinos from '../../components/SpielCasinos.astro';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('spiele')).sort((a, b) => a.data.order - b.data.order);
@@ -22,4 +23,6 @@ interface Props {
 const { entry, related } = Astro.props;
 ---
 
-<ArticleView entry={entry} section={{ label: 'Spiele', href: '/spiele/' }} related={related} />
+<ArticleView entry={entry} section={{ label: 'Spiele', href: '/spiele/' }} related={related}>
+  <SpielCasinos spiel={entry.id} />
+</ArticleView>
