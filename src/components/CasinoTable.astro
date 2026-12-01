@@ -5,7 +5,7 @@ import TableCta from './TableCta.astro';
 import { getCasinos, bonusWert, prozent } from '../lib/casinos';
 
 const casinos = await getCasinos();
-const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
+const eur = (n: number) => `${n.toLocaleString('de-DE')} €`.replace('-', '−');
 const wagerText = (w: number | null, base?: string) =>
   w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
 const hatLinks = casinos.some((c) => c.data.partnerUrl);
