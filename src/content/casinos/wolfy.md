@@ -73,6 +73,7 @@ auszahlungstest: null
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
+subIdParam: null          # имя параметра SubID в партнёрке, например "subid" или "var1"; тогда в отчёте партнёрки видно, какая кнопка дала переход
 
 summary: "Wolfy Casino Bonus im Check: 100 % bis 200 € ohne Umsatzbedingungen. Ohne Umsatz bleibt der Bonus voll erhalten: der beste Bonuswert in unserem Vergleich."
 pros:

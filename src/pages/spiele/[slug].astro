@@ -23,6 +23,6 @@ interface Props {
 const { entry, related } = Astro.props;
 ---
 
-<ArticleView entry={entry} section={{ label: 'Spiele', href: '/spiele/' }} related={related}>
+<ArticleView entry={entry} section={{ label: 'Spiele', href: '/spiele/' }} related={related} casinoBox={false}>
   <SpielCasinos spiel={entry.id} />
 </ArticleView>

@@ -2,6 +2,7 @@
 // Casinos, die in den letzten zwei Jahren gegründet wurden (Feld gegruendet).
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
 import { getCasinos, bonusWert, eur } from '../../lib/casinos';
 
@@ -25,7 +26,7 @@ const neu = (await getCasinos())
   {neu.length ? (
     <div class="table-scroll">
       <table>
-        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col" class="num">Bonuswert</th>{neu.some((c) => c.data.partnerUrl) && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}</tr></thead>
         <tbody>
           {neu.map((c) => (
             <tr>
@@ -33,6 +34,7 @@ const neu = (await getCasinos())
               <td>{c.data.gegruendet}</td>
               <td>{c.data.bonus}</td>
               <td class="num">{(() => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; })()}</td>
+              {neu.some((x) => x.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos=\"neue\" /></td>}
             </tr>
           ))}
         </tbody>

@@ -2,13 +2,14 @@
 // Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
 import { url } from '../lib/url';
 import TableCta from './TableCta.astro';
-import { getCasinos, bonusWert, prozent } from '../lib/casinos';
+import { getCasinos, bonusWert, prozent, logoFor } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`.replace('-', '−');
 const wagerText = (w: number | null, base?: string) =>
   w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
 const hatLinks = casinos.some((c) => c.data.partnerUrl);
+const { pos = 'tabelle' } = Astro.props as { pos?: string };
 ---
 
 {casinos.length === 0 ? (
@@ -24,7 +25,6 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
         <th scope="col">Willkommensbonus</th>
         <th scope="col" class="num">Min. Einzahlung</th>
         <th scope="col" class="num">Umsatz Bonus</th>
-        <th scope="col" class="num">Umsatz Freispiele</th>
         <th scope="col" class="num"><abbr title="Was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zur Einzahlung (Simulation, RTP 96 %)">Bonuswert</abbr></th>
         <th scope="col" class="num"><abbr title="Wie oft der Umsatz in der Simulation geschafft wird">Umsatz geschafft</abbr></th>
         {hatLinks && <th scope="col"><span class="sr-only">Partnerlink</span></th>}
@@ -39,6 +39,7 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
             <td class="rank">{i + 1}</td>
             <th scope="row">
               <span class="name">
+                {logoFor(c.id) && <img class="mini-logo" src={url(logoFor(c.id)!)} alt="" width="28" height="28" />}
                 <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
                 {c.data.entwurf && <small class="draft">Entwurf</small>}
               </span>
@@ -46,10 +47,9 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
             <td>{c.data.bonus}</td>
             <td class="num">{eur(c.data.minDeposit)}</td>
             <td class="num">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
-            <td class="num">{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
             <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
             <td class="num">{w ? prozent(w.chance) : '–'}</td>
-            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
+            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos={pos} /></td>}
           </tr>
           );
         })
@@ -67,6 +67,13 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
 )}
 
 <style>
+  .mini-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+  }
   .legende {
     margin-top: var(--space-1);
     font-size: var(--step--1);

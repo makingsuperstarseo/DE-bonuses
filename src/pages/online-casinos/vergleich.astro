@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
 import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+import TableCta from '../../components/TableCta.astro';
 
 const casinos = await getCasinos();
 const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
@@ -68,6 +69,12 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
             {casinos.map((c) => <td data-col={c.id}>{r.value(c)}</td>)}
           </tr>
         ))}
+        {casinos.some((c) => c.data.partnerUrl) && (
+          <tr>
+            <th scope="row">Zum Anbieter</th>
+            {casinos.map((c) => <td data-col={c.id}><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="vergleich" /></td>)}
+          </tr>
+        )}
       </tbody>
     </table>
   </div>

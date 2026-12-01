@@ -3,6 +3,7 @@
 // Keine eigenen Messungen: Dauer und Limits sind Richtwerte laut Anbietern.
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
 import { getCasinos, eur, bonusWert } from '../../lib/casinos';
 
@@ -37,6 +38,7 @@ const richtwert = (s: string) => s || '–';
           <th scope="col">Auszahlungsdauer (Richtwert)</th>
           <th scope="col">Auszahlungslimit</th>
           <th scope="col" class="num">Bonuswert</th>
+          {liste.some(({ c }) => c.data.partnerUrl) && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
         </tr>
       </thead>
       <tbody>
@@ -49,6 +51,7 @@ const richtwert = (s: string) => s || '–';
               <td>{richtwert(c.data.auszahlungsdauer)}</td>
               <td>{c.data.maxAuszahlung ?? '–'}</td>
               <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+              {liste.some(({ c }) => c.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="auszahlung" /></td>}
             </tr>
           );
         })}

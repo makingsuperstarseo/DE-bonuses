@@ -1,5 +1,12 @@
 import { getCollection } from 'astro:content';
 import { INDEXING_ENABLED } from '../consts';
+import { existsSync } from 'node:fs';
+
+// Logo eines Anbieters: einfach eine Datei public/logos/<id>.svg|png|webp|jpg hochladen, sie wird überall angezeigt
+export function logoFor(id: string): string | null {
+  for (const ext of ['svg', 'png', 'webp', 'jpg']) if (existsSync(`./public/logos/${id}.${ext}`)) return `/logos/${id}.${ext}`;
+  return null;
+}
 
 // Черновики видны, пока весь сайт закрыт от индексации (INDEXING_ENABLED = false в consts.ts),
 // чтобы ты видел их онлайн. Как только включишь индексацию, черновики исчезнут с сайта:

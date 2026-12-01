@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WagerCalculator from '../components/WagerCalculator.astro';
 import CasinoTable from '../components/CasinoTable.astro';
+import TopCasinos from '../components/TopCasinos.astro';
 import Notice18 from '../components/Notice18.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
@@ -70,6 +71,8 @@ const top = rangliste[0];
   </section>
 
 
+  <TopCasinos pos="start-top3" intro="Bei 100 € Einzahlung nachgerechnet: Hier bleibt dir nach dem Umsetzen im Schnitt am meisten." />
+
   <section>
     <h2>Online Casinos im Vergleich</h2>
     <p class="prose">
@@ -79,7 +82,7 @@ const top = rangliste[0];
       <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>. Die vollständige Übersicht findest du unter
       <a href={url('/online-casinos/')}>Online Casinos</a>.
     </p>
-    <CasinoTable />
+    <CasinoTable pos="start-tabelle" />
   </section>
 
   <WagerCalculator deposit={100} percent={100} max={100} wager={40} />

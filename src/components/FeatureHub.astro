@@ -71,7 +71,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
                 <td class="num">{eur(c.data.minDeposit)}</td>
                 <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
                 {extraCol && <td>{extraCol.value(c) ?? 'keine Angabe'}</td>}
-                {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
+                {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos={path.replace(/^\/|\/$/g, '')} /></td>}
               </tr>
             );
           })}

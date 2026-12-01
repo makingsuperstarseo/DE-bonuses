@@ -5,6 +5,7 @@
 // Startwerte werden beim Build berechnet: ohne JavaScript ist ein Ergebnis sichtbar.
 import { DEFAULT_RTP } from '../consts';
 import { getCasinos } from '../lib/casinos';
+import { url, goHref } from '../lib/url';
 
 interface Props {
   deposit?: number;
@@ -53,6 +54,8 @@ const vorlagen = (await getCasinos()).map((c) => ({
   maxBet: zahl(c.data.maxEinsatz),
   days: tage(c.data.frist),
   capFaktor: c.data.maxGewinn && /fache/i.test(c.data.maxGewinn) ? zahl(c.data.maxGewinn) : 0,
+  go: c.data.partnerUrl ? goHref(c.id, 'rechner') : '',
+  analyse: url(`/online-casinos/${c.id}/`),
 }));
 const v0 = vorlagen.find((v) => v.id === preset);
 const fs = v0?.fs ?? 0;
@@ -121,6 +124,7 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
           <p class="v-num" data-out="net">{eur(net0)}</p>
           <p class="v-text" data-out="vtext">Was dir nach dem Umsetzen im Vergleich zur Einzahlung bleibt.</p>
         </div>
+        <div class="calc-cta" data-out="cta" hidden></div>
         <dl class="rows">
           <div><dt>Bonus</dt><dd data-out="bonus">{eur(bonus0)}</dd></div>
           <div><dt>Du musst umsetzen</dt><dd data-out="turnover">{eur(turnover0)}</dd></div>
@@ -231,7 +235,7 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
 </section>
 
 <script>
-  type Vorlage = { id: string; percent: number; max: number; minDeposit: number; wager: number; base: string; fs: number; wagerFs: number; maxBet: number; days: number; capFaktor: number };
+  type Vorlage = { id: string; name: string; go: string; analyse: string; percent: number; max: number; minDeposit: number; wager: number; base: string; fs: number; wagerFs: number; maxBet: number; days: number; capFaktor: number };
   const fmt = (n: number) =>
     new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace('-', '−');
   const num = (n: number) => Math.round(n).toLocaleString('de-DE');
@@ -299,6 +303,21 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
       });
     });
 
+    // ── Schaltfläche zum gewählten Anbieter (Partnerlink oder, solange keiner eingetragen ist, Bonus-Analyse)
+    const ctaZeigen = () => {
+      const box = out('cta');
+      const c = vorlagen.find((x) => x.id === (el(fa, 'preset') as unknown as HTMLSelectElement).value);
+      box.replaceChildren();
+      if (!c) { box.hidden = true; return; }
+      if (c.go) {
+        const a = Object.assign(document.createElement('a'), { href: c.go, className: 'button button-lg', target: '_blank', rel: 'noopener' });
+        a.append(`${c.name}: Bonus sichern `, Object.assign(document.createElement('small'), { className: 'ad', textContent: 'Werbung' }));
+        box.append(a);
+      } else if (!location.pathname.endsWith(c.analyse.replace(/^.*?\/online-casinos/, '/online-casinos'))) {
+        box.append(Object.assign(document.createElement('a'), { href: c.analyse, className: 'button-ghost', textContent: `Zur ${c.name} Bonus-Analyse` }));
+      }
+      box.hidden = !box.childElementCount;
+    };
     // ── Modus A
     let simTimer: ReturnType<typeof setTimeout> | undefined;
     const werteA = () => {
@@ -414,6 +433,7 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
     fa.addEventListener('input', (e) => {
       const t = e.target as HTMLInputElement;
       if (t.name === 'preset' && t.value) uebernehmen(fa, t.value, 'a');
+      if (t.name === 'preset') ctaZeigen();
       updateA();
     });
     fb.addEventListener('input', (e) => {
@@ -468,6 +488,7 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
 
     updateA();
     updateB();
+    ctaZeigen();
   });
 </script>
 
@@ -520,6 +541,14 @@ const optionen = vorlagen.map((v) => ({ v: v.id, t: `${v.name}: ${v.percent} % b
   .v-num { font-family: var(--font-display); font-weight: 750; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
   .v-text { font-size: var(--step--1); line-height: 1.5; margin-top: 0.3rem !important; }
   .rows { margin: 0; display: grid; }
+  .calc-cta[hidden] { display: none; }
+  .calc-cta :global(.button), .calc-cta .button { width: 100%; justify-content: center; }
+  .calc-cta .ad { font-size: 0.7em; font-weight: 500; opacity: 0.85; margin-left: 0.35rem; }
+  .button-ghost {
+    display: block; text-align: center; padding: 0.7rem 1rem; border-radius: var(--radius-s);
+    border: 2px solid var(--felt); color: var(--felt); font-weight: 700; text-decoration: none;
+  }
+  .button-ghost:hover { background: var(--felt-soft); }
   .rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: 0.5rem; border-bottom: 1px solid var(--line); }
   .rows div[hidden] { display: none; }
   .rows dt { color: var(--ink-soft); }

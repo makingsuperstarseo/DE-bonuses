@@ -4,6 +4,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
 import Toc from './Toc.astro';
+import TopCasinos from './TopCasinos.astro';
 import { absoluteUrl, url } from '../lib/url';
 import { SITE, AUTHOR } from '../consts';
 import AuthorAvatar from './AuthorAvatar.astro';
@@ -13,7 +14,7 @@ interface Props {
   section: { label: string; href: string };
   related: { title: string; href: string }[];
 }
-const { entry, section, related } = Astro.props;
+const { entry, section, related, casinoBox = true } = Astro.props;
 const { Content, headings } = await render(entry);
 const tocItems = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
 // Lesezeit: ca. 200 Wörter pro Minute
@@ -61,6 +62,7 @@ const articleSchema = {
     <article class="prose">
       <Content />
       <slot />
+      {casinoBox && <div class="passend"><TopCasinos pos={`artikel-${entry.id}`} titel="Passende Casinos" intro="Die drei Boni, bei denen dir nach dem Umsetzen im Schnitt am meisten bleibt." /></div>}
       {
         related.length > 0 && (
           <aside class="related" aria-label="Weiterlesen">
@@ -81,6 +83,9 @@ const articleSchema = {
 </Base>
 
 <style>
+  .passend {
+    margin-top: var(--space-4);
+  }
   .article-head {
     max-width: 52rem;
     margin-bottom: var(--space-3);

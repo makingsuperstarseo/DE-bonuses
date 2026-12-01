@@ -1,0 +1,73 @@
+---
+// Die besten Anbieter nach Bonuswert als Karten mit Schaltfläche (Startseite, Ratgeber).
+import { url } from '../lib/url';
+import { getCasinos, bonusWert, eur, prozent, logoFor } from '../lib/casinos';
+import OfferButton from './OfferButton.astro';
+
+interface Props { anzahl?: number; pos: string; titel?: string; intro?: string; ueberschrift?: 'h2' | 'h3' }
+const { anzahl = 3, pos, titel = 'Die besten Boni nach Bonuswert', intro, ueberschrift = 'h2' } = Astro.props;
+const top = (await getCasinos()).slice(0, anzahl).map((c) => ({ c, w: bonusWert(c.data), logo: logoFor(c.id) }));
+const H = ueberschrift;
+const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
+---
+
+<section class="top" aria-label={titel}>
+  <H class="top-titel">{titel}</H>
+  {intro && <p class="top-intro">{intro}</p>}
+  <ol class="karten">
+    {top.map(({ c, w, logo }, i) => (
+      <li class="karte">
+        <div class="kopf">
+          <span class="platz">{i + 1}</span>
+          {logo ? <img src={url(logo)} alt={`${c.data.name} Logo`} width="120" height="40" loading="lazy" /> : <span class="name">{c.data.name}</span>}
+        </div>
+        <p class="bonus">{c.data.bonus}</p>
+        {w && (
+          <dl>
+            <div><dt>Bonuswert</dt><dd class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{signed(w.wert)}</dd></div>
+            <div><dt>{w.umsatz > 0 ? 'Umsatz geschafft' : 'Umsatz'}</dt><dd>{w.umsatz > 0 ? prozent(w.chance) : 'keiner'}</dd></div>
+          </dl>
+        )}
+        {w && w.umsatz > 0 && w.vorteil > 0 && <p class="vorteil">Mit Bonus im Schnitt {eur(Math.round(w.vorteil))} besser als ohne</p>}
+        <OfferButton id={c.id} name={c.data.name} partnerUrl={c.data.partnerUrl} pos={pos} text="Bonus sichern" fallback="analyse" />
+        <p class="klein">
+          ab {eur(c.data.minDeposit)} Einzahlung{c.data.bonusCode ? `, Code: ${c.data.bonusCode}` : ''}. 18+.
+          {c.data.partnerUrl && <a href={url(`/online-casinos/${c.id}/`)}>Bonus-Analyse</a>}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .top-titel { margin-bottom: var(--space-1); }
+  .top-intro { color: var(--ink-soft); max-width: 68ch; }
+  .karten {
+    list-style: none; padding: 0; margin: var(--space-2) 0 0;
+    display: grid; gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .karte {
+    display: grid; gap: 0.6rem; align-content: start;
+    background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-1);
+    border-top: 4px solid var(--felt); padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+  .karte:first-child { border-top-color: var(--brass); }
+  .kopf { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; }
+  .kopf img { max-height: 40px; width: auto; }
+  .platz {
+    display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--felt-soft); color: var(--felt); font-family: var(--font-display); font-weight: 750; flex: none;
+  }
+  .karte:first-child .platz { background: var(--brass); color: #fff; }
+  .name { font-family: var(--font-display); font-weight: 750; font-size: var(--step-1); }
+  .bonus { margin: 0; font-weight: 700; line-height: 1.35; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+  dt { font-size: var(--step--1); color: var(--ink-soft); }
+  dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wert.plus { color: var(--felt); }
+  .wert.minus { color: var(--chip); }
+  .vorteil { margin: 0; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
+  .karte :global(.button) { width: 100%; justify-content: center; text-align: center; }
+  .klein { margin: 0; font-size: var(--step--1); color: var(--ink-soft); text-align: center; }
+</style>

@@ -1,25 +1,29 @@
 ---
-// Partnerlinks laufen über /go/<id>/ (Ziel: Feld partnerUrl im Testbericht).
-import { url } from '../lib/url';
+// Partnerlink-Schaltfläche. Ohne partnerUrl: „Partnerlink folgt“ oder (fallback="analyse") Link zur Bonus-Analyse,
+// damit Karten auch vor dem Eintragen der Links sinnvoll klickbar sind.
+import { url, goHref } from '../lib/url';
 interface Props {
   id: string;
   name: string;
   partnerUrl: string | null;
   size?: 'normal' | 'lg';
+  pos?: string;
+  text?: string;
+  fallback?: 'disabled' | 'analyse';
 }
-const { id, name, partnerUrl, size = 'normal' } = Astro.props;
+const { id, name, partnerUrl, size = 'normal', pos, text, fallback = 'disabled' } = Astro.props;
 const cls = ['button', size === 'lg' && 'button-lg'];
 ---
 
 {
   partnerUrl ? (
-    <a class:list={cls} href={url(`/go/${id}/`)} rel="noopener" target="_blank">
-      Zu {name} <small class="ad">Werbung</small>
+    <a class:list={cls} href={goHref(id, pos)} rel="noopener" target="_blank">
+      {text ?? `Zu ${name}`} <small class="ad">Werbung</small>
     </a>
+  ) : fallback === 'analyse' ? (
+    <a class:list={cls} href={url(`/online-casinos/${id}/`)}>Zur {name} Bonus-Analyse</a>
   ) : (
-    <span class:list={cls} aria-disabled="true">
-      Partnerlink folgt
-    </span>
+    <span class:list={cls} aria-disabled="true">Partnerlink folgt</span>
   )
 }
 

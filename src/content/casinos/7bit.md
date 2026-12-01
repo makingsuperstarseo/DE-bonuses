@@ -73,6 +73,7 @@ auszahlungstest: null
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
+subIdParam: null          # имя параметра SubID в партнёрке, например "subid" или "var1"; тогда в отчёте партнёрки видно, какая кнопка дала переход
 
 summary: "7bit Casino Bonus im Check: 400 % bis 7.000 € plus 250 Freispiele bei 40× Umsatz."
 pros:

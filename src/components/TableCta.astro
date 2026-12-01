@@ -1,12 +1,12 @@
 ---
 // Kleiner Partnerlink für Tabellenzeilen. Ohne partnerUrl bleibt die Zelle leer.
-import { url } from '../lib/url';
-interface Props { id: string; partnerUrl: string | null }
-const { id, partnerUrl } = Astro.props;
+import { goHref } from '../lib/url';
+interface Props { id: string; partnerUrl: string | null; pos?: string }
+const { id, partnerUrl, pos = 'tabelle' } = Astro.props;
 ---
 {partnerUrl && (
-  <a class="mini-cta" href={url(`/go/${id}/`)} rel="noopener" target="_blank">
-    Zum Bonus <small>Werbung</small>
+  <a class="mini-cta" href={goHref(id, pos)} rel="noopener" target="_blank">
+    Bonus holen <small>Werbung</small>
   </a>
 )}
 

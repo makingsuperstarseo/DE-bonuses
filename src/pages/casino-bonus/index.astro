@@ -52,7 +52,7 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
             <td>{w ? eur(w.umsatz) : '–'}</td>
             <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{w.wert > 0 ? '+' : ''}{eur(Math.round(w.wert))}</strong> : '–'}</td>
             <td>{w ? prozent(w.chance) : '–'}</td>
-            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
+            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="bonusvergleich" /></td>}
           </tr>
         ))}
       </tbody>

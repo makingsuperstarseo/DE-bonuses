@@ -9,7 +9,8 @@ import { url, absoluteUrl } from '../../lib/url';
 import { SITE, AUTHOR } from '../../consts';
 import { getZahlungsmethoden, methodenSlug } from '../../lib/casinos';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
-import { getCasinos, bonusWert, eur, prozent, schwesterCasinos } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor } from '../../lib/casinos';
+import TableCta from '../../components/TableCta.astro';
 
 export async function getStaticPaths() {
   const casinos = await getCasinos();
@@ -193,7 +194,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
       <aside class="review-aside" aria-label={`${c.name} kurz zusammengefasst`}>
         <div class="offer card" data-offer>
           <div class="offer-top">
-            <p class="offer-name">{c.name}</p>
+            {logoFor(casino.id) ? <img class="offer-logo" src={url(logoFor(casino.id)!)} alt={`${c.name} Logo`} width="120" height="40" /> : <p class="offer-name">{c.name}</p>}
             <p class="rating-pill" title="Platz in unserem Vergleich nach Bonuswert">Platz {platz} von {alle.length}</p>
           </div>
           <p class="offer-label">Willkommensbonus</p>
@@ -204,8 +205,8 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
             <div><dt>Mindesteinzahlung</dt><dd>{eur(c.minDeposit)}</dd></div>
             {wert && <div><dt>Umsatz geschafft</dt><dd>{wert.umsatz > 0 ? prozent(wert.chance) : 'kein Umsatz'}</dd></div>}
           </dl>
-          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" />
-          <p class="offer-small">18+. Es gelten die Bedingungen des Anbieters.</p>
+          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" pos="karte" text="Bonus sichern" />
+          <p class="offer-small">ab {eur(c.minDeposit)} Einzahlung{c.bonusCode ? `, Code: ${c.bonusCode}` : ''}. 18+. Es gelten die Bedingungen des Anbieters.</p>
         </div>
         <Toc items={toc} />
       </aside>
@@ -362,7 +363,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
       {c.partnerUrl && (
         <div class="end-cta card">
           <p class="end-cta-text"><strong>{c.name}:</strong> {c.bonus}</p>
-          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} />
+          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="ende" text="Bonus sichern" />
         </div>
       )}
       <Notice18 />
@@ -374,7 +375,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
   {c.partnerUrl && (
     <div class="sticky-cta" data-sticky-cta hidden>
       <p><strong>{c.name}</strong> <span>{c.bonus}</span></p>
-      <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} />
+      <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="sticky" text="Bonus sichern" />
     </div>
   )}
 
@@ -403,6 +404,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
               <th scope="col" class="num">Min. Einzahlung</th>
               <th scope="col" class="num">Umsatz</th>
               <th scope="col" class="num">Bonuswert</th>
+              {[casino, ...weitere].some((w) => w.data.partnerUrl) && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
             </tr>
           </thead>
           <tbody>
@@ -415,6 +417,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
                   <td class="num">{eur(w.data.minDeposit)}</td>
                   <td class="num">{w.data.wagerCash === 0 ? 'ohne' : `${w.data.wagerCash}×`}</td>
                   <td class:list={['num', 'wert', bw && (bw.wert >= 0 ? 'plus' : 'minus')]}>{bw ? `${bw.wert > 0 ? '+' : ''}${eur(Math.round(bw.wert))}` : '–'}</td>
+                  {[casino, ...weitere].some((x) => x.data.partnerUrl) && <td><TableCta id={w.id} partnerUrl={w.data.partnerUrl} pos="alternativen" /></td>}
                 </tr>
               );
             })}
@@ -515,6 +518,10 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     justify-content: space-between;
     align-items: center;
     gap: var(--space-1);
+  }
+  .offer-logo {
+    max-height: 40px;
+    width: auto;
   }
   .offer-name {
     font-family: var(--font-display);

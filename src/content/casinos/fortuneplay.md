@@ -70,6 +70,7 @@ auszahlungstest: null
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
+subIdParam: null          # имя параметра SubID в партнёрке, например "subid" или "var1"; тогда в отчёте партнёрки видно, какая кнопка дала переход
 
 summary: "Fortuneplay Casino Bonus im Check: 275 % bis 5.000 € plus 300 Freispiele bei 40× Umsatz."
 pros:
