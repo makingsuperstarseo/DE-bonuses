@@ -36,9 +36,9 @@ spielgewichtung: null     # z. B. "Slots 100 %, Live 10 %"
 ohneBonusBei: "Neteller, Volt, Skrill"
 
 # ── Казино ──
-license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
+license: null            # регулятор и номер лицензии из футера сайта казино
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: оператор (источники расходятся, см. заметки)"
+betreiber: null          # юрлицо-оператор из футера сайта казино
 gegruendet: null
 spieleAnzahl: null
 liveCasino: true

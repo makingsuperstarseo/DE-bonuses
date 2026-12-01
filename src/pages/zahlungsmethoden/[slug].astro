@@ -39,7 +39,7 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
             <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
             <td>{detail(c)?.einzahlungMin != null ? eur(detail(c)!.einzahlungMin!) : eur(c.data.minDeposit)}</td>
             <td>{detail(c)?.auszahlungMax ?? c.data.maxAuszahlung ?? '–'}</td>
-            <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer.startsWith('TODO') ? '–' : c.data.auszahlungsdauer)}</td>
+            <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer || '–')}</td>
             <td>{detail(c)?.gebuehr ?? '–'}</td>
           </tr>
         ))}

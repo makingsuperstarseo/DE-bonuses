@@ -35,9 +35,9 @@ spielgewichtung: "Slots 100 %, andere Spiele 5 %, Live-Spiele 0 %, Jackpots ausg
 ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
-license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
+license: null            # регулятор и номер лицензии из футера сайта казино
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: оператор (источники расходятся, см. заметки)"
+betreiber: null          # юрлицо-оператор из футера сайта казино
 gegruendet: 2014
 spieleAnzahl: 7000
 liveCasino: true

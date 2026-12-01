@@ -132,7 +132,7 @@ const factGroups: { title: string; rows: Row[] }[] = [
     ],
   },
 ]
-  .map((g) => ({ ...g, rows: g.rows.filter((r) => !leer(r.value) && !String(r.value).startsWith('TODO')) }))
+  .map((g) => ({ ...g, rows: g.rows.filter((r) => !leer(r.value)) }))
   .filter((g) => g.rows.length > 0);
 
 const merkmale: { label: string; fehlt: (d: typeof c) => boolean; hat: (d: typeof c) => boolean; href?: string }[] = [

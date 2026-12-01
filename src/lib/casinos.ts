@@ -3,7 +3,7 @@ import { INDEXING_ENABLED } from '../consts';
 
 // Черновики видны, пока весь сайт закрыт от индексации (INDEXING_ENABLED = false в consts.ts),
 // чтобы ты видел их онлайн. Как только включишь индексацию, черновики исчезнут с сайта:
-// полупустой обзор с TODO не попадёт в Google.
+// незаполненный обзор не попадёт в Google.
 export async function getCasinos() {
   const all = await getCollection(
     'casinos',
@@ -63,8 +63,9 @@ export async function getZahlungsmethoden() {
 const betreiberKey = (b: string) =>
   b.toLowerCase().replace(/\b(n\.?\s?v\.?|ltd\.?|limited|b\.?\s?v\.?|gmbh|s\.?r\.?l\.?)\b/g, '').replace(/[^a-z0-9]/g, '');
 
-export function schwesterCasinos<T extends { id: string; data: { betreiber: string } }>(c: T, alle: T[]) {
+export function schwesterCasinos<T extends { id: string; data: { betreiber: string | null } }>(c: T, alle: T[]) {
+  if (!c.data.betreiber) return [];
   const key = betreiberKey(c.data.betreiber);
-  if (!key || /todo/.test(key)) return [];
-  return alle.filter((x) => x.id !== c.id && betreiberKey(x.data.betreiber) === key);
+  if (!key) return [];
+  return alle.filter((x) => x.id !== c.id && x.data.betreiber && betreiberKey(x.data.betreiber) === key);
 }

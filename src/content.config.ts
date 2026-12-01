@@ -19,9 +19,9 @@ const casinos = defineCollection({
     wagerFs: z.number().min(0).nullable(),
     // Worauf der Umsatz gilt: nur Bonus oder Einzahlung + Bonus
     wagerBase: z.enum(['bonus', 'deposit_bonus']),
-    license: z.string(),
+    license: z.string().nullable().default(null), // null = nicht bestätigt, Zeile wird ausgeblendet
     gglLizenz: z.boolean().default(false),
-    betreiber: z.string(),
+    betreiber: z.string().nullable().default(null),
     auszahlungsdauer: z.string(),
     zahlungsmethoden: z.array(z.string()).default([]),
     // null = noch nicht bewertet

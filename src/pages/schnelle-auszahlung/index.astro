@@ -11,7 +11,7 @@ const jahr = new Date().getFullYear();
 const liste = (await getCasinos())
   .map((c) => ({ c, krypto: c.data.zahlungsmethoden.filter((m) => KRYPTO.includes(m)) }))
   .filter((x) => x.krypto.length > 0);
-const richtwert = (s: string) => (s.startsWith('TODO') ? '–' : s);
+const richtwert = (s: string) => s || '–';
 ---
 
 <Base

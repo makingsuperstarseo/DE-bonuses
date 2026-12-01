@@ -32,7 +32,7 @@ spielgewichtung: "nur Slots zählen"
 ohneBonusBei: "Skrill, Neteller"
 
 # ── Казино ──
-license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
+license: null            # регулятор и номер лицензии из футера сайта казино
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
 betreiber: "Novatech Solutions N.V."
 gegruendet: null

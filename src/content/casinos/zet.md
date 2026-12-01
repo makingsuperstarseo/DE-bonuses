@@ -35,9 +35,9 @@ spielgewichtung: "Live-Spiele 10 %, Baccarat 0 %"
 ohneBonusBei: "Skrill, Neteller"
 
 # ── Казино ──
-license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
+license: null            # регулятор и номер лицензии из футера сайта казино
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: оператор (источники расходятся, см. заметки)"
+betreiber: null          # юрлицо-оператор из футера сайта казино
 gegruendet: 2018
 spieleAnzahl: null
 liveCasino: true
