@@ -6,7 +6,8 @@ import OfferButton from '../../components/OfferButton.astro';
 import Notice18 from '../../components/Notice18.astro';
 import Toc from '../../components/Toc.astro';
 import { url, absoluteUrl } from '../../lib/url';
-import { SITE } from '../../consts';
+import { SITE, AUTHOR } from '../../consts';
+import AuthorAvatar from '../../components/AuthorAvatar.astro';
 import { getCasinos, bonusWert, eur, schwesterCasinos } from '../../lib/casinos';
 
 export async function getStaticPaths() {
@@ -75,7 +76,7 @@ const reviewSchema = c.rating === null ? null : {
   name: `${voll} Erfahrungen`,
   itemReviewed: { '@type': 'Organization', name: c.name },
   reviewRating: { '@type': 'Rating', ratingValue: c.rating, bestRating: 5, worstRating: 1 },
-  author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/ueber-uns/', Astro.site) },
+  author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
   datePublished: iso(c.updated),
   inLanguage: 'de-DE',
 };
@@ -168,7 +169,7 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
   <header class="review-head" slot="head">
     <h1>{voll} Erfahrungen {jahr}</h1>
     <p class="lead">{c.summary}</p>
-    <p class="meta">Zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
+    <p class="meta byline"><AuthorAvatar size={36} /><span>Getestet von <a href={url(AUTHOR.path)}>{AUTHOR.name}</a>, zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time></span></p>
   </header>
   {c.entwurf && <p class="draft-flag">Entwurf: Dieser Test ist noch nicht fertig und für Suchmaschinen gesperrt. Mit <code>entwurf: true</code> wird er beim Einschalten der Indexierung automatisch ausgeblendet.</p>}
   <article>
@@ -417,6 +418,11 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
   .meta {
     font-size: var(--step--1);
     color: var(--ink-soft);
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
   }
 
   /* ── Zwei Spalten ab 64rem: Inhalt + mitlaufende Seitenleiste ── */

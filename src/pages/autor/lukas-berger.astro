@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AuthorAvatar from '../../components/AuthorAvatar.astro';
+import Notice18 from '../../components/Notice18.astro';
+import { url, absoluteUrl } from '../../lib/url';
+import { AUTHOR, SITE } from '../../consts';
+import { getCasinos } from '../../lib/casinos';
+
+const casinos = await getCasinos();
+const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+
+const profil = {
+  '@type': 'ProfilePage',
+  '@id': absoluteUrl(`${AUTHOR.path}#profil`, Astro.site),
+  mainEntity: {
+    '@type': 'Person',
+    '@id': absoluteUrl(`${AUTHOR.path}#person`, Astro.site),
+    name: AUTHOR.name,
+    jobTitle: AUTHOR.jobTitle,
+    description: AUTHOR.kurz,
+    url: absoluteUrl(AUTHOR.path, Astro.site),
+    worksFor: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/', Astro.site) },
+  },
+};
+
+const prinzipien = [
+  { titel: 'Jeder Bonus wird nachgerechnet', text: 'Umsatzbedingung, Höchsteinsatz und Fristen rechne ich mit dem Bonusrechner durch, bevor ich einen Bonus bewerte.' },
+  { titel: 'Auszahlungen mit echtem Geld', text: 'Pro Casino mache ich mehrere echte Ein- und Auszahlungen und messe, wie lange das Geld bis aufs Konto braucht.' },
+  { titel: 'Keine bezahlten Testberichte', text: 'Ich schreibe nur, was ich selbst geprüft habe. Ein Anbieter kann sich weder eine Bewertung noch einen Platz kaufen.' },
+  { titel: 'Blick ins Kleingedruckte', text: 'Besonders genau schaue ich auf die tatsächliche Auszahlungsdauer und auf Bedingungen, die erst nach der Aktivierung auffallen.' },
+];
+---
+
+<Base
+  title={`${AUTHOR.name}: Casino-Tester bei ${SITE.name}`}
+  description={`${AUTHOR.name} testet Online-Casinos seit ${AUTHOR.seit}: mehr als ${AUTHOR.casinos} Anbieter geprüft, Boni nachgerechnet, Auszahlungen mit echtem Geld. So arbeitet er.`}
+  crumbs={[{ label: 'Über uns', href: '/ueber-uns/' }, { label: AUTHOR.name, href: AUTHOR.path }]}
+  schema={[profil]}
+>
+  <header class="autor-kopf" slot="head">
+    <AuthorAvatar size={112} />
+    <div>
+      <h1>{AUTHOR.name}</h1>
+      <p class="lead">{AUTHOR.jobTitle} bei {SITE.name}. Ich spiele und teste Online-Casinos seit {AUTHOR.seit}.</p>
+    </div>
+  </header>
+
+  <div class="zahlen">
+    <div><span class="zahl">{AUTHOR.seit}</span><span class="label">teste ich Casinos</span></div>
+    <div><span class="zahl">{AUTHOR.casinos}+</span><span class="label">Anbieter selbst geprüft</span></div>
+    <div><span class="zahl">{casinos.length}</span><span class="label">Testberichte auf {SITE.name}</span></div>
+  </div>
+
+  <div class="prose">
+    <h2>Über mich</h2>
+    <p>
+      Seit {AUTHOR.seit} habe ich mehr als {AUTHOR.casinos} Online-Casinos selbst geprüft: Lizenz, Bonusbedingungen,
+      Auszahlungsgeschwindigkeit, Kundendienst und mobile Versionen. Dabei habe ich gelernt, dass die Werbung fast nie
+      verrät, was ein Bonus kostet. Genau das rechne ich auf {SITE.name} nach.
+    </p>
+  </div>
+
+  <h2>So arbeite ich</h2>
+  <ul class="prinzipien">
+    {prinzipien.map((p) => (
+      <li><strong>{p.titel}</strong><span>{p.text}</span></li>
+    ))}
+  </ul>
+  <p class="methode">Die Kriterien und ihre Gewichtung stehen in unserer <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.</p>
+
+  <h2>Meine Testberichte</h2>
+  <ul class="liste">
+    {casinos.map((c) => (
+      <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name} Erfahrungen</a><span>{c.data.bonus}</span></li>
+    ))}
+  </ul>
+
+  <h2>Meine Ratgeber</h2>
+  <ul class="liste">
+    {ratgeber.map((r) => (
+      <li><a href={url(`/ratgeber/${r.id}/`)}>{r.data.h1}</a></li>
+    ))}
+  </ul>
+
+  <Notice18 />
+</Base>
+
+<style>
+  .autor-kopf {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .autor-kopf h1 {
+    margin-top: 0 !important;
+  }
+  .zahlen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-2);
+  }
+  .zahlen div {
+    display: grid;
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    padding: var(--space-2) var(--space-3);
+  }
+  .zahl {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--step-3);
+    color: var(--felt);
+    line-height: 1.1;
+  }
+  .label {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+  .prinzipien {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .prinzipien li {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    border-top: 4px solid var(--felt);
+    padding: var(--space-2) var(--space-3);
+  }
+  .prinzipien span {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+  .zahlen + .prose h2 {
+    margin-top: var(--space-4);
+  }
+  .methode {
+    margin-top: var(--space-2);
+  }
+  .liste {
+    list-style: none;
+    padding: 0;
+    max-width: var(--measure);
+  }
+  .liste li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .liste span {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+</style>

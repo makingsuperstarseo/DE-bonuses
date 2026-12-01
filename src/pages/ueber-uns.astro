@@ -1,6 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
 import { url } from '../lib/url';
+import AuthorAvatar from '../components/AuthorAvatar.astro';
+import { AUTHOR } from '../consts';
 ---
 
 <Page
@@ -10,10 +12,14 @@ import { url } from '../lib/url';
   lead="Wir rechnen Casino-Boni nach, damit du vor der Einzahlung weißt, was sie wirklich kosten."
   crumbs={[{ label: 'Über uns', href: '/ueber-uns/' }]}
 >
-  <p class="placeholder">
-    Platzhalter: Ersetze diesen Abschnitt durch echte Angaben zur Redaktion – Namen, Erfahrung, Foto, Kontakt. Echte,
-    überprüfbare Autoren sind bei Glücksspielthemen ein wichtiges Vertrauenssignal für Leser und Suchmaschinen.
-  </p>
+  <h2>Wer testet</h2>
+  <a class="autor-karte" href={url(AUTHOR.path)}>
+    <AuthorAvatar size={64} />
+    <span>
+      <strong>{AUTHOR.name}</strong>
+      <span>{AUTHOR.kurz} Er rechnet jeden Bonus nach und testet Auszahlungen mit echtem Geld.</span>
+    </span>
+  </a>
 
   <h2>Unser Ansatz</h2>
   <p>
@@ -33,9 +39,34 @@ import { url } from '../lib/url';
 </Page>
 
 <style>
-  .placeholder {
-    background: var(--felt-soft);
-    border-radius: var(--radius-s);
-    padding: var(--space-2);
+  .autor-karte {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    padding: var(--space-2) var(--space-3);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .autor-karte:hover {
+    box-shadow: var(--shadow-2);
+  }
+  .autor-karte > span {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .autor-karte strong {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .autor-karte:hover strong {
+    color: var(--felt);
+    text-decoration: underline;
+  }
+  .autor-karte span span {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
   }
 </style>

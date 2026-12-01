@@ -5,7 +5,8 @@ import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
 import Toc from './Toc.astro';
 import { absoluteUrl, url } from '../lib/url';
-import { SITE } from '../consts';
+import { SITE, AUTHOR } from '../consts';
+import AuthorAvatar from './AuthorAvatar.astro';
 
 interface Props {
   entry: CollectionEntry<'ratgeber'> | CollectionEntry<'spiele'>;
@@ -28,7 +29,7 @@ const articleSchema = {
   description: entry.data.description,
   inLanguage: 'de-DE',
   dateModified: entry.data.updated.toISOString().slice(0, 10),
-  author: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/ueber-uns/', Astro.site) },
+  author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
   publisher: { '@id': absoluteUrl('/#organization', Astro.site) },
   mainEntityOfPage: absoluteUrl(path, Astro.site),
 };
@@ -44,7 +45,7 @@ const articleSchema = {
   <header class="article-head" slot="head">
     <h1>{entry.data.h1}</h1>
     <p class="meta">
-      <span>Von der <a href={url('/ueber-uns/')}>{SITE.author}</a></span>
+      <span class="byline"><AuthorAvatar size={32} />Von <a href={url(AUTHOR.path)}>{AUTHOR.name}</a></span>
       <span>Aktualisiert am <time datetime={iso}>{datum}</time></span>
       <span>{lesezeit} Min. Lesezeit</span>
     </p>
@@ -82,9 +83,15 @@ const articleSchema = {
     max-width: 52rem;
     margin-bottom: var(--space-3);
   }
+  .byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
   .meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.25rem 1.25rem;
     font-size: var(--step--1);
     color: var(--ink-soft);
