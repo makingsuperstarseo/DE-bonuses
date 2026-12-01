@@ -1,12 +1,14 @@
 ---
 // Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
 import { url } from '../lib/url';
+import TableCta from './TableCta.astro';
 import { getCasinos, bonusWert } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
 const wagerText = (w: number | null, base?: string) =>
   w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
+const hatLinks = casinos.some((c) => c.data.partnerUrl);
 ---
 
 {casinos.length === 0 ? (
@@ -24,6 +26,7 @@ const wagerText = (w: number | null, base?: string) =>
         <th scope="col" class="num">Umsatz Bonus</th>
         <th scope="col" class="num">Umsatz Freispiele</th>
         <th scope="col" class="num"><abbr title="Bonus minus erwarteter Verlust beim Umsetzen (RTP 96 %)">Bonuswert</abbr></th>
+        {hatLinks && <th scope="col"><span class="sr-only">Partnerlink</span></th>}
       </tr>
     </thead>
     <tbody>
@@ -44,6 +47,7 @@ const wagerText = (w: number | null, base?: string) =>
             <td class="num">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
             <td class="num">{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
             <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
           </tr>
           );
         })
@@ -54,6 +58,13 @@ const wagerText = (w: number | null, base?: string) =>
 )}
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   table {
     min-width: 52rem;
   }

@@ -12,6 +12,8 @@ const ohneEinzahlung = casinos.filter(({ c }) => c.data.ohneEinzahlung);
 const mitCode = casinos.filter(({ c }) => c.data.bonusCode);
 const treue = casinos.filter(({ c }) => c.data.cashback || c.data.vip || c.data.bestandskunden);
 const jahr = new Date().getFullYear();
+import TableCta from '../../components/TableCta.astro';
+const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
 ---
 
 <Base
@@ -37,6 +39,7 @@ const jahr = new Date().getFullYear();
           <th scope="col">Umsatz</th>
           <th scope="col">Nötiger Umsatz</th>
           <th scope="col">Bonuswert</th>
+          {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
         </tr>
       </thead>
       <tbody>
@@ -47,6 +50,7 @@ const jahr = new Date().getFullYear();
             <td>{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×${c.data.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`}</td>
             <td>{w ? eur(w.umsatz) : '–'}</td>
             <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{eur(w.wert)}</strong> : '–'}</td>
+            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
           </tr>
         ))}
       </tbody>

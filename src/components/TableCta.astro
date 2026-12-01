@@ -1,0 +1,37 @@
+---
+// Kleiner Partnerlink für Tabellenzeilen. Ohne partnerUrl bleibt die Zelle leer.
+import { url } from '../lib/url';
+interface Props { id: string; partnerUrl: string | null }
+const { id, partnerUrl } = Astro.props;
+---
+{partnerUrl && (
+  <a class="mini-cta" href={url(`/go/${id}/`)} rel="sponsored noopener" target="_blank">
+    Zum Bonus <small>Werbung</small>
+  </a>
+)}
+
+<style>
+  .mini-cta {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-s);
+    background: var(--felt);
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--step--1);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .mini-cta:hover {
+    background: var(--felt-deep);
+    color: #fff;
+  }
+  small {
+    font-weight: 400;
+    font-size: 0.7rem;
+    opacity: 0.85;
+  }
+</style>

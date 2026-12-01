@@ -4,6 +4,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
+import TableCta from './TableCta.astro';
 import { url } from '../lib/url';
 import { bonusWert, eur } from '../lib/casinos';
 
@@ -18,6 +19,7 @@ interface Props {
   extraCol?: { head: string; value: (c: CollectionEntry<'casinos'>) => string | null };
 }
 const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.props;
+const hatLinks = casinos.some((c) => c.data.partnerUrl);
 ---
 
 <Base title={title} description={description} crumbs={[{ label, href: path }]} noindex={casinos.length < 2}>
@@ -36,6 +38,7 @@ const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.p
             <th scope="col" class="num">Min. Einzahlung</th>
             <th scope="col" class="num">Bonuswert</th>
             {extraCol && <th scope="col">{extraCol.head}</th>}
+            {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
           </tr>
         </thead>
         <tbody>
@@ -47,7 +50,8 @@ const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.p
                 <td>{c.data.bonus}</td>
                 <td class="num">{eur(c.data.minDeposit)}</td>
                 <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
-                {extraCol && <td>{extraCol.value(c) ?? 'noch nicht geprüft'}</td>}
+                {extraCol && <td>{extraCol.value(c) ?? 'keine Angabe'}</td>}
+                {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} /></td>}
               </tr>
             );
           })}
