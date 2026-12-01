@@ -5,6 +5,9 @@ import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 import { SITE } from '../consts';
 import { url } from '../lib/url';
 import { breadcrumbSchema } from '../lib/schema';
+// Schriften vorladen: der Browser holt sie parallel zum HTML statt erst nach dem CSS (schnellerer erster Eindruck, kein Springen)
+import bodyFont from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -35,6 +38,8 @@ const year = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <meta name="theme-color" content="#0e4b3b" />
@@ -85,19 +90,36 @@ const year = new Date().getFullYear();
             <a href="https://www.check-dein-spiel.de" rel="noopener">check-dein-spiel.de</a>.
           </p>
         </div>
-        <nav aria-label="Rechtliches und Redaktion">
-          <ul>
-            <li><a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a></li>
-            <li><a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a></li>
-            <li><a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a></li>
-            <li><a href={url('/neue-online-casinos/')}>Neue Online Casinos</a></li>
-            <li><a href={url('/ratgeber/glossar/')}>Glossar</a></li>
-            <li><a href={url('/ueber-uns/')}>Über uns</a></li>
-            <li><a href={url('/online-casinos/testmethode/')}>Unsere Testmethode</a></li>
-            <li><a href={url('/spielerschutz/')}>Spielerschutz</a></li>
-            <li><a href={url('/impressum/')}>Impressum</a></li>
-            <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
-          </ul>
+        <nav class="footer-nav" aria-label="Weitere Seiten">
+          <div>
+            <p class="footer-head">Vergleiche</p>
+            <ul>
+              <li><a href={url('/online-casinos/')}>Online Casinos</a></li>
+              <li><a href={url('/casino-bonus/')}>Casino Bonus</a></li>
+              <li><a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a></li>
+              <li><a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a></li>
+              <li><a href={url('/neue-online-casinos/')}>Neue Online Casinos</a></li>
+              <li><a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-head">Wissen</p>
+            <ul>
+              <li><a href={url('/ratgeber/')}>Ratgeber</a></li>
+              <li><a href={url('/ratgeber/glossar/')}>Glossar</a></li>
+              <li><a href={url('/spiele/')}>Spiele</a></li>
+              <li><a href={url('/online-casinos/testmethode/')}>Unsere Testmethode</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-head">{SITE.name}</p>
+            <ul>
+              <li><a href={url('/ueber-uns/')}>Über uns</a></li>
+              <li><a href={url('/spielerschutz/')}>Spielerschutz</a></li>
+              <li><a href={url('/impressum/')}>Impressum</a></li>
+              <li><a href={url('/datenschutz/')}>Datenschutz</a></li>
+            </ul>
+          </div>
         </nav>
       </div>
       <div class="wrap footer-base">
@@ -175,7 +197,7 @@ const year = new Date().getFullYear();
   .footer-grid {
     display: grid;
     gap: var(--space-3);
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
     padding-block: var(--space-4) var(--space-2);
   }
   .footer-brand {
@@ -186,6 +208,25 @@ const year = new Date().getFullYear();
   }
   .footer-grid li {
     margin-bottom: 0.4rem;
+  }
+  .footer-nav {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+  .footer-head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .footer-nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  .footer-nav a:hover {
+    color: var(--felt);
+    text-decoration: underline;
   }
   .footer-base {
     border-top: 1px solid var(--line);
@@ -201,6 +242,21 @@ const year = new Date().getFullYear();
     .site-header nav {
       order: 3;
       flex-basis: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      mask-image: linear-gradient(to right, #000 85%, transparent);
+    }
+    .site-header nav::-webkit-scrollbar {
+      display: none;
+    }
+    .site-header nav ul {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .header-inner {
+      padding-block: 0.75rem 0.5rem;
     }
     .age {
       margin-left: auto;

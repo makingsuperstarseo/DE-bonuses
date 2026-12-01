@@ -24,8 +24,9 @@
   --step-0: 1.0625rem;
   --step-1: 1.3125rem;
   --step-2: 1.75rem;
-  --step-3: 2.375rem;
-  --step-4: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+  /* h2 und h1 wachsen mit der Bildschirmbreite: auf dem Handy kleiner, damit lange deutsche Wörter passen */
+  --step-3: clamp(1.75rem, 1.5vw + 1.25rem, 2.375rem);
+  --step-4: clamp(2.125rem, 4vw + 1.25rem, 4.25rem);
 
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -35,6 +36,9 @@
 
   --radius-s: 6px;
   --radius-l: 14px;
+  /* Schatten: zwei Stufen, Licht von oben */
+  --shadow-1: 0 1px 2px rgb(10 49 40 / 0.06), 0 1px 3px rgb(10 49 40 / 0.08);
+  --shadow-2: 0 4px 6px -1px rgb(10 49 40 / 0.08), 0 10px 20px -4px rgb(10 49 40 / 0.1);
   --measure: 68ch;
   --wide: 72rem;
 }
@@ -65,6 +69,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Sprungziele (Inhaltsverzeichnis) nicht direkt an den oberen Rand kleben */
+:target,
+h2[id],
+section[id] {
+  scroll-margin-top: var(--space-3);
 }
 
 body {
@@ -95,6 +107,12 @@ h3 {
 h1 {
   font-size: var(--step-4);
   font-weight: 750;
+}
+/* Lange Titel von Tests und Artikeln: etwas kleiner als die Startseiten-Überschrift */
+.review-head h1,
+.article-head h1,
+.prose > h1 {
+  font-size: clamp(2.125rem, 2.5vw + 1.25rem, 3.25rem);
 }
 h2 {
   font-size: var(--step-3);
@@ -139,8 +157,24 @@ a:hover {
 .prose > :first-child {
   margin-top: 0;
 }
+.prose {
+  line-height: 1.7;
+}
 .prose li {
   margin-bottom: 0.35rem;
+}
+/* Im Fließtext kleinere Zwischenüberschriften: Abschnitte sind kurz, h2 soll gliedern, nicht schreien */
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: var(--space-4);
+}
+.prose h3 {
+  font-size: var(--step-1);
+}
+.prose p,
+.prose ul,
+.prose ol {
+  margin-bottom: 1.1rem;
 }
 
 .lead {
@@ -183,6 +217,10 @@ td {
 tr:last-child > * {
   border-bottom: 0;
 }
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
 thead th {
   font-family: var(--font-display);
   font-weight: 650;
@@ -204,6 +242,16 @@ thead th {
 .button:hover {
   background: var(--felt-deep);
   color: #fff;
+}
+.button-lg {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  font-size: var(--step-1);
+  box-shadow: var(--shadow-1);
 }
 @media (prefers-color-scheme: dark) {
   .button {
@@ -236,7 +284,18 @@ section + section {
   margin-top: var(--space-5);
 }
 
+/* Karten: eine Fläche mit leichtem Schatten statt Rahmen */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-3);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   * {
     transition: none !important;
     animation: none !important;
@@ -245,6 +304,9 @@ section + section {
 
 /* Lange deutsche Wörter in Überschriften auf dem Handy umbrechen */
 h1, h2 {
-  hyphens: auto;
   overflow-wrap: break-word;
+}
+/* Trennung nur bei der großen h1; bei h2 würde sie zusammen mit text-wrap: balance unnötig Wörter zerreißen */
+h1 {
+  hyphens: auto;
 }

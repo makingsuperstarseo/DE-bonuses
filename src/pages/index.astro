@@ -7,6 +7,22 @@ import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
 
 const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
+
+// Kacheln zu den Übersichtsseiten: schneller Einstieg und interne Verlinkung der Hubs
+const hubs = [
+  { href: '/casino-bonus/', title: 'Casino Bonus Vergleich', text: 'Alle Boni nach echtem Wert sortiert, nicht nach Höhe.',
+    icon: '<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/>' },
+  { href: '/schnelle-auszahlung/', title: 'Schnelle Auszahlung', text: 'Rangliste nach selbst gemessener Auszahlungsdauer.',
+    icon: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6"/>' },
+  { href: '/online-casinos/vergleich/', title: 'Casino-Vergleich', text: 'Bis zu drei Anbieter direkt nebeneinander.',
+    icon: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/>' },
+  { href: '/neue-online-casinos/', title: 'Neue Online Casinos', text: 'Anbieter, die jünger als zwei Jahre sind.',
+    icon: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>' },
+  { href: '/zahlungsmethoden/', title: 'Zahlungsmethoden', text: 'Welche Casinos welche Ein- und Auszahlungswege anbieten.',
+    icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>' },
+  { href: '/online-casinos/testmethode/', title: 'So testen wir', text: 'Wie Bewertung und Bonuswert entstehen.',
+    icon: '<path d="M9 11l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>' },
+];
 ---
 
 <Base
@@ -35,6 +51,21 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
     <CasinoTable />
   </section>
 
+  <section aria-labelledby="schnellzugriff">
+    <h2 id="schnellzugriff">Schnell zum Ziel</h2>
+    <ul class="hubs">
+      {hubs.map((h) => (
+        <li>
+          <a href={url(h.href)}>
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={h.icon}></svg>
+            <span class="hub-title">{h.title}</span>
+            <span class="hub-text">{h.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section>
     <h2>Erst verstehen, dann spielen</h2>
     <ul class="guide-list">
@@ -56,7 +87,57 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
 
 <style>
   .hero {
-    padding-block: var(--space-2) var(--space-3);
+    padding-block: var(--space-2) 0;
+  }
+  /* Rechner direkt unter der Einleitung, ohne großes Loch */
+  .hero + :global(section) {
+    margin-top: var(--space-3);
+  }
+  .hubs {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  }
+  .hubs a {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    align-content: start;
+    gap: 0.2rem var(--space-2);
+    height: 100%;
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    color: var(--ink);
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .hubs a:hover {
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
+  }
+  .hubs svg {
+    grid-row: span 2;
+    color: var(--felt);
+    background: var(--felt-soft);
+    border-radius: var(--radius-s);
+    padding: 0.4rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    max-width: none;
+  }
+  .hub-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .hub-text {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
   }
   .hero h1 {
     max-width: 14ch;
@@ -65,8 +146,8 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
     list-style: none;
     padding: 0;
     display: grid;
-    gap: var(--space-3);
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-3) var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
   }
   .guide-list li {
     border-top: 3px solid var(--felt);
@@ -76,6 +157,13 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--step-1);
+    line-height: 1.3;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .guide-list a:hover {
+    color: var(--felt);
+    text-decoration: underline;
   }
   .guide-list p {
     color: var(--ink-soft);

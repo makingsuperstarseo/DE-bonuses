@@ -3,16 +3,14 @@ name: "Avocasino"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Год: «2023–2024» — нужен точный
-#   – Оператор: «Fintech Szofver / Hazy Ltd» — нужен один актуальный
-#   – Лимит: «500–1 500 €/день, до 15–30 тыс. €/мес.» — слишком широкий разброс, нужна точная цифра
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Спортбук: первая выгрузка «есть», вторая «?» — проверить
+#   – Поддержки по телефону нет; мало акций (минус по обзорам)
+#   – Дневной лимит «500–1 500 €» из первой выгрузки не подтверждён
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Avocasino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -28,12 +26,17 @@ wagerFs: 50
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
+frist: null               # z. B. "14 Tage"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: null     # z. B. "Slots 100 %, Live 10 %"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
-gegruendet: null          # УТОЧНИТЬ, см. заметки выше
+betreiber: "Fintech Szofver N.V."
+gegruendet: 2023
 spieleAnzahl: 3000
 liveCasino: null          # true / false
 mobil: "Browser, keine App"
@@ -46,16 +49,14 @@ zahlungsdetails: []       # необязательная таблица по к�
 #     auszahlungMax: "4.000 € pro Woche"
 #     dauer: "bis 24 Stunden"
 #     gebuehr: "keine"
-maxAuszahlung: null       # например "4.000 € pro Woche"
+maxAuszahlung: "eine Auszahlung pro Tag; Gewinne über 50.000 € in monatlichen Raten"
 
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: "rund 10 VIP-Stufen"
+vip: "Treue-Shop: Münzen für Einsätze und Einzahlungen, eintauschbar gegen Boni und Freispiele"
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
-turniere: null            # true / false
-sportwetten: true
-
-# ── Твой тест вывода (главное доказательство для Google и читателя) ──
+turniere: true
+sportwetten: null
 auszahlungsdauer: "TODO: например 14 Stunden"
 auszahlungstest: null
 # auszahlungstest:

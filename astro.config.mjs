@@ -13,7 +13,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // Astro 7 entfernt sonst Leerzeichen zwischen Text und Links in mehrzeiligem Markup
   compressHTML: false,
-  build: { format: 'directory' },
+  // CSS direkt ins HTML: eine Anfrage weniger, die das Rendern blockiert
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       // noindex-Seiten und Weiterleitungen gehören nicht in die Sitemap

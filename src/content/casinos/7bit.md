@@ -3,16 +3,16 @@ name: "7bit"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Оператор: «Scores55 / Saphirix / Kika» — три варианта, нужен один актуальный из футера сайта
-#   – Лимит вывода «зависит от VIP-уровня» — нужны цифры для базового уровня
-#   – Вывод: крипто минуты–2 ч, e-wallets ~24 ч, карты 3–5 дней
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Оператор: Dama N.V. или Scores55 Tech B.V. (Willemstad, рег. № 162990) — возможно, менялся. Нужен футер сайта
+#   – Макс. ставка: 5 $ / 1 € / 2 $ — разные регионы, проверить для DE
+#   – Депозит и бонус заблокированы вместе до отыгрыша (sticky) — для текста
+#   – Лимит вывода: ⚠ 10 000 $ в неделю — подтвердить
+#   – Крипто-выплаты почти мгновенные, фиат до 3 дней (со слов обзоров)
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «7bit Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -28,14 +28,19 @@ wagerFs: 45
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
+frist: "14 Tage"
+maxGewinn: "100 $ aus Freispielen (laut Testberichten)"
+spielgewichtung: "Slots 100 %, andere Spiele 5 %, Live-Spiele 0 %, Jackpots ausgeschlossen"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
 gegruendet: 2014
-spieleAnzahl: 10000
-liveCasino: null          # true / false
+spieleAnzahl: 7000
+liveCasino: true
 mobil: "Browser, keine App"
 supportDeutsch: true
 zahlungsmethoden: ["Bitcoin"]
@@ -49,8 +54,8 @@ zahlungsdetails: []       # необязательная таблица по к�
 maxAuszahlung: null       # например "4.000 € pro Woche"
 
 # ── Для постоянных игроков ──
-cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: "mehrere VIP-Stufen"
+cashback: "wöchentliches VIP-Cashback bis 20 %"
+vip: "punktebasiert, Status verfällt nicht"
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
 turniere: null            # true / false
 sportwetten: null         # true / false

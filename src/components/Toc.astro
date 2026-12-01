@@ -1,0 +1,91 @@
+---
+// Inhaltsverzeichnis für Testberichte und Ratgeber.
+// Handy: eingeklappt, damit der Text sofort beginnt. Desktop (Seitenleiste): offen,
+// der gerade gelesene Abschnitt wird markiert.
+interface Props {
+  items: { slug: string; text: string }[];
+  label?: string;
+}
+const { items, label = 'Inhalt' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <details class="toc" data-toc>
+    <summary>{label}</summary>
+    <ol>
+      {items.map((t) => <li><a href={`#${t.slug}`}>{t.text}</a></li>)}
+    </ol>
+  </details>
+)}
+
+<script>
+  const desktop = window.matchMedia('(min-width: 64rem)');
+  for (const toc of document.querySelectorAll<HTMLDetailsElement>('[data-toc]')) {
+    const sync = () => { toc.open = desktop.matches; };
+    sync();
+    desktop.addEventListener('change', sync);
+
+    // Aktuellen Abschnitt markieren
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a')];
+    const targets = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          toc.querySelector(`a[href="#${CSS.escape(e.target.id)}"]`)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '0px 0px -70% 0px' },
+    );
+    targets.forEach((t) => observer.observe(t));
+
+    // Auf dem Handy nach dem Klick wieder einklappen
+    toc.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('a') && !desktop.matches) toc.open = false;
+    });
+  }
+</script>
+
+<style>
+  .toc {
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    padding: 0.85rem var(--space-2);
+  }
+  summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    list-style-position: inside;
+  }
+  ol {
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    font-size: var(--step--1);
+    line-height: 1.4;
+  }
+  li + li {
+    margin-top: 0.15rem;
+  }
+  a {
+    display: block;
+    padding: 0.3rem 0.6rem;
+    border-left: 2px solid var(--line);
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--ink);
+    border-left-color: var(--ink-soft);
+  }
+  a[aria-current='true'] {
+    color: var(--felt);
+    border-left-color: var(--felt);
+    font-weight: 700;
+  }
+</style>

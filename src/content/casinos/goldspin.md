@@ -3,15 +3,17 @@ name: "Goldspin"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Оператор: «Willx N.V. / Softgenius» — нужен один актуальный
-#   – Лимит: стандарт ~500–600 €/день, 12 000 €/мес.; высокий VIP до 2 000 €/день, 40 000 €/мес. — подтвердить
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Оператор: Softgenius N.V. (на одном домене также Willx N.V.) — нужен футер официального сайта
+#   – Год: 2021 / 2024 / 2025 — источники расходятся
+#   – Пакет: 1-й депозит 100 % до 1 500 $ + 100 FS (Bonanza Billion), 2-й 75 % до 1 000 $; всего до 3 000 €; активация в «My Bonus»
+#   – Срок бонуса: 7 или 14 дней
+#   – Спорт-бонус до 1 000 $, вейджер 6× при коэффициенте от 1,59
+#   – ВНИМАНИЕ: casino-gold-spin.com malwaretips пометил как «Dangerous» — партнёрскую ссылку брать только из кабинета партнёрки
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Goldspin Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -27,14 +29,19 @@ wagerFs: 35
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
+frist: null               # z. B. "14 Tage"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: null     # z. B. "Slots 100 %, Live 10 %"
+ohneBonusBei: "Neteller, Volt, Skrill"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
-gegruendet: 2024
-spieleAnzahl: 7000
-liveCasino: null          # true / false
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
+gegruendet: null
+spieleAnzahl: null
+liveCasino: true
 mobil: "Browser, keine App"
 supportDeutsch: true
 zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
@@ -48,11 +55,11 @@ zahlungsdetails: []       # необязательная таблица по к�
 maxAuszahlung: null       # например "4.000 € pro Woche"
 
 # ── Для постоянных игроков ──
-cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: "5 VIP-Stufen"
+cashback: "20 % in der Live-Roulette-Happy-Hour (täglich 12–16 Uhr UTC, bis 200 $)"
+vip: "Bonus-Shop mit Loyalty Coins, tägliche Missionen, wöchentliche Challenges"
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
-turniere: null            # true / false
-sportwetten: null         # true / false
+turniere: true
+sportwetten: true
 
 # ── Твой тест вывода (главное доказательство для Google и читателя) ──
 auszahlungsdauer: "TODO: например 14 Stunden"

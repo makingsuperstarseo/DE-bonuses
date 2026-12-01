@@ -3,15 +3,15 @@ name: "Lucky7even"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Крипто: «да» — нужны конкретные монеты
-#   – Вывод: крипто мгновенно/минуты, e-wallets 0–24 ч, карты 1–3 дня, банк 5–7 дней
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Оператор: Metlait SRL (первая выгрузка) или Hollycorn N.V. (вторая) — нужен футер сайта
+#   – Год: 2021 / 2022 / 2023 — источники расходятся
+#   – Число игр: 3 000+ или 10 000+
+#   – Лимиты вывода (2 000 €/день, 5 000 €/нед., 20 000 €/мес.) и кешбэк до 15 % — только из первой выгрузки, подтвердить
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Lucky7even Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -27,17 +27,22 @@ wagerFs: 40
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
+frist: null               # z. B. "14 Tage"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: null     # z. B. "Slots 100 %, Live 10 %"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "Metlait SRL"
-gegruendet: 2023
-spieleAnzahl: 5000
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
+gegruendet: null
+spieleAnzahl: null
 liveCasino: null          # true / false
 mobil: "Browser, keine App"
 supportDeutsch: true
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+zahlungsmethoden: ["Skrill", "Neteller", "MuchBetter", "Neosurf", "Flexepin", "Bitcoin", "Ethereum", "Litecoin", "Tether"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
@@ -50,7 +55,7 @@ maxAuszahlung: "2.000 € pro Tag, 5.000 € pro Woche, 20.000 € pro Monat (VI
 # ── Для постоянных игроков ──
 cashback: "bis 15 % im VIP-Programm"
 vip: "VIP-Programm mit Cashback bis 15 %"
-bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
+bestandskunden: "Reload-Boni und Freispiele dienstags, donnerstags und samstags"
 turniere: null            # true / false
 sportwetten: null         # true / false
 

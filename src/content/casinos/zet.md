@@ -3,17 +3,16 @@ name: "Zet"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Мин. депозит: 20 € (иногда указывают 10 €) — проверить
-#   – Год: «~2018–2019» — нужен точный
-#   – Оператор: «разные данные» — взять из футера сайта
-#   – Лимиты по VIP: старт ~500 €/день, 7 000 €/мес.; высокий VIP до 1 500 €/день, 20 000 €/мес. — подтвердить
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Оператор: Rabidi N.V. или Araxio Development N.V. Не путать с ZetBet
+#   – Число игр: ~1 100 / ~2 000 слотов / «тысячи» — разброс; первая выгрузка 7–8 тыс.
+#   – Лимит вывода: «от 10 000 €/мес., растёт с VIP» против «~500 €/день, 7 000 €/мес.» в первой выгрузке — противоречие
+#   – FS: 20 сразу, остальные по 20 в день; есть Bonus Crab; можно выбрать спорт-бонус или live-кешбэк вместо казино-бонуса
+#   – Приложения: первая выгрузка «нет», вторая «есть собственные» — проверить
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Zet Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -29,15 +28,20 @@ wagerFs: 40
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
+frist: "10 Tage"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: "Live-Spiele 10 %, Baccarat 0 %"
+ohneBonusBei: "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
-gegruendet: null          # УТОЧНИТЬ, см. заметки выше
-spieleAnzahl: 7000
-liveCasino: null          # true / false
-mobil: "Browser, keine App"
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
+gegruendet: 2018
+spieleAnzahl: null
+liveCasino: true
+mobil: "Browser und eigene Apps"
 supportDeutsch: true
 zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
 zahlungsdetails: []       # необязательная таблица по каждому методу:
@@ -52,11 +56,9 @@ maxAuszahlung: null       # например "4.000 € pro Woche"
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
 vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
-bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
+bestandskunden: "Daily Drops, Reload-Boni, wöchentliches Cashback, Treuepunkte"
 turniere: null            # true / false
 sportwetten: true
-
-# ── Твой тест вывода (главное доказательство для Google и читателя) ──
 auszahlungsdauer: "TODO: например 14 Stunden"
 auszahlungstest: null
 # auszahlungstest:

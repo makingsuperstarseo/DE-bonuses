@@ -1,7 +1,7 @@
 ---
 // Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
 import { url } from '../lib/url';
-import { getCasinos, formatRating } from '../lib/casinos';
+import { getCasinos, formatRating, bonusWert } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`;
@@ -20,28 +20,35 @@ const wagerText = (w: number | null, base?: string) =>
         <th scope="col">Rang</th>
         <th scope="col">Anbieter</th>
         <th scope="col">Willkommensbonus</th>
-        <th scope="col">Min. Einzahlung</th>
-        <th scope="col">Umsatz Bonus</th>
-        <th scope="col">Umsatz Freispiele</th>
+        <th scope="col" class="num">Min. Einzahlung</th>
+        <th scope="col" class="num">Umsatz Bonus</th>
+        <th scope="col" class="num">Umsatz Freispiele</th>
+        <th scope="col" class="num"><abbr title="Bonus minus erwarteter Verlust beim Umsetzen (RTP 96 %)">Bonuswert</abbr></th>
         <th scope="col">Bewertung</th>
       </tr>
     </thead>
     <tbody>
       {
-        casinos.map((c, i) => (
+        casinos.map((c, i) => {
+          const w = bonusWert(c.data);
+          return (
           <tr>
             <td class="rank">{i + 1}</td>
             <th scope="row">
-              <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
-              {c.data.entwurf && <small class="draft">Entwurf</small>}
+              <span class="name">
+                <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
+                {c.data.entwurf && <small class="draft">Entwurf</small>}
+              </span>
             </th>
             <td>{c.data.bonus}</td>
-            <td>{eur(c.data.minDeposit)}</td>
-            <td>{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
-            <td>{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
+            <td class="num">{eur(c.data.minDeposit)}</td>
+            <td class="num">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
+            <td class="num">{c.data.freeSpins > 0 ? wagerText(c.data.wagerFs) : '–'}</td>
+            <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
             <td class="rating">{formatRating(c.data.rating)}</td>
           </tr>
-        ))
+          );
+        })
       }
     </tbody>
   </table>
@@ -50,7 +57,23 @@ const wagerText = (w: number | null, base?: string) =>
 
 <style>
   table {
-    min-width: 52rem;
+    min-width: 58rem;
+  }
+  .name {
+    white-space: nowrap;
+  }
+  .wert {
+    font-weight: 700;
+  }
+  .wert.plus {
+    color: var(--felt);
+  }
+  .wert.minus {
+    color: var(--chip);
+  }
+  abbr {
+    text-decoration: underline dotted;
+    cursor: help;
   }
   tbody th {
     font-family: var(--font-display);

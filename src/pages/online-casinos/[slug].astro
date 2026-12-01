@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import WagerCalculator from '../../components/WagerCalculator.astro';
 import OfferButton from '../../components/OfferButton.astro';
 import Notice18 from '../../components/Notice18.astro';
+import Toc from '../../components/Toc.astro';
 import { url, absoluteUrl } from '../../lib/url';
 import { SITE } from '../../consts';
 import { getCasinos, bonusWert, eur, schwesterCasinos } from '../../lib/casinos';
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
     props: {
       casino,
       schwestern: schwesterCasinos(casino, casinos),
+      alle: casinos,
       // Alternativen ohne Schwester-Casinos, damit nichts doppelt steht
       weitere: casinos
         .filter((x) => x.id !== casino.id && !schwesterCasinos(casino, casinos).some((s) => s.id === x.id))
@@ -27,8 +29,9 @@ interface Props {
   casino: CollectionEntry<'casinos'>;
   weitere: CollectionEntry<'casinos'>[];
   schwestern: CollectionEntry<'casinos'>[];
+  alle: CollectionEntry<'casinos'>[];
 }
-const { casino, weitere, schwestern } = Astro.props;
+const { casino, weitere, schwestern, alle } = Astro.props;
 const c = casino.data;
 const { Content, headings } = await render(casino);
 const path = `/online-casinos/${casino.id}/`;
@@ -44,10 +47,15 @@ const wagerLabel =
 const wert = bonusWert(c);
 
 // Title und Description: Hauptkeyword „<Name> Casino Erfahrungen“ vorne (siehe docs/semantik.md)
-const title = c.seoTitle ?? `${voll} Erfahrungen ${jahr}: Bonus & Auszahlung im Test`;
+const angebotKurz = c.bonusPercent > 0 && c.bonusMax > 0
+  ? `${c.bonusPercent} % bis ${c.bonusMax.toLocaleString('de-DE')} €${c.freeSpins > 0 ? ` + ${c.freeSpins} FS` : ''}${c.wagerCash === 0 ? ' ohne Umsatz' : ''}`
+  : null;
+const titelMitAngebot = angebotKurz ? `${voll} Erfahrungen ${jahr}: ${angebotKurz}` : null;
+const title = c.seoTitle
+  ?? (titelMitAngebot && titelMitAngebot.length <= 65 ? titelMitAngebot : `${voll} Erfahrungen ${jahr}: Bonus & Auszahlung im Test`);
 const description = c.auszahlungstest
   ? `${voll} Erfahrungen: ${c.bonus}, Umsatz ${wagerLabel}. Unsere Auszahlung per ${c.auszahlungstest.methode} dauerte ${c.auszahlungstest.dauer}.`
-  : `${voll} Erfahrungen: ${c.bonus}, Umsatz ${wagerLabel}, Lizenz und Auszahlung im Test. Mit Bonusrechner.`;
+  : `${voll} Erfahrungen: ${c.bonus} ab ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Lizenz, Auszahlung und Bonusrechner im Test.`;
 
 // Inhaltsverzeichnis aus den H2 des Testtexts + feste Abschnitte
 const toc = [
@@ -71,6 +79,79 @@ const reviewSchema = c.rating === null ? null : {
   datePublished: iso(c.updated),
   inLanguage: 'de-DE',
 };
+
+// Eckdaten in Gruppen. Leere Felder (null) werden nicht angezeigt:
+// eine Zeile mit „–“ hilft niemandem und macht die Tabelle nur länger.
+type Row = { label: string; value: string | null; kind?: 'wert' | 'code' };
+const leer = (v: unknown) => v === null || v === undefined || v === '';
+const jaNeinOderNull = (v: boolean | null) => (v === null ? null : v ? 'ja' : 'nein');
+const factGroups: { title: string; rows: Row[] }[] = [
+  {
+    title: 'Bonus',
+    rows: [
+      { label: 'Willkommensbonus', value: c.bonus },
+      { label: 'Bonuswert (nachgerechnet)', value: wert ? eur(wert.wert) : null, kind: 'wert' },
+      { label: 'Bonus Code', value: c.bonusCode ?? 'nicht nötig', kind: c.bonusCode ? 'code' : undefined },
+      { label: 'Bonus ohne Einzahlung', value: c.ohneEinzahlung ?? 'keiner' },
+      { label: 'Mindesteinzahlung', value: eur(c.minDeposit) },
+      { label: 'Umsatz Bonusgeld', value: wagerLabel },
+      { label: 'Umsatz Freispiele', value: c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : null },
+      { label: 'Frist für den Umsatz', value: c.frist },
+      { label: 'Höchsteinsatz mit Bonus', value: c.maxEinsatz },
+      { label: 'Gewinnlimit', value: c.maxGewinn },
+      { label: 'Spielgewichtung', value: c.spielgewichtung },
+      { label: 'Kein Bonus bei Einzahlung mit', value: c.ohneBonusBei },
+    ],
+  },
+  {
+    title: 'Ein- und Auszahlung',
+    rows: [
+      { label: 'Auszahlungsdauer (gemessen)', value: c.auszahlungstest ? c.auszahlungstest.dauer : c.auszahlungsdauer },
+      { label: 'Auszahlungslimit', value: c.maxAuszahlung },
+      { label: 'Zahlungsmethoden', value: c.zahlungsmethoden.join(', ') || null },
+    ],
+  },
+  {
+    title: 'Spiele und Service',
+    rows: [
+      { label: 'Spiele', value: c.spieleAnzahl ? `über ${c.spieleAnzahl.toLocaleString('de-DE')}` : null },
+      { label: 'Live Casino', value: jaNeinOderNull(c.liveCasino) },
+      { label: 'Mobil', value: c.mobil },
+      { label: 'Support auf Deutsch', value: jaNeinOderNull(c.supportDeutsch) },
+      { label: 'Cashback', value: c.cashback },
+      { label: 'VIP-Programm', value: c.vip },
+      { label: 'Angebote für Bestandskunden', value: c.bestandskunden },
+      { label: 'Turniere', value: jaNeinOderNull(c.turniere) },
+      { label: 'Sportwetten', value: jaNeinOderNull(c.sportwetten) },
+    ],
+  },
+  {
+    title: 'Lizenz und Betreiber',
+    rows: [
+      { label: 'Lizenz', value: c.license },
+      { label: 'Betreiber', value: c.betreiber },
+      { label: 'Gegründet', value: c.gegruendet ? String(c.gegruendet) : null },
+    ],
+  },
+]
+  .map((g) => ({ ...g, rows: g.rows.filter((r) => !leer(r.value)) }))
+  .filter((g) => g.rows.length > 0);
+
+const merkmale: { label: string; fehlt: (d: typeof c) => boolean; hat: (d: typeof c) => boolean; href?: string }[] = [
+  { label: 'Bonus ohne Einzahlung', fehlt: (d) => d.ohneEinzahlung === null, hat: (d) => d.ohneEinzahlung !== null },
+  { label: 'Bonus ohne Umsatzbedingungen', fehlt: (d) => d.wagerCash > 0, hat: (d) => d.wagerCash === 0 },
+  { label: 'Mindesteinzahlung von 10 €', fehlt: (d) => d.minDeposit > 10, hat: (d) => d.minDeposit <= 10 },
+  { label: 'Sportwetten', fehlt: (d) => d.sportwetten === false, hat: (d) => d.sportwetten === true },
+  { label: 'Live Casino', fehlt: (d) => d.liveCasino === false, hat: (d) => d.liveCasino === true },
+];
+const luecken = merkmale
+  .filter((m) => m.fehlt(c))
+  .map((m) => ({ ...m, anbieter: alle.filter((x) => x.id !== casino.id && m.hat(x.data)).slice(0, 3) }))
+  .filter((m) => m.anbieter.length > 0);
+
+const ratingText = c.rating === null ? 'in Prüfung' : `${c.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })} / 5`;
+const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuft';
+
 ---
 
 <Base
@@ -87,55 +168,56 @@ const reviewSchema = c.rating === null ? null : {
   {c.entwurf && <p class="draft-flag">Entwurf: Dieser Test ist noch nicht fertig und für Suchmaschinen gesperrt. Mit <code>entwurf: true</code> wird er beim Einschalten der Indexierung automatisch ausgeblendet.</p>}
   <article>
     <header class="review-head">
-      <div>
-        <h1>{voll} Erfahrungen {jahr}</h1>
-        <p class="lead">{c.summary}</p>
-        <p class="meta">Zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
-      </div>
-      {c.rating === null ? (
-        <div class="score pending" aria-label="Bewertung ausstehend">
-          <span class="score-scale">in Prüfung</span>
-        </div>
-      ) : (
-        <div class="score" aria-label={`Bewertung ${c.rating} von 5`}>
-          <span class="score-value">{c.rating.toLocaleString('de-DE', { minimumFractionDigits: 1 })}</span>
-          <span class="score-scale">von 5</span>
-        </div>
-      )}
+      <h1>{voll} Erfahrungen {jahr}</h1>
+      <p class="lead">{c.summary}</p>
+      <p class="meta">Zuletzt geprüft am <time datetime={iso(c.updated)}>{datum(c.updated)}</time> von der <a href={url('/ueber-uns/')}>{SITE.author}</a></p>
     </header>
 
-    <nav class="toc" aria-label="Inhalt">
-      <p class="toc-head">Inhalt</p>
-      <ol>{toc.map((t) => <li><a href={`#${t.slug}`}>{t.text}</a></li>)}</ol>
-    </nav>
+    <div class="review-layout">
+      {/* Seitenleiste: auf dem Desktop rechts und mitlaufend, auf dem Handy direkt unter der Überschrift */}
+      <aside class="review-aside" aria-label={`${c.name} kurz zusammengefasst`}>
+        <div class="offer card" data-offer>
+          <div class="offer-top">
+            <p class="offer-name">{c.name}</p>
+            <p class:list={['rating-pill', { pending: c.rating === null }]} aria-label={c.rating === null ? 'Bewertung ausstehend' : `Bewertung ${ratingText}`}>{ratingText}</p>
+          </div>
+          <p class="offer-label">Willkommensbonus</p>
+          <p class="offer-bonus">{c.bonus}</p>
+          <dl class="offer-facts">
+            {wert && <div><dt>Bonuswert</dt><dd class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{eur(wert.wert)}</dd></div>}
+            <div><dt>Umsatz</dt><dd>{c.wagerCash === 0 ? 'ohne' : `${c.wagerCash}×`}</dd></div>
+            <div><dt>Mindesteinzahlung</dt><dd>{eur(c.minDeposit)}</dd></div>
+            <div><dt>Auszahlung</dt><dd>{auszahlungKurz}</dd></div>
+          </dl>
+          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" />
+          <p class="offer-small">18+. Es gelten die Bedingungen des Anbieters.</p>
+        </div>
+        <Toc items={toc} />
+      </aside>
 
+      <div class="review-main">
     <h2 id="ueberblick">{c.name} auf einen Blick</h2>
     <div class="table-scroll facts">
       <table>
-        <tbody>
-          <tr><th scope="row">Willkommensbonus</th><td>{c.bonus}</td></tr>
-          <tr><th scope="row">Bonuswert (nachgerechnet)</th><td>{wert ? <strong class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{eur(wert.wert)}</strong> : '–'}</td></tr>
-          <tr><th scope="row">Bonus Code</th><td>{c.bonusCode ? <code class="code">{c.bonusCode}</code> : 'nicht nötig'}</td></tr>
-          <tr><th scope="row">Bonus ohne Einzahlung</th><td>{c.ohneEinzahlung ?? 'keiner'}</td></tr>
-          <tr><th scope="row">Mindesteinzahlung</th><td>{eur(c.minDeposit)}</td></tr>
-          <tr><th scope="row">Umsatz Bonusgeld</th><td>{wagerLabel}</td></tr>
-          <tr><th scope="row">Umsatz Freispiele</th><td>{c.freeSpins > 0 && c.wagerFs !== null ? `${c.wagerFs}× Gewinne aus Freispielen` : 'keine Freispiele'}</td></tr>
-          <tr><th scope="row">Auszahlungsdauer (gemessen)</th><td>{c.auszahlungsdauer}</td></tr>
-          <tr><th scope="row">Auszahlungslimit</th><td>{c.maxAuszahlung ?? '–'}</td></tr>
-          <tr><th scope="row">Zahlungsmethoden</th><td>{c.zahlungsmethoden.join(', ') || '–'}</td></tr>
-          <tr><th scope="row">Spiele</th><td>{c.spieleAnzahl ? `über ${c.spieleAnzahl.toLocaleString('de-DE')}` : '–'}</td></tr>
-          <tr><th scope="row">Live Casino</th><td>{jaNein(c.liveCasino)}</td></tr>
-          <tr><th scope="row">Mobil</th><td>{c.mobil ?? '–'}</td></tr>
-          <tr><th scope="row">Support auf Deutsch</th><td>{jaNein(c.supportDeutsch)}</td></tr>
-          <tr><th scope="row">Cashback</th><td>{c.cashback ?? 'keins'}</td></tr>
-          <tr><th scope="row">VIP-Programm</th><td>{c.vip ?? '–'}</td></tr>
-          <tr><th scope="row">Angebote für Bestandskunden</th><td>{c.bestandskunden ?? '–'}</td></tr>
-          <tr><th scope="row">Turniere</th><td>{jaNein(c.turniere)}</td></tr>
-          <tr><th scope="row">Sportwetten</th><td>{jaNein(c.sportwetten)}</td></tr>
-          <tr><th scope="row">Lizenz</th><td>{c.license}</td></tr>
-          <tr><th scope="row">Betreiber</th><td>{c.betreiber}</td></tr>
-          <tr><th scope="row">Gegründet</th><td>{c.gegruendet ?? '–'}</td></tr>
-        </tbody>
+        {factGroups.map((g) => (
+          <tbody>
+            <tr class="group"><th colspan="2" scope="colgroup">{g.title}</th></tr>
+            {g.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>
+                  {r.kind === 'wert' && wert ? (
+                    <strong class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{r.value}</strong>
+                  ) : r.kind === 'code' ? (
+                    <code class="code">{r.value}</code>
+                  ) : (
+                    r.value
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     </div>
     {wert && (
@@ -152,18 +234,36 @@ const reviewSchema = c.rating === null ? null : {
         zulässig ist.
       </p>
     )}
-    <p class="cta"><OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} /></p>
 
     <div class="proscons">
-      <section>
-        <h2>Stärken</h2>
+      <section class="pros" aria-labelledby="staerken">
+        <h2 id="staerken">Stärken</h2>
         <ul>{c.pros.map((p) => <li>{p}</li>)}</ul>
       </section>
-      <section>
-        <h2>Schwächen</h2>
+      <section class="cons" aria-labelledby="schwaechen">
+        <h2 id="schwaechen">Schwächen</h2>
         <ul>{c.cons.map((p) => <li>{p}</li>)}</ul>
       </section>
     </div>
+
+    {luecken.length > 0 && (
+      <section class="luecken" aria-labelledby="fehlt">
+        <h2 id="fehlt">Was {c.name} nicht bietet</h2>
+        <ul>
+          {luecken.map((l) => (
+            <li>
+              <strong>{l.label}</strong>
+              <span>
+                Gibt es bei{' '}
+                {l.anbieter.map((a, i) => (
+                  <>{i > 0 && (i === l.anbieter.length - 1 ? ' und ' : ', ')}<a href={url(`/online-casinos/${a.id}/`)}>{a.data.name}</a></>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="testprotokoll" aria-labelledby="auszahlungstest">
       <h2 id="auszahlungstest">Unser Auszahlungstest</h2>
@@ -250,9 +350,24 @@ const reviewSchema = c.rating === null ? null : {
         Wie wir zu unserer Bewertung kommen, erklärt die <a href={url('/online-casinos/testmethode/')}>Testmethode</a>.
         Mehrere Anbieter nebeneinander siehst du im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.
       </p>
+      {c.partnerUrl && (
+        <div class="end-cta card">
+          <p class="end-cta-text"><strong>{c.name}:</strong> {c.bonus}</p>
+          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} />
+        </div>
+      )}
       <Notice18 />
     </div>
+      </div>
+    </div>
   </article>
+
+  {c.partnerUrl && (
+    <div class="sticky-cta" data-sticky-cta hidden>
+      <p><strong>{c.name}</strong> <span>{c.bonus}</span></p>
+      <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} />
+    </div>
+  )}
 
   {schwestern.length > 0 && (
     <aside class="weitere" aria-labelledby="schwestern">
@@ -278,36 +393,166 @@ const reviewSchema = c.rating === null ? null : {
   )}
 </Base>
 
+<script>
+  // Mobile Leiste mit dem Angebot: erscheint erst, wenn die Angebotskarte aus dem Bild gescrollt ist
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const offer = document.querySelector('[data-offer]');
+  if (bar && offer) {
+    const mobile = window.matchMedia('(max-width: 63.99rem)');
+    new IntersectionObserver(([e]) => {
+      bar.hidden = !mobile.matches || e.isIntersecting || e.boundingClientRect.top > 0;
+    }).observe(offer);
+  }
+</script>
+
 <style>
-  .small-link {
+  /* ── Kopf ── */
+  .review-head {
+    max-width: 52rem;
+    margin-bottom: var(--space-3);
+  }
+  .review-head .lead {
+    margin-bottom: var(--space-1);
+  }
+  .meta {
     font-size: var(--step--1);
-    margin-bottom: 0;
+    color: var(--ink-soft);
   }
-  .rechner-wrap {
-    margin-bottom: var(--space-4);
+
+  /* ── Zwei Spalten ab 64rem: Inhalt + mitlaufende Seitenleiste ── */
+  .review-layout {
+    display: grid;
+    gap: var(--space-3);
   }
-  .toc {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-s);
-    padding: var(--space-2);
-    margin-block: var(--space-3);
-    max-width: 44rem;
-    background: var(--surface);
+  .review-aside {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
   }
-  .toc-head {
+  .review-main {
+    min-width: 0;
+  }
+  .review-main > h2:first-child {
+    margin-top: 0;
+  }
+  /* In der Hauptspalte dürfen Tabelle und Kästen die volle Spaltenbreite nutzen; Fließtext bleibt bei --measure */
+  .review-main .facts,
+  .review-main .wert-hinweis,
+  .review-main .ggl-flag,
+  .review-main .proscons,
+  .review-main .testprotokoll {
+    max-width: none;
+  }
+  @media (min-width: 64rem) {
+    .review-layout {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: var(--space-4);
+    }
+    .review-aside {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: var(--space-2);
+      max-height: calc(100vh - 2 * var(--space-2));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 2px; /* Platz für den Fokusrahmen */
+    }
+    .review-main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  /* ── Angebotskarte ── */
+  .offer {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+    border-top: 4px solid var(--felt);
+  }
+  .offer p {
+    margin: 0;
+  }
+  .offer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .offer-name {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: var(--step-1);
+  }
+  .rating-pill {
     font-family: var(--font-display);
     font-weight: 700;
-    margin: 0 0 0.4rem;
+    font-size: var(--step--1);
+    color: var(--brass);
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    padding: 0.05rem 0.6rem;
+    white-space: nowrap;
   }
-  .toc ol {
+  .rating-pill.pending {
+    color: var(--ink-soft);
+    border-color: var(--line);
+  }
+  .offer-label {
+    margin-top: var(--space-2) !important;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .offer-bonus {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .offer-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2) var(--space-1);
+    margin: var(--space-2) 0 var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--line);
+  }
+  .offer-facts dt {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .offer-facts dd {
     margin: 0;
-    padding-left: 1.2rem;
-    columns: 2 14rem;
-    column-gap: var(--space-3);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
-  .toc li {
-    margin-bottom: 0.25rem;
-    break-inside: avoid;
+  .offer-small {
+    margin-top: var(--space-1) !important;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* ── Eckdaten-Tabelle ── */
+  .facts {
+    max-width: 44rem;
+  }
+  .facts th,
+  .facts td {
+    padding-block: 0.6rem;
+  }
+  .facts th {
+    width: 42%;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+  .facts .group th {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--ink);
+    background: var(--felt-soft);
+    padding-block: 0.5rem;
+    width: auto;
   }
   .wert.plus {
     color: var(--felt);
@@ -324,8 +569,96 @@ const reviewSchema = c.rating === null ? null : {
   }
   .wert-hinweis {
     max-width: 44rem;
+    margin-top: var(--space-1);
     font-size: var(--step--1);
     color: var(--ink-soft);
+  }
+  .ggl-flag {
+    max-width: 44rem;
+    margin-top: var(--space-3);
+    border-left: 4px solid var(--chip);
+    background: var(--chip-soft);
+    padding: 0.75rem 1rem;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+
+  /* ── Stärken / Schwächen: Symbol + Farbe, nie nur Farbe ── */
+  .proscons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-2);
+    margin-block: var(--space-4);
+    max-width: 44rem;
+  }
+  .proscons section {
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    padding: var(--space-2) var(--space-3);
+  }
+  .proscons section + section {
+    margin-top: 0;
+  }
+  .proscons h2 {
+    font-size: var(--step-1);
+    margin: 0 0 var(--space-1);
+  }
+  .proscons ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .proscons li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .proscons li::before {
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    font-weight: 800;
+  }
+  .pros h2,
+  .pros li::before {
+    color: var(--felt);
+  }
+  .pros li::before {
+    content: '✓';
+  }
+  .cons h2,
+  .cons li::before {
+    color: var(--chip);
+  }
+  .cons li::before {
+    content: '✕';
+  }
+
+  /* ── Was fehlt ── */
+  .luecken ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .luecken li {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.75rem var(--space-2);
+    border-left: 3px solid var(--line);
+    background: var(--surface);
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+  .luecken span {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+
+  /* ── Auszahlungstest ── */
+  .small-link {
+    font-size: var(--step--1);
+    margin-bottom: 0;
   }
   .testprotokoll {
     border: 2px solid var(--felt);
@@ -352,9 +685,14 @@ const reviewSchema = c.rating === null ? null : {
     margin: 0;
     font-weight: 700;
   }
+  .rechner-wrap {
+    margin-bottom: var(--space-4);
+  }
+
+  /* ── FAQ ── */
   .faq details {
     border-bottom: 1px solid var(--line);
-    padding-block: 0.75rem;
+    padding-block: 0.85rem;
   }
   .faq summary {
     cursor: pointer;
@@ -366,101 +704,96 @@ const reviewSchema = c.rating === null ? null : {
   .aenderungen li {
     margin-bottom: 0.35rem;
   }
-  .review-head {
+
+  .end-cta {
     display: flex;
-    gap: var(--space-3);
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  .meta {
-    font-size: var(--step--1);
-    color: var(--ink-soft);
-  }
-  .score {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-wrap: wrap;
     align-items: center;
-    width: 7.5rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 6px double var(--brass);
-    color: var(--brass);
-    text-align: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-block: var(--space-4) var(--space-3);
   }
-  .score-value {
-    font-family: var(--font-display);
-    font-weight: 750;
-    font-size: var(--step-3);
-    line-height: 1;
+  .end-cta-text {
+    margin: 0;
   }
-  .score-scale {
-    font-size: var(--step--1);
-  }
+
   .draft-flag {
     background: var(--felt-soft);
     padding: 0.6rem 0.9rem;
     border-radius: var(--radius-s);
+    font-size: var(--step--1);
   }
-  .ggl-flag {
-    max-width: 44rem;
-    margin-top: var(--space-3);
-    border-left: 4px solid var(--chip);
-    background: var(--chip-soft);
-    padding: 0.75rem 1rem;
-    border-radius: 0 var(--radius-s) var(--radius-s) 0;
-  }
-  .score.pending {
-    border-color: var(--line);
-    color: var(--ink-soft);
-  }
+
+  /* ── Weitere Casinos ── */
   .weitere {
-    border-top: 1px solid var(--line);
-    margin-top: var(--space-4);
-    padding-top: var(--space-2);
+    margin-top: var(--space-5);
+  }
+  .weitere > p {
+    color: var(--ink-soft);
+    max-width: var(--measure);
   }
   .weitere ul {
     list-style: none;
     padding: 0;
+    margin: var(--space-2) 0 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   }
   .weitere li {
-    margin-bottom: 0.5rem;
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    padding: var(--space-2);
+  }
+  .weitere a {
+    font-family: var(--font-display);
+    font-weight: 700;
   }
   .weitere span {
+    display: block;
+    margin-top: 0.25rem;
     color: var(--ink-soft);
     font-size: var(--step--1);
   }
-  .facts {
-    max-width: 44rem;
+
+  /* ── Mobile Angebotsleiste ── */
+  .sticky-cta {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    padding: 0.6rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    box-shadow: 0 -4px 16px rgb(10 49 40 / 0.12);
   }
-  .facts th {
-    width: 40%;
+  .sticky-cta :global(.button) {
+    white-space: nowrap;
+    flex: none;
+  }
+  .sticky-cta[hidden] {
+    display: none;
+  }
+  .sticky-cta p {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: 1.3;
+    min-width: 0;
+  }
+  .sticky-cta span {
+    display: block;
     color: var(--ink-soft);
-    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .cta {
-    margin-block: var(--space-3) var(--space-4);
-  }
-  .proscons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-3);
-    margin-block: var(--space-4);
-  }
-  .proscons section + section {
-    margin-top: 0;
-  }
-  .proscons h2 {
-    font-size: var(--step-2);
-    margin-top: 0;
-  }
-  @media (max-width: 40rem) {
-    .review-head {
-      flex-direction: column-reverse;
-    }
-    .score {
-      width: 6rem;
+  @media print {
+    .sticky-cta,
+    .review-aside {
+      display: none;
     }
   }
 </style>

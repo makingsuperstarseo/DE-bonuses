@@ -3,16 +3,15 @@ name: "Fortuneplay"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Лимит: «примерно 2 000 €/день, до 20 000 €/мес.» — подтвердить по AGB
-#   – Крипто: «да» — нужны конкретные монеты
-#   – Тот же оператор, что у LevelUP: блок «Weitere Casinos von Novatrix SRL» появится автоматически
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Оператор: Novatrix SRL (первая выгрузка) или Dama N.V. (вторая) — нужен футер. От этого зависит блок «Weitere Casinos vom selben Betreiber»
+#   – Число игр: 2 000+ / 7 088 слотов / 10 000+
+#   – Поддержка: e-mail, чат, телефон, WhatsApp; спорт 65+ видов (для текста)
+#   – Лимит «2 000 €/день, 20 000 €/мес.» — только первая выгрузка
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Fortuneplay Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -28,17 +27,22 @@ wagerFs: 40
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: null          # Höchsteinsatz mit Bonus, z. B. "5 €"
+frist: null               # z. B. "14 Tage"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: null     # z. B. "Slots 100 %, Live 10 %"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "Novatrix SRL"
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
 gegruendet: 2024
-spieleAnzahl: 10000
+spieleAnzahl: null
 liveCasino: null          # true / false
 mobil: "Browser, keine App"
 supportDeutsch: true
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+zahlungsmethoden: ["Bitcoin", "Ethereum", "Litecoin", "Dogecoin", "Bitcoin Cash", "Binance Pay", "MuchBetter", "Jeton", "MiFinity"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
@@ -51,11 +55,9 @@ maxAuszahlung: null       # например "4.000 € pro Woche"
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
 vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
-bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
+bestandskunden: "Reload-Boni: Freitag 50 % bis 100 $ + 75 Freispiele (Code ROUTE75), Sonntag 100 % bis 1.000 $ (Code SUN)"
 turniere: null            # true / false
 sportwetten: true
-
-# ── Твой тест вывода (главное доказательство для Google и читателя) ──
 auszahlungsdauer: "TODO: например 14 Stunden"
 auszahlungstest: null
 # auszahlungstest:

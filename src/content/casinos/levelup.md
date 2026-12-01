@@ -3,16 +3,17 @@ name: "LevelUP"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Вывод (со слов исследования): крипто часто < 1–2 ч, e-wallets до 24 ч, карты 1–5 дней
-#   – Лимит вывода: «часто 3 000–5 000 €/день, до 15 000 €/мес.» — нужна точная цифра из AGB
-#   – Спортбук «есть у части версий» — проверить, есть ли в немецкой версии
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Оператор: Dama N.V. или Novatrix SRL — источники расходятся (в первой выгрузке Novatrix, на Trustpilot Dama). Нужен футер сайта
+#   – Число игр: 3 900+ слотов или 11 000+ — сильный разброс
+#   – Приложение: «нет» или «только Android APK» — проверить
+#   – Перед выводом депозит нужно отыграть 3 раза; мин. вывод 10 €; KYC до 48 ч (для текста)
+#   – Бонус без депозита LVL10FREE встречается только на клон-доменах — не использовать
+#   – Вклад игр взят из старого источника — сверить с текущими Bonus-AGB
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «LevelUP Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -28,15 +29,20 @@ wagerFs: 35
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: "5 €"
+frist: null               # z. B. "14 Tage"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: "Slots 100 %, Karten- und Tischspiele 5 %, Jackpot-Spiele ausgeschlossen"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "Novatrix SRL"
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
 gegruendet: 2020
-spieleAnzahl: 7000
-liveCasino: null          # true / false
-mobil: "Browser, keine App"
+spieleAnzahl: null
+liveCasino: true
+mobil: null
 supportDeutsch: true
 zahlungsmethoden: ["Bitcoin", "Ethereum", "Litecoin", "Tether", "Dogecoin"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
@@ -50,7 +56,7 @@ maxAuszahlung: null       # например "4.000 € pro Woche"
 
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
+vip: "mehrstufiges VIP-Programm"
 bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
 turniere: null            # true / false
 sportwetten: null         # true / false

@@ -3,15 +3,16 @@ name: "Slotoro"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Год запуска: «2024–2025» — нужен точный год
-#   – Сроки вывода по суммам: до 499 € — 5 мин–12 ч (макс. 2 раб. дня); 500–4 999 € — до 48 ч (макс. 5 раб. дней); 5 000–29 999 € — до 14–30 раб. дней
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Пакет: 1-й депозит 100 % до 500 € + 100 FS (150 FS при депозите в течение 60 мин после регистрации); 2-й 75–125 % + 50–75 FS
+#   – FS по 0,20 €, выдаются частями; Marathon-бонус 150 % до 1 000 € (45×)
+#   – Спорт: отдельный приветственный бонус до 700 €
+#   – Trustpilot (авг. 2026): жалоба — на баннере 25×, после активации 45×. Обязательно сверить вейджер при тесте и упомянуть в тексте
+#   – Число игр: 3 500+ / 5 000+ / 8 000+ — разброс
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Slotoro Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -27,17 +28,22 @@ wagerFs: 40
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: "5 €"
+frist: "72 Stunden je Bonusstufe"
+maxGewinn: null           # Gewinnlimit aus Bonus/Freispielen
+spielgewichtung: "Live- und Tischspiele zählen nicht zum Umsatz"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
 betreiber: "Wiraon B.V."
-gegruendet: null          # УТОЧНИТЬ, см. заметки выше
-spieleAnzahl: 5000
-liveCasino: null          # true / false
+gegruendet: 2025
+spieleAnzahl: null
+liveCasino: true
 mobil: "Browser, keine App"
 supportDeutsch: true
-zahlungsmethoden: ["Bitcoin", "Ethereum", "Litecoin", "Tether", "Tron", "Dogecoin"]
+zahlungsmethoden: ["Visa", "Sofortüberweisung", "Jeton", "MiFinity", "Bitcoin", "Ethereum", "Litecoin", "Tether", "Tron", "Dogecoin"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
@@ -48,13 +54,11 @@ zahlungsdetails: []       # необязательная таблица по к�
 maxAuszahlung: "5.000 € pro 30 Tage, sobald Auszahlungen und Guthaben das 20-Fache der Einzahlungen erreichen"
 
 # ── Для постоянных игроков ──
-cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
-bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
-turniere: null            # true / false
+cashback: "wöchentlich 3–7 % je nach Status"
+vip: "Treueprogramm mit steigenden Boni und Cashback"
+bestandskunden: "Reload bis 150 % (max. 1.000 €, 40×), Freitags-Highroller bis 3.000 €, wöchentliche Freispiele"
+turniere: true
 sportwetten: true
-
-# ── Твой тест вывода (главное доказательство для Google и читателя) ──
 auszahlungsdauer: "TODO: например 14 Stunden"
 auszahlungstest: null
 # auszahlungstest:

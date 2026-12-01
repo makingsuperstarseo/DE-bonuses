@@ -3,17 +3,16 @@ name: "Wolfy"
 # Пока true — обзор виден онлайн только пока весь сайт закрыт от индексации (INDEXING_ENABLED = false).
 # Поставь false, когда заполнишь ВСЕ поля по результатам своего теста.
 entwurf: true
-# ── ДАННЫЕ ИЗ ИССЛЕДОВАНИЯ 30.11.2026 — перенесены, но не сверены с сайтом казино ──
-# УТОЧНИТЬ:
-#   – Вейджер 0× — главная фишка, обязательно подтвердить по Bonus-AGB (нет ли скрытых ограничений: макс. выигрыш, срок)
-#   – Оператор: «Versus Odds / Mirage / Wild Blackfin» — нужен один актуальный
-#   – Лимит: «часто 1 000 €/день, 5 000 €/неделя, 10 000 €/мес.» — подтвердить
-#   – Поддержка: чат 24/7 на немецком
-#   – Лицензия: регулятор и номер — нет данных (футер сайта)
-#   – wagerBase: вейджер на бонус или на депозит+бонус — нет данных, стоит «bonus» (влияет на калькулятор!)
-#   – Срок отыгрыша и макс. ставка при бонусе — нет данных (нужно для текста)
-#   – bonusCode / ohneEinzahlung стоят null — это значит «код не нужен» и «бонуса без депозита нет»; подтвердить
-#   – auszahlungsdauer и auszahlungstest — только после твоего реального вывода
+# ── ЗАМЕТКИ (сводка двух выгрузок 30.11.2026) — на сайте не показываются ──
+#   – Пакет до 1 000 € без вейджера: 3-й депозит 50 % до 400 €, 4-й 100 % до 100 € (2-й не указан); крипто-бонус 150 % до 200 € на 1-й депозит
+#   – Sticky или non-sticky — источники расходятся
+#   – Число игр: 5–7 тыс. (первая выгрузка) или 11 000+ слотов (вторая)
+#   – Trustpilot IT: жалоба, что оператор перестал отвечать после предоставления документов — учесть в тесте
+#   – Оператор не найден
+#   – Лицензия (регулятор и номер) — нет данных
+#   – wagerBase (на бонус или депозит+бонус) — нет данных, влияет на калькулятор
+#   – Поля бонусных условий (maxEinsatz, frist, spielgewichtung …) взяты из обзоров — сверить с Bonus-AGB
+#   – auszahlungstest и auszahlungsdauer — только после твоего вывода
 updated: 2026-11-30
 rating: null              # Оценка 1.0–5.0 по /online-casinos/testmethode/, например 3.8
 seoTitle: null            # Свой title (до 65 знаков). null = «Wolfy Casino Erfahrungen 2026: Bonus & Auszahlung im Test»
@@ -29,17 +28,22 @@ wagerFs: null
 wagerBase: "bonus"        # "bonus" или "deposit_bonus" (депозит + бонус)
 bonusCode: null           # например "WELCOME100"; null = код не нужен
 ohneEinzahlung: null      # например "20 Freispiele bei Registrierung"; null = нет
+maxEinsatz: "4 $"
+frist: null               # z. B. "14 Tage"
+maxGewinn: "5-facher Bonusbetrag"
+spielgewichtung: "Live-, virtuelle und Tischspiele sowie Videopoker sind mit Bonus ausgeschlossen"
+ohneBonusBei: null        # Zahlungsarten ohne Bonus, z. B. "Skrill, Neteller"
 
 # ── Казино ──
 license: "TODO: регулятор и номер лицензии (смотри футер сайта казино)"
 gglLizenz: false          # true только если бренд есть в Whitelist GGL
-betreiber: "TODO: юрлицо-оператор"
+betreiber: "TODO: оператор (источники расходятся, см. заметки)"
 gegruendet: 2020
-spieleAnzahl: 5000
-liveCasino: null          # true / false
+spieleAnzahl: null
+liveCasino: true
 mobil: "Browser, keine App"
 supportDeutsch: true
-zahlungsmethoden: []      # например ["Visa", "Skrill", "Bitcoin"] — по ним строятся страницы /zahlungsmethoden/
+zahlungsmethoden: ["Bitcoin", "Ethereum", "Litecoin"]
 zahlungsdetails: []       # необязательная таблица по каждому методу:
 # zahlungsdetails:
 #   - methode: "Skrill"
@@ -51,8 +55,8 @@ maxAuszahlung: null       # например "4.000 € pro Woche"
 
 # ── Для постоянных игроков ──
 cashback: null            # например "10 % wöchentlich, als Echtgeld"; null = нет
-vip: null                 # например "6 Stufen, ab Stufe 3 höhere Limits"
-bestandskunden: null      # например "Reload-Bonus 50 % jeden Freitag"
+vip: "VIP-Programm"
+bestandskunden: "Wochenend-Bonus bis 500 €: Samstag 100 % bis 200 €, Sonntag 50 % bis 300 €"
 turniere: null            # true / false
 sportwetten: null         # true / false
 

@@ -33,6 +33,12 @@ const casinos = defineCollection({
     bonusCode: z.string().nullable().default(null),
     // Bonus ohne Einzahlung, z. B. „20 Freispiele bei Registrierung“. null = keiner
     ohneEinzahlung: z.string().nullable().default(null),
+    // Bonusbedingungen aus den Bonus-AGB (null = unbekannt, Zeile wird ausgeblendet)
+    maxEinsatz: z.string().nullable().default(null),
+    frist: z.string().nullable().default(null),
+    maxGewinn: z.string().nullable().default(null),
+    spielgewichtung: z.string().nullable().default(null),
+    ohneBonusBei: z.string().nullable().default(null),
     spieleAnzahl: z.number().int().nullable().default(null),
     liveCasino: z.boolean().nullable().default(null),
     // „App (iOS/Android)“, „Browser“ …

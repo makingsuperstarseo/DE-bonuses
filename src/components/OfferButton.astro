@@ -6,17 +6,19 @@ interface Props {
   id: string;
   name: string;
   partnerUrl: string | null;
+  size?: 'normal' | 'lg';
 }
-const { id, name, partnerUrl } = Astro.props;
+const { id, name, partnerUrl, size = 'normal' } = Astro.props;
+const cls = ['button', size === 'lg' && 'button-lg'];
 ---
 
 {
   partnerUrl ? (
-    <a class="button" href={url(`/go/${id}/`)} rel="sponsored noopener" target="_blank">
+    <a class:list={cls} href={url(`/go/${id}/`)} rel="sponsored noopener" target="_blank">
       Zu {name} <small class="ad">Werbung</small>
     </a>
   ) : (
-    <span class="button" aria-disabled="true">
+    <span class:list={cls} aria-disabled="true">
       Partnerlink folgt
     </span>
   )
