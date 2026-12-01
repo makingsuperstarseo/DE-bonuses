@@ -1,6 +1,6 @@
 ---
 // Ein zentraler Ort für alle Meta-Tags im <head>.
-import { SITE, INDEXING_ENABLED } from '../consts';
+import { SITE, INDEXING_ENABLED, AUTHOR } from '../consts';
 import { absoluteUrl, ogImagePath } from '../lib/url';
 
 interface Props {
@@ -42,6 +42,17 @@ const graph = {
       name: SITE.name,
       inLanguage: 'de-DE',
       publisher: { '@id': orgId },
+      copyrightHolder: { '@id': orgId },
+      copyrightYear: new Date().getFullYear(),
+    },
+    {
+      '@type': 'Person',
+      '@id': absoluteUrl(`${AUTHOR.path}#person`, Astro.site),
+      name: AUTHOR.name,
+      jobTitle: AUTHOR.jobTitle,
+      url: absoluteUrl(AUTHOR.path, Astro.site),
+      worksFor: { '@id': orgId },
+      knowsAbout: ['Casino-Boni', 'Umsatzbedingungen', 'Online Casinos', 'Zahlungsmethoden im Online Casino', 'Spielerschutz'],
     },
     ...schema,
   ],
@@ -63,5 +74,6 @@ const graph = {
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE.name}: Bonus-Analysen und Ratgeber`} href={absoluteUrl('/rss.xml', Astro.site)} />
 
 <script type="application/ld+json" set:html={JSON.stringify(graph)} />

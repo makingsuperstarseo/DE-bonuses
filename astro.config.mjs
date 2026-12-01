@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import ogImages from './og-images.mjs';
+import seoChecks from './seo-checks.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
 
 // lastmod für die Sitemap aus dem Feld „updated“ der Inhaltsdateien
@@ -30,6 +31,13 @@ export default defineConfig({
     sitemap({
       // noindex-Seiten und Weiterleitungen gehören nicht in die Sitemap
       filter: (page) => !/\/(404|impressum|datenschutz)\/?$/.test(page) && !page.includes('/go/'),
+      // Eine Sitemap je Bereich: In der Search Console sieht man so, welcher Bereich wie gut indexiert ist
+      chunks: {
+        'bonus-analysen': (item) => (/\/online-casinos\/(?!vergleich|testmethode)[^/]+\/$/.test(item.url) ? item : undefined),
+        ratgeber: (item) => (/\/ratgeber\/[^/]+\/$/.test(item.url) ? item : undefined),
+        spiele: (item) => (/\/spiele\/[^/]+\/$/.test(item.url) ? item : undefined),
+        zahlungsmethoden: (item) => (/\/zahlungsmethoden\/[^/]+\/$/.test(item.url) ? item : undefined),
+      },
       serialize(item) {
         const pfad = new URL(item.url).pathname.replace(BASE, '');
         if (lastmod[pfad]) item.lastmod = lastmod[pfad];
@@ -37,5 +45,6 @@ export default defineConfig({
       },
     }),
     ogImages(),
+    seoChecks({ base: BASE }),
   ],
 });

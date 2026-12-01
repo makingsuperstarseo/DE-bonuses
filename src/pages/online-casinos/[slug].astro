@@ -55,7 +55,10 @@ const angebotKurz = c.bonusPercent > 0 && c.bonusMax > 0
 const titelMitAngebot = angebotKurz ? `${voll} Bonus ${jahr}: ${angebotKurz}` : null;
 const title = c.seoTitle
   ?? (titelMitAngebot && titelMitAngebot.length <= 65 ? titelMitAngebot : `${voll} Bonus ${jahr}: Umsatz und Bonuswert nachgerechnet`);
-const description = `${voll} Bonus nachgerechnet: ${c.bonus} ab ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Bonuswert, Bedingungen und Zahlungsmethoden.`;
+// Description ergänzt den Title (dort steht das Angebot) um Bonuswert, Mindesteinzahlung und Umsatz
+const description = wert
+  ? `${voll} Bonus nachgerechnet: Bonuswert ${wert.wert > 0 ? '+' : ''}${eur(Math.round(wert.wert))} bei vollem Bonus, ab ${eur(c.minDeposit)} Einzahlung, Umsatz ${wagerLabel}. Bedingungen und Zahlungsmethoden.`
+  : `${voll} Bonus nachgerechnet: ${c.bonus} ab ${eur(c.minDeposit)}, Umsatz ${wagerLabel}. Bedingungen und Zahlungsmethoden.`;
 
 // Inhaltsverzeichnis aus den H2 des Testtexts + feste Abschnitte
 const toc = [
@@ -74,7 +77,7 @@ const articleSchema = {
   description,
   inLanguage: 'de-DE',
   dateModified: iso(c.updated),
-  author: { '@type': 'Person', name: AUTHOR.name, url: absoluteUrl(AUTHOR.path, Astro.site) },
+  author: { '@id': absoluteUrl(`${AUTHOR.path}#person`, Astro.site) },
   publisher: { '@id': absoluteUrl('/#organization', Astro.site) },
   mainEntityOfPage: absoluteUrl(path, Astro.site),
   image: absoluteUrl(`/og/online-casinos/${casino.id}.jpg`, Astro.site),

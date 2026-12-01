@@ -13,15 +13,8 @@ const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order -
 const profil = {
   '@type': 'ProfilePage',
   '@id': absoluteUrl(`${AUTHOR.path}#profil`, Astro.site),
-  mainEntity: {
-    '@type': 'Person',
-    '@id': absoluteUrl(`${AUTHOR.path}#person`, Astro.site),
-    name: AUTHOR.name,
-    jobTitle: AUTHOR.jobTitle,
-    description: AUTHOR.kurz,
-    url: absoluteUrl(AUTHOR.path, Astro.site),
-    worksFor: { '@type': 'Organization', name: SITE.name, url: absoluteUrl('/', Astro.site) },
-  },
+  mainEntity: { '@id': absoluteUrl(`${AUTHOR.path}#person`, Astro.site) },
+  about: { '@id': absoluteUrl(`${AUTHOR.path}#person`, Astro.site) },
 };
 
 const prinzipien = [
