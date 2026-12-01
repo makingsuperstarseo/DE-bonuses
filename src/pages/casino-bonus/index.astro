@@ -59,31 +59,36 @@ const jahr = new Date().getFullYear();
     <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
   </p>
 
-  <h2>Bonus ohne Einzahlung</h2>
-  {ohneEinzahlung.length ? (
-    <ul class="liste">
-      {ohneEinzahlung.map(({ c }) => (
-        <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: {c.data.ohneEinzahlung}</li>
-      ))}
-    </ul>
-  ) : (
-    <p>Aktuell bietet keiner der getesteten Anbieter einen Bonus ohne Einzahlung an.</p>
-  )}
-  <p class="prose">
-    Ein Bonus ohne Einzahlung ist meist klein und hat oft eine Obergrenze für Gewinne. Lies vor der Aktivierung, wie
-    hoch der Umsatz ist und wie viel du höchstens auszahlen kannst.
-  </p>
-
-  <h2>Bonus Codes</h2>
-  {mitCode.length ? (
-    <ul class="liste">
-      {mitCode.map(({ c }) => (
-        <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: <code class="code">{c.data.bonusCode}</code></li>
-      ))}
-    </ul>
-  ) : (
-    <p>Bei den getesteten Anbietern brauchst du derzeit keinen Bonus Code: Der Willkommensbonus wird bei der Einzahlung automatisch angeboten.</p>
-  )}
+  <div class="duo">
+    <section class="card">
+      <h2 class="duo-title">Bonus ohne Einzahlung</h2>
+      {ohneEinzahlung.length ? (
+        <ul class="liste">
+          {ohneEinzahlung.map(({ c }) => (
+            <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: {c.data.ohneEinzahlung}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>Aktuell bietet keiner der getesteten Anbieter einen Bonus ohne Einzahlung an.</p>
+      )}
+      <p class="prose">
+        Ein Bonus ohne Einzahlung ist meist klein und hat oft eine Obergrenze für Gewinne. Lies vor der Aktivierung, wie
+        hoch der Umsatz ist und wie viel du höchstens auszahlen kannst.
+      </p>
+    </section>
+    <section class="card">
+      <h2 class="duo-title">Bonus Codes</h2>
+      {mitCode.length ? (
+        <ul class="liste">
+          {mitCode.map(({ c }) => (
+            <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: <code class="code">{c.data.bonusCode}</code></li>
+          ))}
+        </ul>
+      ) : (
+        <p>Bei den getesteten Anbietern brauchst du derzeit keinen Bonus Code: Der Willkommensbonus wird bei der Einzahlung automatisch angeboten.</p>
+      )}
+    </section>
+  </div>
 
   <h2>Cashback, VIP und Bonus für Bestandskunden</h2>
   {treue.length ? (
@@ -114,6 +119,26 @@ const jahr = new Date().getFullYear();
 </Base>
 
 <style>
+  .duo {
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    margin-top: var(--space-4);
+  }
+  .duo section + section {
+    margin-top: 0;
+  }
+  .duo .duo-title {
+    font-size: var(--step-2);
+    margin-top: 0;
+  }
+  .duo p:last-child,
+  .duo ul:last-child {
+    margin-bottom: 0;
+  }
+  .duo .prose {
+    color: var(--ink-soft);
+  }
   .bonus-table {
     min-width: 44rem;
   }

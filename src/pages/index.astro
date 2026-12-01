@@ -182,13 +182,21 @@ const hubs = [
   .guide-list {
     list-style: none;
     padding: 0;
+    margin: 0;
     display: grid;
-    gap: var(--space-3) var(--space-4);
-    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
   }
   .guide-list li {
-    border-top: 3px solid var(--felt);
-    padding-top: var(--space-2);
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    border-top: 4px solid var(--felt);
+    padding: var(--space-3);
+  }
+  .guide-list li:hover {
+    box-shadow: var(--shadow-2);
   }
   .guide-list a {
     font-family: var(--font-display);
@@ -198,15 +206,20 @@ const hubs = [
     color: var(--ink);
     text-decoration: none;
   }
-  .guide-list a:hover {
+  .guide-list a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .guide-list li:hover a {
     color: var(--felt);
     text-decoration: underline;
   }
   .guide-list p {
     color: var(--ink-soft);
-    margin-top: 0.4rem;
+    font-size: var(--step--1);
+    margin: 0.5rem 0 0;
   }
-  .notice {
-    margin-top: var(--space-3);
-  }
+
 </style>

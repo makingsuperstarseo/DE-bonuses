@@ -691,15 +691,39 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
 
   /* ── FAQ ── */
   .faq details {
-    border-bottom: 1px solid var(--line);
-    padding-block: 0.85rem;
+    background: var(--surface);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-1);
+    margin-bottom: 0.6rem;
   }
   .faq summary {
     cursor: pointer;
     font-weight: 700;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.85rem var(--space-2);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--felt);
+    transition: transform 0.15s;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
   }
   .faq details p {
-    margin: 0.5rem 0 0;
+    margin: 0;
+    padding: 0 var(--space-2) var(--space-2);
+    color: var(--ink-soft);
   }
   .aenderungen li {
     margin-bottom: 0.35rem;
@@ -718,8 +742,9 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
   }
 
   .draft-flag {
-    background: var(--felt-soft);
-    padding: 0.6rem 0.9rem;
+    border: 2px dashed var(--brass);
+    color: var(--ink-soft);
+    padding: 0.5rem 0.9rem;
     border-radius: var(--radius-s);
     font-size: var(--step--1);
   }

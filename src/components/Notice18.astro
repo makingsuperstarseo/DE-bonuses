@@ -2,10 +2,47 @@
 import { url } from '../lib/url';
 ---
 
-<aside class="notice" aria-label="Hinweis zum Spielerschutz">
+<aside class="notice18" aria-label="Hinweis zum Spielerschutz">
+  <span class="siegel" aria-hidden="true">18+</span>
   <p>
-    <strong>18+ | Glücksspiel kann süchtig machen.</strong> Setz dir vorher ein Limit und spiel nur mit Geld, dessen
-    Verlust du verkraften kannst. Hilfe und Selbsttests findest du auf unserer Seite zum
+    <strong>Glücksspiel kann süchtig machen.</strong> Setz dir vorher ein Limit und spiel nur mit Geld, dessen Verlust du
+    verkraften kannst. Kostenlose, anonyme Hilfe: <a href="tel:+498001372700">0800 1 37 27 00</a> und unsere Seite zum
     <a href={url('/spielerschutz/')}>Spielerschutz</a>.
   </p>
 </aside>
+
+<style>
+  .notice18 {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2);
+    align-items: center;
+    max-width: var(--measure);
+    margin-block: var(--space-4) 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1);
+    font-size: var(--step--1);
+    line-height: 1.55;
+  }
+  .notice18 p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .notice18 strong {
+    color: var(--ink);
+  }
+  .siegel {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid var(--chip);
+    color: var(--chip);
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.05rem;
+  }
+</style>
