@@ -87,6 +87,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist LevelUP seriös?"
+    antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat LevelUP nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei LevelUP?"
+    antwort: "Als Richtwert nennt der Anbieter: Krypto meist unter 2 Std., E-Wallets bis 24 Std., Karten 1–5 Tage. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der LevelUP Bonus wert?"
     antwort: "Für den vollen Bonus von 8.000 € musst du 280.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 11.200 € verloren, der Bonus ist rechnerisch also −3.200 € wert."
   - frage: "Wie oft muss ich den LevelUP Bonus umsetzen?"

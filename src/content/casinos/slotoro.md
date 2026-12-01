@@ -84,6 +84,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist Slotoro seriös?"
+    antwort: "Slotoro wird von Wiraon B.V. betrieben. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Slotoro nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei Slotoro?"
+    antwort: "Als Richtwert nennt der Anbieter: bis 499 €: 5 Min. bis 12 Std.; 500–4.999 €: bis 48 Std.. Das Auszahlungslimit liegt bei 5.000 € pro 30 Tage, sobald Auszahlungen und Guthaben das 20-Fache der Einzahlungen erreichen. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Slotoro Bonus wert?"
     antwort: "Für den vollen Bonus von 2.500 € musst du 100.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 4.000 € verloren, der Bonus ist rechnerisch also −1.500 € wert."
   - frage: "Wie oft muss ich den Slotoro Bonus umsetzen?"

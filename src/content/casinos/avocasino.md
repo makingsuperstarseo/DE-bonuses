@@ -82,6 +82,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist Avocasino seriös?"
+    antwort: "Avocasino wird von Fintech Szofver N.V. betrieben. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Avocasino nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei Avocasino?"
+    antwort: "Als Richtwert nennt der Anbieter: Krypto und E-Wallets bis 3 Tage, Karten 1–4 Tage. Das Auszahlungslimit liegt bei eine Auszahlung pro Tag; Gewinne über 50.000 € in monatlichen Raten. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Avocasino Bonus wert?"
     antwort: "Für den vollen Bonus von 4.000 € musst du 120.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 4.800 € verloren, der Bonus ist rechnerisch also −800 € wert."
   - frage: "Wie oft muss ich den Avocasino Bonus umsetzen?"

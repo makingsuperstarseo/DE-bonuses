@@ -81,6 +81,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist 55Bet seriös?"
+    antwort: "55Bet wird von Novatech Solutions N.V. betrieben. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat 55Bet nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei 55Bet?"
+    antwort: "Als Richtwert nennt der Anbieter: meist 1–3 Tage. Das Auszahlungslimit liegt bei 10.000 € pro Tag. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der 55Bet Bonus wert?"
     antwort: "Für den vollen Bonus von 500 € musst du 17.500 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 700 € verloren, der Bonus ist rechnerisch also −200 € wert."
   - frage: "Wie oft muss ich den 55Bet Bonus umsetzen?"

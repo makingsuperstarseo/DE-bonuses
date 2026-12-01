@@ -85,6 +85,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist Lucky7even seriös?"
+    antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Lucky7even nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei Lucky7even?"
+    antwort: "Als Richtwert nennt der Anbieter: Krypto meist in Minuten, E-Wallets bis 24 Std., Karten 1–3 Tage. Das Auszahlungslimit liegt bei 2.000 € pro Tag, 5.000 € pro Woche, 20.000 € pro Monat (VIP höher). Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Lucky7even Bonus wert?"
     antwort: "Für den vollen Bonus von 1.999 € musst du 79.950 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 3.198 € verloren, der Bonus ist rechnerisch also −1.199 € wert."
   - frage: "Wie oft muss ich den Lucky7even Bonus umsetzen?"

@@ -86,6 +86,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist 7bit seriös?"
+    antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat 7bit nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei 7bit?"
+    antwort: "Als Richtwert nennt der Anbieter: Krypto meist unter 2 Std., andere Methoden bis 3 Tage. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der 7bit Bonus wert?"
     antwort: "Für den vollen Bonus von 7.000 € musst du 280.000 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 11.200 € verloren, der Bonus ist rechnerisch also −4.200 € wert."
   - frage: "Wie oft muss ich den 7bit Bonus umsetzen?"

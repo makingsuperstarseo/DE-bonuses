@@ -86,6 +86,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist Wolfy seriös?"
+    antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Wolfy nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei Wolfy?"
+    antwort: "Als Richtwert nennt der Anbieter: Krypto und E-Wallets bis 24 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Wolfy Bonus wert?"
     antwort: "Der Bonus bringt bis 200 € ohne Umsatzbedingungen. Rechnerisch ist er damit die vollen 200 € wert; die Auszahlung aus dem Bonus ist allerdings begrenzt."
   - frage: "Muss ich den Wolfy Bonus umsetzen?"
@@ -112,7 +116,7 @@ Der Wolfy Casino Bonus bringt bei der ersten Einzahlung 100 % bis 200 €, und d
 
 ## Wolfy Bonus nachgerechnet
 
-Mit 200 € Einzahlung erhältst du den vollen Bonus von 200 €. Weil kein Umsatz verlangt wird, entsteht beim Freispielen des Bonus kein erwarteter Verlust. Rechnerisch ist der Bonus deshalb die vollen +200 € wert, der beste Wert in unserem Vergleich. Einschränkungen gibt es trotzdem: Die Auszahlung aus dem Bonus ist begrenzt, und mit Bonus gilt ein Höchsteinsatz.
+Mit 200 € Einzahlung erhältst du den vollen Bonus von 200 €. Weil kein Umsatz verlangt wird, entsteht beim Freispielen des Bonus kein erwarteter Verlust. Rechnerisch ist der Bonus deshalb die vollen +200 € wert, der beste Wert in unserem Vergleich. Einschränkungen gibt es trotzdem: Die Auszahlung aus dem Bonus ist begrenzt, und mit Bonus gilt ein Höchsteinsatz. Wie solche Boni allgemein funktionieren, erklärt der Ratgeber [Bonus ohne Umsatzbedingungen](../../ratgeber/bonus-ohne-umsatzbedingungen/).
 
 ## Bonusbedingungen und Wolfy Bonus Code
 

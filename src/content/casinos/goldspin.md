@@ -87,6 +87,10 @@ cons:
 
 # ── FAQ: вопросы из блока «Ähnliche Fragen» в Google + брендовые модификаторы ──
 faq:
+  - frage: "Ist Goldspin seriös?"
+    antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Goldspin nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
+  - frage: "Wie lange dauert die Auszahlung bei Goldspin?"
+    antwort: "Als Richtwert nennt der Anbieter: E-Wallets und Krypto bis 24 Std., Karten 1–3 Tage. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Goldspin Bonus wert?"
     antwort: "Für den vollen Bonus von 1.500 € musst du 52.500 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 2.100 € verloren, der Bonus ist rechnerisch also −600 € wert."
   - frage: "Wie oft muss ich den Goldspin Bonus umsetzen?"
