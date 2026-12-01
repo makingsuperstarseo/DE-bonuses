@@ -21,6 +21,7 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
           <span class="platz">{i + 1}</span>
           {logo ? <img src={url(logo)} alt={`${c.data.name} Logo`} width="120" height="40" loading="lazy" /> : <span class="name">{c.data.name}</span>}
         </div>
+        {i === 0 && <span class="abzeichen">Bester Bonuswert</span>}
         <p class="bonus">{c.data.bonus}</p>
         {w && (
           <dl>
@@ -29,6 +30,12 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
           </dl>
         )}
         {w && w.umsatz > 0 && w.vorteil > 0 && <p class="vorteil">Mit Bonus im Schnitt {eur(Math.round(w.vorteil))} besser als ohne</p>}
+        {c.data.pros.length > 0 && (
+          <ul class="pros">{c.data.pros.slice(0, 2).map((x) => <li>{x}</li>)}</ul>
+        )}
+        {c.data.zahlungsmethoden.length > 0 && (
+          <p class="chips">{c.data.zahlungsmethoden.slice(0, 4).map((m) => <span>{m}</span>)}{c.data.zahlungsmethoden.length > 4 && <span>+{c.data.zahlungsmethoden.length - 4}</span>}</p>
+        )}
         <OfferButton id={c.id} name={c.data.name} partnerUrl={c.data.partnerUrl} pos={pos} text="Bonus sichern" fallback="analyse" />
         <p class="klein">
           ab {eur(c.data.minDeposit)} Einzahlung{c.data.bonusCode ? `, Code: ${c.data.bonusCode}` : ''}. 18+.
@@ -69,5 +76,17 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
   .wert.minus { color: var(--chip); }
   .vorteil { margin: 0; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
   .karte :global(.button) { width: 100%; justify-content: center; text-align: center; }
+  .abzeichen {
+    justify-self: start; font-size: var(--step--1); font-weight: 700; color: #fff; background: var(--brass);
+    padding: 0.15rem 0.6rem; border-radius: 999px;
+  }
+  .pros { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; font-size: var(--step--1); }
+  .pros li { position: relative; padding-left: 1.3rem; line-height: 1.4; }
+  .pros li::before { content: '✓'; position: absolute; left: 0; color: var(--felt); font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; }
+  .chips span {
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--paper);
+    border: 1px solid var(--line); color: var(--ink-soft);
+  }
   .klein { margin: 0; font-size: var(--step--1); color: var(--ink-soft); text-align: center; }
 </style>

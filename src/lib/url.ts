@@ -13,9 +13,9 @@ export function ogImagePath(pathname: string): string {
   return `/og/${p || 'index'}.jpg`;
 }
 
-// Partnerlink über die eigene Weiterleitung, mit Klickposition (pos) für die Auswertung
-export function goHref(id: string, pos?: string): string {
-  return url(`/go/${id}/`) + (pos ? `?pos=${encodeURIComponent(pos)}` : '');
+// Partnerlink über die eigene Weiterleitung /go/<id>/
+export function goHref(id: string, _pos?: string): string {
+  return url(`/go/${id}/`);
 }
 
 export function absoluteUrl(path: string, site: URL | undefined): string {

@@ -69,7 +69,6 @@ auszahlungstest: null
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
 partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
-subIdParam: null          # имя параметра SubID в партнёрке, например "subid" или "var1"; тогда в отчёте партнёрки видно, какая кнопка дала переход
 
 summary: "Avocasino Bonus im Check: 400 % bis 4.000 € plus 200 Freispiele bei 30× Umsatz."
 pros:

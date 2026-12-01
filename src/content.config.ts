@@ -28,8 +28,6 @@ const casinos = defineCollection({
     rating: z.number().min(1).max(5).nullable().default(null),
     // Partnerlink aus deinem Affiliate-Konto. null = Button „Partnerlink folgt“
     partnerUrl: z.string().url().nullable().default(null),
-    // Name des SubID-Parameters im Partnerprogramm (z. B. "subid", "var1"). Damit landet die Klickposition im Partnerbericht.
-    subIdParam: z.string().nullable().default(null),
     // Eigener Title für Google (max. 65 Zeichen). null = automatisch: „<Name> Casino Erfahrungen <Jahr> …“
     seoTitle: z.string().max(65).nullable().default(null),
     bonusCode: z.string().nullable().default(null),

@@ -46,6 +46,10 @@ const top = rangliste[0];
         Ein Bonus von 100 % klingt nach geschenktem Geld. Ob er sich lohnt, entscheiden die Umsatzbedingungen. Rechne nach,
         bevor du einzahlst.
       </p>
+      <p class="hero-cta">
+        <a class="button button-gold" href="#beste-boni">Beste Boni ansehen</a>
+        <a class="button button-hell" href="#rechner">Bonus nachrechnen</a>
+      </p>
     </div>
     {/* Motiv: die Lupe über dem Kleingedruckten eines Bonusangebots */}
     <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Eine Lupe vergrößert im Kleingedruckten eines Bonusangebots die Umsatzbedingung 40×">
@@ -71,6 +75,7 @@ const top = rangliste[0];
   </section>
 
 
+  <div id="beste-boni"></div>
   <TopCasinos pos="start-top3" intro="Bei 100 € Einzahlung nachgerechnet: Hier bleibt dir nach dem Umsetzen im Schnitt am meisten." />
 
   <section>
@@ -82,7 +87,7 @@ const top = rangliste[0];
       <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>. Die vollständige Übersicht findest du unter
       <a href={url('/online-casinos/')}>Online Casinos</a>.
     </p>
-    <CasinoTable pos="start-tabelle" />
+    <CasinoTable />
   </section>
 
   <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
@@ -165,6 +170,29 @@ const top = rangliste[0];
 </Base>
 
 <style>
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: var(--space-3);
+  }
+  .button-gold {
+    background: #c89b3c;
+    color: #17201d;
+  }
+  .button-gold:hover {
+    background: #d9b35f;
+    color: #17201d;
+  }
+  .button-hell {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgb(255 255 255 / 0.5);
+  }
+  .button-hell:hover {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+  }
   .faq details {
     background: var(--surface);
     border-radius: var(--radius-s);

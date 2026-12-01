@@ -1,5 +1,6 @@
 ---
-// Vergleichstabelle, sortiert nach Bewertung. Die Rangnummer ist echte Reihenfolge.
+// Rangliste nach Bonuswert. Auf dem Desktop eine Tabelle, auf dem Handy werden die Zeilen zu Karten
+// (kein seitliches Scrollen). Die Rangnummer ist die echte Reihenfolge.
 import { url } from '../lib/url';
 import TableCta from './TableCta.astro';
 import { getCasinos, bonusWert, prozent, logoFor } from '../lib/casinos';
@@ -9,13 +10,12 @@ const eur = (n: number) => `${n.toLocaleString('de-DE')} €`.replace('-', '−'
 const wagerText = (w: number | null, base?: string) =>
   w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
 const hatLinks = casinos.some((c) => c.data.partnerUrl);
-const { pos = 'tabelle' } = Astro.props as { pos?: string };
 ---
 
 {casinos.length === 0 ? (
   <p class="empty">Die ersten Bonus-Analysen erscheinen in Kürze.</p>
 ) : (
-<div class="table-scroll">
+<div class="table-scroll rangliste">
   <table>
     <caption class="sr-only">Online Casinos im Vergleich, sortiert nach Bonuswert</caption>
     <thead>
@@ -24,36 +24,40 @@ const { pos = 'tabelle' } = Astro.props as { pos?: string };
         <th scope="col">Anbieter</th>
         <th scope="col">Willkommensbonus</th>
         <th scope="col" class="num">Min. Einzahlung</th>
-        <th scope="col" class="num">Umsatz Bonus</th>
+        <th scope="col" class="num">Umsatz</th>
         <th scope="col" class="num"><abbr title="Was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zur Einzahlung (Simulation, RTP 96 %)">Bonuswert</abbr></th>
         <th scope="col" class="num"><abbr title="Wie oft der Umsatz in der Simulation geschafft wird">Umsatz geschafft</abbr></th>
-        {hatLinks && <th scope="col"><span class="sr-only">Partnerlink</span></th>}
+        <th scope="col"><span class="sr-only">Aktion</span></th>
       </tr>
     </thead>
     <tbody>
-      {
-        casinos.map((c, i) => {
-          const w = bonusWert(c.data);
-          return (
-          <tr>
-            <td class="rank">{i + 1}</td>
+      {casinos.map((c, i) => {
+        const w = bonusWert(c.data);
+        const logo = logoFor(c.id);
+        return (
+          <tr class:list={{ erster: i === 0 }}>
+            <td class="rank"><span class:list={['medaille', i < 3 && `m${i + 1}`]}>{i + 1}</span></td>
             <th scope="row">
               <span class="name">
-                {logoFor(c.id) && <img class="mini-logo" src={url(logoFor(c.id)!)} alt="" width="28" height="28" />}
+                {logo && <img class="mini-logo" src={url(logo)} alt="" width="28" height="28" />}
                 <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
+                {i === 0 && <span class="badge">Bester Bonuswert</span>}
                 {c.data.entwurf && <small class="draft">Entwurf</small>}
               </span>
             </th>
-            <td>{c.data.bonus}</td>
-            <td class="num">{eur(c.data.minDeposit)}</td>
-            <td class="num">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
-            <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
-            <td class="num">{w ? prozent(w.chance) : '–'}</td>
-            {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos={pos} /></td>}
+            <td class="bonus" data-label="Bonus">{c.data.bonus}</td>
+            <td class="num" data-label="Min. Einzahlung">{eur(c.data.minDeposit)}</td>
+            <td class="num" data-label="Umsatz">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
+            <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]} data-label="Bonuswert">{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+            <td class="num" data-label="Umsatz geschafft">{w ? (w.umsatz > 0 ? prozent(w.chance) : '100 %') : '–'}</td>
+            <td class="aktion">
+              {hatLinks && c.data.partnerUrl
+                ? <TableCta id={c.id} partnerUrl={c.data.partnerUrl} />
+                : <a class="mehr" href={url(`/online-casinos/${c.id}/`)}>Analyse</a>}
+            </td>
           </tr>
-          );
-        })
-      }
+        );
+      })}
     </tbody>
   </table>
 </div>
@@ -67,79 +71,53 @@ const { pos = 'tabelle' } = Astro.props as { pos?: string };
 )}
 
 <style>
-  .mini-logo {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    vertical-align: middle;
-    margin-right: 0.4rem;
+  table { min-width: 50rem; }
+  .mini-logo { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin-right: 0.4rem; }
+  .legende { margin-top: var(--space-1); font-size: var(--step--1); color: var(--ink-soft); max-width: 70ch; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+  .wert { font-weight: 700; }
+  .wert.plus { color: var(--felt); }
+  .wert.minus { color: var(--chip); }
+  abbr { text-decoration: underline dotted; cursor: help; }
+  tbody th { font-family: var(--font-display); font-weight: 650; }
+  .rank { width: 3.5rem; }
+  .medaille {
+    display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    font-family: var(--font-display); font-weight: 750; color: var(--felt); background: var(--felt-soft);
   }
-  .legende {
-    margin-top: var(--space-1);
-    font-size: var(--step--1);
-    color: var(--ink-soft);
-    max-width: 70ch;
+  .medaille.m1 { background: #c89b3c; color: #fff; }
+  .medaille.m2 { background: #a7b1ad; color: #fff; }
+  .medaille.m3 { background: #b07a4f; color: #fff; }
+  tr.erster > * { background: color-mix(in srgb, var(--brass) 8%, var(--surface)); }
+  .badge {
+    font: 700 0.7rem var(--font-body, sans-serif); color: #fff; background: var(--brass);
+    padding: 0.15rem 0.5rem; border-radius: 999px; white-space: nowrap;
   }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  table {
-    min-width: 52rem;
-  }
-  .name {
-    white-space: nowrap;
-  }
-  .wert {
-    font-weight: 700;
-  }
-  .wert.plus {
-    color: var(--felt);
-  }
-  .wert.minus {
-    color: var(--chip);
-  }
-  abbr {
-    text-decoration: underline dotted;
-    cursor: help;
-  }
-  tbody th {
-    font-family: var(--font-display);
-    font-weight: 650;
-  }
-  .rank {
-    font-family: var(--font-display);
-    font-weight: 750;
-    font-size: var(--step-1);
-    color: var(--felt);
-    width: 3.5rem;
-  }
-  .rating {
-    white-space: nowrap;
-    font-weight: 700;
-    color: var(--brass);
-  }
-  .draft {
-    margin-left: 0.4rem;
-    font: 600 0.7rem var(--font-body, sans-serif);
-    background: var(--line);
-    padding: 0.1rem 0.4rem;
-    border-radius: var(--radius-s);
-  }
-  .empty {
-    border: 1px dashed var(--line);
-    padding: var(--space-2);
-    border-radius: var(--radius-s);
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .aktion { text-align: right; white-space: nowrap; }
+  .mehr { font-weight: 700; font-size: var(--step--1); }
+  .draft { font: 600 0.7rem var(--font-body, sans-serif); background: var(--line); padding: 0.1rem 0.4rem; border-radius: var(--radius-s); }
+  .empty { border: 1px dashed var(--line); padding: var(--space-2); border-radius: var(--radius-s); }
+
+  /* Handy: jede Zeile eine Karte, Werte mit Beschriftung */
+  @media (max-width: 46rem) {
+    .rangliste { overflow: visible; border: 0; background: none; box-shadow: none; }
+    table { min-width: 0; border: 0; background: none; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody { display: grid; gap: var(--space-2); }
+    tbody tr {
+      display: grid; grid-template-columns: auto 1fr 1fr; gap: 0.4rem 0.75rem; align-items: center;
+      background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: var(--space-2);
+    }
+    tr.erster { outline: 2px solid var(--brass); }
+    tbody tr > * { border: 0 !important; padding: 0 !important; background: none !important; }
+    .rank { grid-row: 1; grid-column: 1; width: auto; }
+    tbody th { grid-row: 1; grid-column: 2 / -1; font-size: var(--step-1); }
+    .bonus { grid-column: 1 / -1; font-weight: 700; }
+    td[data-label]:not(.bonus) { display: grid; text-align: left; }
+    td[data-label]:not(.bonus)::before { content: attr(data-label); font-size: var(--step--1); color: var(--ink-soft); font-weight: 400; font-family: var(--font-body, sans-serif); }
+    .aktion { grid-column: 1 / -1; text-align: center; }
+    .aktion :global(.mini-cta) { width: 100%; }
+    .mehr { display: block; padding: 0.5rem; border: 2px solid var(--felt); border-radius: var(--radius-s); text-decoration: none; }
   }
 </style>
