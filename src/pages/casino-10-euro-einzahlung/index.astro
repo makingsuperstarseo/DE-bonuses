@@ -1,0 +1,37 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
+---
+
+<FeatureHub
+  title={`Casino mit 10 € Einzahlung ${jahr}: Bonus ab 10 Euro`}
+  description="Online Casinos mit 10 € Mindesteinzahlung im Vergleich: Willkommensbonus ab 10 Euro, Umsatz und Bonuswert. Plus: Lohnt sich ein Bonus mit kleiner Einzahlung?"
+  h1="Casinos mit 10 € Einzahlung"
+  lead="Bei diesen Casinos bekommst du den Willkommensbonus schon ab 10 € Einzahlung. Ideal, um einen Anbieter mit kleinem Betrag kennenzulernen."
+  path="/casino-10-euro-einzahlung/"
+  label="10 € Einzahlung"
+  casinos={casinos}
+  extraCol={{ head: 'Umsatz auf Bonusgeld', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×`) }}
+>
+  <h2>Lohnt sich ein Bonus mit 10 €?</h2>
+  <p>
+    Kleine Einzahlung, kleines Risiko: Mit 10 € kannst du ein Casino ausprobieren, ohne viel Geld zu binden. Der
+    Umsatz wächst dabei mit dem Bonus. Bekommst du auf 10 € Einzahlung 10 € Bonus mit 40× Umsatz, musst du 400 €
+    setzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 16 € verloren, mehr als der Bonus wert ist.
+  </p>
+  <p>
+    Rechne vor der Einzahlung nach, ob sich der Bonus für dich lohnt, oder spiel ohne Bonus: Dann kannst du Gewinne
+    jederzeit auszahlen. Eigene Beträge probierst du im <a href={url('/')}>Bonusrechner</a> aus.
+  </p>
+  <h2>Zahlungsmethoden für kleine Beträge</h2>
+  <p>
+    Nicht jede Zahlungsmethode erlaubt 10 €. Bei Kryptowährungen und manchen E-Wallets liegen die Mindestbeträge
+    höher, und einige Methoden sind vom Bonus ausgeschlossen. Welche Methoden ein Casino anbietet, steht in der
+    jeweiligen Bonus-Analyse und unter <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>.
+  </p>
+</FeatureHub>

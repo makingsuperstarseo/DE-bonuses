@@ -1,0 +1,39 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.freeSpins > 0).sort((a, b) => b.data.freeSpins - a.data.freeSpins);
+---
+
+<FeatureHub
+  title={`Casino Freispiele ${jahr}: Willkommensbonus mit Freispielen`}
+  description="Online Casinos mit Freispielen im Willkommensbonus: Anzahl der Freispiele, Umsatz auf Freispielgewinne und Bonuswert im Vergleich, nachgerechnet."
+  h1="Casinos mit Freispielen"
+  lead="Diese Casinos legen ihrem Willkommensbonus Freispiele bei. Entscheidend ist nicht die Anzahl, sondern wie oft du die Gewinne daraus umsetzen musst."
+  path="/freispiele/"
+  label="Freispiele"
+  casinos={casinos}
+  extraCol={{ head: 'Freispiele und Umsatz', value: (c) => `${c.data.freeSpins} Freispiele, Gewinne ${c.data.wagerFs}× umsetzen` }}
+>
+  <h2>So viel sind Freispiele wirklich wert</h2>
+  <p>
+    Gewinne aus Freispielen werden fast immer als Bonusgeld gutgeschrieben und müssen umgesetzt werden. Gewinnst du mit
+    den Freispielen 20 €, bedeutet ein Umsatz von 40× noch 800 € Einsätze, bevor du auszahlen kannst. Bei 50× sind es
+    schon 1.000 €. Die Spalte oben zeigt den Umsatz je Anbieter.
+  </p>
+  <p>
+    Achte außerdem auf den Wert pro Freispiel, die Slots, für die sie gelten, und mögliche Gewinnlimits. Manche Anbieter
+    begrenzen den auszahlbaren Gewinn aus Freispielen auf einen festen Betrag. Die Details stehen in der jeweiligen
+    Bonus-Analyse.
+  </p>
+  <h2>Viele Freispiele oder niedriger Umsatz?</h2>
+  <p>
+    Eine hohe Zahl an Freispielen sieht in der Werbung gut aus. Für dich zählt aber, was nach dem Umsetzen übrig bleibt.
+    100 Freispiele mit 35× Umsatz können mehr wert sein als 300 mit 40×. Wie du einen Bonus durchrechnest, zeigt der
+    <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>; was Umsatzbedingungen bedeuten, erklärt der Ratgeber
+    <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
+  </p>
+</FeatureHub>

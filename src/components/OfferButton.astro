@@ -1,6 +1,5 @@
 ---
 // Partnerlinks laufen über /go/<id>/ (Ziel: Feld partnerUrl im Testbericht).
-// rel="sponsored": so verlangt es Google für bezahlte Links.
 import { url } from '../lib/url';
 interface Props {
   id: string;
@@ -14,7 +13,7 @@ const cls = ['button', size === 'lg' && 'button-lg'];
 
 {
   partnerUrl ? (
-    <a class:list={cls} href={url(`/go/${id}/`)} rel="sponsored noopener" target="_blank">
+    <a class:list={cls} href={url(`/go/${id}/`)} rel="noopener" target="_blank">
       Zu {name} <small class="ad">Werbung</small>
     </a>
   ) : (

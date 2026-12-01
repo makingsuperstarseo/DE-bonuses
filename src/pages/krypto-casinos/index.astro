@@ -1,0 +1,40 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+const KRYPTO = ['Bitcoin', 'Ethereum', 'Litecoin', 'Tether', 'Dogecoin', 'Tron', 'Bitcoin Cash', 'Binance Pay'];
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.zahlungsmethoden.some((m) => KRYPTO.includes(m)));
+---
+
+<FeatureHub
+  title={`Krypto Casinos ${jahr}: Bitcoin & Co. im Vergleich`}
+  description="Online Casinos mit Bitcoin, Ethereum und anderen Kryptowährungen im Vergleich: akzeptierte Coins, Auszahlungslimits und Bonuswert, nachgerechnet."
+  h1="Krypto Casinos im Vergleich"
+  lead="Bei diesen Casinos zahlst du mit Bitcoin, Ethereum oder anderen Kryptowährungen ein und aus. Die Tabelle zeigt, welche Coins sie annehmen."
+  path="/krypto-casinos/"
+  label="Krypto Casinos"
+  casinos={casinos}
+  extraCol={{ head: 'Kryptowährungen', value: (c) => c.data.zahlungsmethoden.filter((m) => KRYPTO.includes(m)).join(', ') }}
+>
+  <h2>Warum Krypto im Casino beliebt ist</h2>
+  <p>
+    Auszahlungen in Kryptowährung kommen laut den Anbietern oft innerhalb weniger Stunden an, schneller als per Karte
+    oder Überweisung. Dafür zahlst du Netzwerkgebühren, und der Wert deines Guthabens schwankt mit dem Kurs. Wer in
+    Euro rechnet, sollte das einplanen. Mehr dazu im Ratgeber <a href={url('/ratgeber/krypto-casino/')}>Krypto-Casinos</a>.
+  </p>
+  <h2>Bonus mit Kryptowährung</h2>
+  <p>
+    Der Willkommensbonus gilt meist auch für Krypto-Einzahlungen. Manche Anbieter haben eigene Krypto-Boni oder zahlen
+    den Bonus auf Wunsch in Bitcoin aus. Die Umsatzbedingungen bleiben dieselben: Wie viel ein Bonus nach dem Umsetzen
+    wert ist, siehst du in der Spalte Bonuswert.
+  </p>
+  <h2>Darauf solltest du achten</h2>
+  <p>
+    Prüfe vor der ersten Einzahlung, ob das Casino Auszahlungen in derselben Kryptowährung erlaubt und welche
+    Mindestbeträge gelten. Achte bei der Überweisung auf das richtige Netzwerk: Ein Coin, der über das falsche Netzwerk
+    gesendet wird, kann verloren gehen. Wie schnell die Anbieter auszahlen, steht unter
+    <a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a>.
+  </p>
+</FeatureHub>

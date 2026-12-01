@@ -1,0 +1,39 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.cashback !== null);
+---
+
+<FeatureHub
+  title={`Cashback Casino ${jahr}: Anbieter mit Cashback im Vergleich`}
+  description="Online Casinos mit Cashback im Vergleich: Höhe des Cashbacks, Bedingungen und Bonuswert des Willkommensbonus. Worauf du bei Cashback achten solltest."
+  h1="Casinos mit Cashback"
+  lead="Bei diesen Casinos bekommst du einen Teil deiner Verluste zurück. Wie viel und unter welchen Bedingungen, zeigt die Tabelle."
+  path="/cashback-casino/"
+  label="Cashback Casino"
+  casinos={casinos}
+  extraCol={{ head: 'Cashback', value: (c) => c.data.cashback }}
+>
+  <h2>Wie Cashback funktioniert</h2>
+  <p>
+    Cashback erstattet einen Prozentsatz deiner Nettoverluste aus einem Zeitraum, meist einer Woche. Verlierst du in
+    einer Woche 200 € und bekommst 10 % Cashback, erhältst du 20 € zurück. Gewinnst du in dem Zeitraum, gibt es
+    entsprechend nichts.
+  </p>
+  <h2>Echtgeld oder Bonusgeld?</h2>
+  <p>
+    Der wichtigste Unterschied: Wird das Cashback als Echtgeld gutgeschrieben, kannst du es sofort auszahlen. Kommt es
+    als Bonusgeld, gilt dafür wieder eine Umsatzbedingung, und es ist entsprechend weniger wert. Oft hängt die Höhe vom
+    VIP-Status ab, und manche Anbieter zahlen Cashback nur für bestimmte Spiele.
+  </p>
+  <h2>Cashback ist kein Gewinn</h2>
+  <p>
+    Cashback senkt den Hausvorteil leicht, hebt ihn aber nicht auf. Auf Dauer verlierst du weiterhin, nur etwas
+    langsamer. Plane es nicht als Einnahme ein und setz dir trotzdem ein festes Budget. Hilfe dabei findest du auf der
+    Seite <a href={url('/spielerschutz/')}>Spielerschutz</a>.
+  </p>
+</FeatureHub>

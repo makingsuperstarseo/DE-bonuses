@@ -5,7 +5,7 @@ interface Props { id: string; partnerUrl: string | null }
 const { id, partnerUrl } = Astro.props;
 ---
 {partnerUrl && (
-  <a class="mini-cta" href={url(`/go/${id}/`)} rel="sponsored noopener" target="_blank">
+  <a class="mini-cta" href={url(`/go/${id}/`)} rel="noopener" target="_blank">
     Zum Bonus <small>Werbung</small>
   </a>
 )}
