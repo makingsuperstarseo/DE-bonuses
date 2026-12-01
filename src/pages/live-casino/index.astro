@@ -1,0 +1,38 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.liveCasino === true);
+---
+
+<FeatureHub
+  title={`Live Casino ${jahr}: Anbieter mit Live-Dealer im Test`}
+  description="Online Casinos mit Live-Dealer-Spielen im Vergleich: Willkommensbonus, Bonuswert und wie Live-Spiele beim Bonusumsatz zählen. Aus unseren Testberichten."
+  h1="Live Casinos im Vergleich"
+  lead="Roulette, Blackjack und Baccarat mit echten Dealern per Videostream. Hier stehen alle getesteten Anbieter mit Live-Bereich."
+  path="/live-casino/"
+  label="Live Casino"
+  casinos={casinos}
+  extraCol={{ head: 'Live-Spiele beim Bonusumsatz', value: (c) => c.data.spielgewichtung }}
+>
+  <h2>Live-Spiele und Bonus vertragen sich selten</h2>
+  <p>
+    Fast jeder Willkommensbonus ist für Spielautomaten gedacht. Live-Spiele zählen beim Umsatz meist nur zu einem
+    kleinen Teil oder gar nicht. Wer mit Bonusgeld Live-Roulette spielt, kommt dem nötigen Umsatz kaum näher und
+    riskiert im schlimmsten Fall, dass Bonus und Gewinne gestrichen werden. Die Spalte oben zeigt, was die
+    Bonusbedingungen der einzelnen Anbieter dazu sagen.
+  </p>
+  <p>
+    Wenn du vor allem live spielen willst, ist es oft günstiger, auf den Bonus zu verzichten. Wie viel ein Bonus
+    wirklich kostet, rechnest du im <a href={url('/')}>Bonusrechner</a> nach. Was Gewichtung und Höchsteinsatz bedeuten,
+    erklärt der Ratgeber <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
+  </p>
+  <h2>Worauf du am Live-Tisch achten solltest</h2>
+  <p>
+    Live-Tische haben feste Mindest- und Höchsteinsätze, und eine Runde dauert länger als ein Dreh am Automaten. Das
+    verleitet dazu, pro Runde mehr zu setzen. Lege dir vorher ein Budget fest und halte es ein, auch wenn eine Serie
+    gerade gut oder schlecht läuft. Der Hausvorteil bleibt bei Live-Spielen derselbe wie bei der digitalen Version.
+  </p>
+</FeatureHub>

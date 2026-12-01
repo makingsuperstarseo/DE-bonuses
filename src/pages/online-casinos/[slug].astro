@@ -141,8 +141,8 @@ const merkmale: { label: string; fehlt: (d: typeof c) => boolean; hat: (d: typeo
   { label: 'Bonus ohne Einzahlung', fehlt: (d) => d.ohneEinzahlung === null, hat: (d) => d.ohneEinzahlung !== null },
   { label: 'Bonus ohne Umsatzbedingungen', fehlt: (d) => d.wagerCash > 0, hat: (d) => d.wagerCash === 0 },
   { label: 'Mindesteinzahlung von 10 €', fehlt: (d) => d.minDeposit > 10, hat: (d) => d.minDeposit <= 10 },
-  { label: 'Sportwetten', fehlt: (d) => d.sportwetten === false, hat: (d) => d.sportwetten === true },
-  { label: 'Live Casino', fehlt: (d) => d.liveCasino === false, hat: (d) => d.liveCasino === true },
+  { label: 'Sportwetten', fehlt: (d) => d.sportwetten === false, hat: (d) => d.sportwetten === true, href: '/casino-mit-sportwetten/' },
+  { label: 'Live Casino', fehlt: (d) => d.liveCasino === false, hat: (d) => d.liveCasino === true, href: '/live-casino/' },
 ];
 const luecken = merkmale
   .filter((m) => m.fehlt(c))
@@ -252,7 +252,7 @@ const auszahlungKurz = c.auszahlungstest ? c.auszahlungstest.dauer : 'Test läuf
         <ul>
           {luecken.map((l) => (
             <li>
-              <strong>{l.label}</strong>
+              <strong>{l.href ? <a href={url(l.href)}>{l.label}</a> : l.label}</strong>
               <span>
                 Gibt es bei{' '}
                 {l.anbieter.map((a, i) => (

@@ -1,0 +1,88 @@
+---
+// Übersichtsseite für ein Merkmal (Live Casino, Sportwetten …): Tabelle aus den Testberichten + erklärender Text.
+// Unter 2 Anbietern bleibt die Seite auf noindex, damit keine dünne Seite in Google landet.
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Notice18 from './Notice18.astro';
+import { url } from '../lib/url';
+import { bonusWert, eur, formatRating } from '../lib/casinos';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  path: string;
+  label: string;
+  casinos: CollectionEntry<'casinos'>[];
+  extraCol?: { head: string; value: (c: CollectionEntry<'casinos'>) => string | null };
+}
+const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.props;
+---
+
+<Base title={title} description={description} crumbs={[{ label, href: path }]} noindex={casinos.length < 2}>
+  <h1>{h1}</h1>
+  <p class="lead">{lead}</p>
+
+  {casinos.length ? (
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Anbieter</th>
+            <th scope="col">Willkommensbonus</th>
+            <th scope="col" class="num">Min. Einzahlung</th>
+            <th scope="col" class="num">Bonuswert</th>
+            {extraCol && <th scope="col">{extraCol.head}</th>}
+            <th scope="col">Bewertung</th>
+          </tr>
+        </thead>
+        <tbody>
+          {casinos.map((c) => {
+            const w = bonusWert(c.data);
+            return (
+              <tr>
+                <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+                <td>{c.data.bonus}</td>
+                <td class="num">{eur(c.data.minDeposit)}</td>
+                <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+                {extraCol && <td>{extraCol.value(c) ?? 'noch nicht geprüft'}</td>}
+                <td class="rating">{formatRating(c.data.rating)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  ) : (
+    <p>Sobald wir passende Anbieter getestet haben, erscheinen sie hier.</p>
+  )}
+
+  <div class="prose mehr">
+    <slot />
+    <Notice18 />
+  </div>
+</Base>
+
+<style>
+  table {
+    min-width: 46rem;
+  }
+  .wert {
+    font-weight: 700;
+  }
+  .wert.plus {
+    color: var(--felt);
+  }
+  .wert.minus {
+    color: var(--chip);
+  }
+  .rating {
+    white-space: nowrap;
+    color: var(--brass);
+    font-weight: 700;
+  }
+  .mehr {
+    margin-top: var(--space-4);
+  }
+</style>

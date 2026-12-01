@@ -1,0 +1,36 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.sportwetten === true);
+---
+
+<FeatureHub
+  title={`Casino mit Sportwetten ${jahr}: Anbieter im Vergleich`}
+  description="Online Casinos mit Sportwetten auf einem Konto im Vergleich: Casino-Bonus, Bonuswert und Mindesteinzahlung. Worauf du bei getrennten Boni achten solltest."
+  h1="Casinos mit Sportwetten"
+  lead="Bei diesen Anbietern spielst du Casino und wettest auf Sport mit einem Konto und einem Guthaben."
+  path="/casino-mit-sportwetten/"
+  label="Casino mit Sportwetten"
+  casinos={casinos}
+>
+  <h2>Casino-Bonus oder Sportbonus: meist nur eins von beiden</h2>
+  <p>
+    Anbieter mit Casino und Sportwetten haben in der Regel zwei getrennte Willkommensangebote. Oft musst du dich bei
+    der ersten Einzahlung für eines entscheiden. Die Tabelle oben zeigt den Casino-Bonus; den Sportbonus und seine
+    Bedingungen (Mindestquote, Umsatz auf Wetten) findest du im jeweiligen Testbericht.
+  </p>
+  <p>
+    Rechne beide Angebote vor der Einzahlung durch. Ein Sportbonus mit niedrigem Umsatz kann mehr wert sein als ein
+    hoher Casino-Bonus mit 40-fachem Umsatz. Wie du einen Casino-Bonus bewertest, zeigt der
+    <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
+  </p>
+  <h2>Ein Konto, ein Limit</h2>
+  <p>
+    Weil Casino und Wetten auf dasselbe Guthaben laufen, gelten Einzahlungslimits für beides. Das ist praktisch: Ein
+    Limit, das du im Konto einstellst, schützt dich auch davor, Verluste beim Wetten im Casino zurückholen zu wollen.
+    Mehr dazu auf unserer Seite zum <a href={url('/spielerschutz/')}>Spielerschutz</a>.
+  </p>
+</FeatureHub>
