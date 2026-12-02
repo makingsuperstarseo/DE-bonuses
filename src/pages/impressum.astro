@@ -1,5 +1,12 @@
 ---
+// Angaben kommen aus IMPRESSUM in src/consts.ts.
 import Page from '../layouts/Page.astro';
+import { IMPRESSUM as I, INDEXING_ENABLED, impressumVollstaendig } from '../consts';
+
+if (INDEXING_ENABLED && !impressumVollstaendig()) {
+  throw new Error('Impressum unvollständig: Bitte IMPRESSUM in src/consts.ts mit echten Angaben ausfüllen, bevor die Indexierung eingeschaltet wird.');
+}
+const fertig = impressumVollstaendig();
 ---
 
 <Page
@@ -9,26 +16,39 @@ import Page from '../layouts/Page.astro';
   crumbs={[{ label: 'Impressum', href: '/impressum/' }]}
   noindex
 >
-  <p class="placeholder">
-    Platzhalter – vor der Veröffentlichung mit echten Angaben ausfüllen und rechtlich prüfen lassen.
-  </p>
+  {!fertig && <p class="placeholder">Die Angaben werden gerade ergänzt.</p>}
 
   <h2>Angaben gemäß § 5 DDG</h2>
   <p>
-    [Vorname Nachname / Firma]<br />
-    [Straße Hausnummer]<br />
-    [PLZ Ort]<br />
-    [Land]
+    {I.name || '–'}<br />
+    {I.strasse || '–'}<br />
+    {I.ort || '–'}<br />
+    {I.land || '–'}
   </p>
 
   <h2>Kontakt</h2>
   <p>
-    E-Mail: [E-Mail-Adresse]<br />
-    Telefon: [optional]
+    E-Mail: {I.email ? <a href={`mailto:${I.email}`}>{I.email}</a> : '–'}
+    {I.telefon && <><br />Telefon: {I.telefon}</>}
   </p>
 
+  {I.registereintrag && (<><h2>Registereintrag</h2><p>{I.registereintrag}</p></>)}
+  {I.ustId && (<><h2>Umsatzsteuer-ID</h2><p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: {I.ustId}</p></>)}
+
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <p>[Vorname Nachname, Anschrift wie oben]</p>
+  <p>{I.name ? `${I.name}, Anschrift wie oben` : '–'}</p>
+
+  <h2>Hinweis zu Werbung</h2>
+  <p>
+    Links mit dem Hinweis „Werbung“ sind Partnerlinks. Eröffnest du darüber ein Konto, erhalten wir eine Provision.
+    Auf Reihenfolge und Bewertung hat das keinen Einfluss.
+  </p>
+
+  <h2>Streitbeilegung</h2>
+  <p>
+    Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+    teilzunehmen.
+  </p>
 </Page>
 
 <style>
