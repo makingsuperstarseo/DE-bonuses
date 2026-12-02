@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
-import { getZahlungsmethoden, eur, methodenSlug, bonusWert, startguthaben, sgZeile } from '../../lib/casinos';
+import { getZahlungsmethoden, eur, methodenSlug, bonusWert, startguthaben, sgZeile, plusEur, VORTEIL } from '../../lib/casinos';
 import { ZAHLUNGSINFO, TYP_NAME, schritte } from '../../data/zahlungsinfo';
 
 export async function getStaticPaths() {
@@ -82,7 +82,7 @@ const sg = bester ? startguthaben(bester.c.data) : null;
           <th scope="col">Anbieter</th>
           <th scope="col">Willkommensbonus</th>
           <th scope="col" class="num">Min. Einzahlung</th>
-          <th scope="col" class="num">Bonuswert</th>
+          <th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th>
           <th scope="col">Auszahlungsdauer</th>
           {zeigeMax && <th scope="col">Max. Auszahlung</th>}
           {zeigeGebuehr && <th scope="col">Gebühr</th>}
@@ -97,7 +97,7 @@ const sg = bester ? startguthaben(bester.c.data) : null;
               <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
               <td>{c.data.bonus}{sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}</td>
               <td class="num">{eur(einzMin(c))}</td>
-              <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+              <td class="num wert plus">{w ? plusEur(w.vorteil) : '–'}</td>
               <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer || '–')}</td>
               {zeigeMax && <td>{maxAusz(c) ?? '–'}</td>}
               {zeigeGebuehr && <td>{detail(c)?.gebuehr ?? '–'}</td>}
@@ -109,8 +109,8 @@ const sg = bester ? startguthaben(bester.c.data) : null;
     </table>
   </div>
   <p class="tabellen-hinweis">
-    Sortiert nach Bonuswert: So viel bleibt bei 100 € Einzahlung nach dem Umsetzen im Schnitt mehr oder weniger übrig als
-    ohne Bonus. Die Rechnung erklärt <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
+    Vorteil mit Bonus: So viel hast du bei 100 € Einzahlung nach dem Umsetzen im Schnitt mehr als bei gleicher Spielweise
+    ohne Bonus. Die Reihenfolge ergibt sich aus dem Bonuswert. Die Rechnung erklärt <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
   </p>
 
   <div class="prose info">
@@ -164,7 +164,7 @@ const sg = bester ? startguthaben(bester.c.data) : null;
     )}
     {bester && sg && (
       <p>
-        Den höchsten Bonuswert mit {m.name} hat <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>
+        Platz 1 mit {m.name} ist <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>
         {' '}({bester.c.data.bonus}).{sg.bonus > 0 && ` Bei ${eur(sg.einzahlung)} ${sg.erste ? 'erster ' : ''}Einzahlung startest du dort mit ${eur(sg.start)}.`}
         {' '}Ob sich ein Bonus für dich lohnt, rechnet der <a href={url('/#rechner')}>Bonusrechner</a> mit deinem Betrag nach.
       </p>

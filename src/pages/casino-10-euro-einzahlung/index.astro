@@ -6,13 +6,13 @@ import { getCasinos, eurCent, ersteStufe } from '../../lib/casinos';
 const jahr = new Date().getFullYear();
 const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
 // Was 10 € Einzahlung konkret bringen: Bonus, Startguthaben, nötiger Umsatz in Euro, erwarteter Verlust beim Umsetzen
-const RTP_VERLUST = 0.04;
+const EINSATZ = 0.2; // typischer kleiner Einsatz pro Dreh
 const zehner = casinos.filter((c) => !c.data.paket || c.data.ersteEinzahlung).map((c) => {
   const e = ersteStufe(c.data);
   const bonus = Math.min((10 * e.bonusPercent) / 100, e.bonusMax);
   const basis = c.data.wagerBase === 'deposit_bonus' ? 10 + bonus : bonus;
   const umsatz = basis * c.data.wagerCash;
-  return { c, bonus, start: 10 + bonus, umsatz, verlust: umsatz * RTP_VERLUST };
+  return { c, bonus, start: 10 + bonus, umsatz, drehs: Math.round(umsatz / EINSATZ) };
 });
 const rund = eurCent;
 ---
@@ -30,14 +30,14 @@ const rund = eurCent;
 >
   <h2>Was du für 10 € Einzahlung bekommst</h2>
   <p>
-    Der Bonuswert in der Tabelle oben gilt für 100 € Einzahlung. Mit genau 10 € sieht die Rechnung so aus: wie viel Bonus
-    du bekommst, wie viel du dafür umsetzen musst und was das Umsetzen an einem Slot mit 96 % RTP im Schnitt kostet.
+    Die Werte in der Tabelle oben gelten für 100 € Einzahlung. Mit genau 10 € sieht es so aus: wie viel Bonus du
+    bekommst, mit wie viel Guthaben du startest und wie viele Drehs à 0,20 € der Umsatz bedeutet.
   </p>
   <div class="table-scroll">
     <table>
       <caption class="visually-hidden">Bonus bei 10 € Einzahlung</caption>
       <thead>
-        <tr><th scope="col">Anbieter</th><th scope="col" class="num">Bonus</th><th scope="col" class="num">Startguthaben</th><th scope="col" class="num">Nötiger Umsatz</th><th scope="col" class="num">Kosten des Umsatzes</th></tr>
+        <tr><th scope="col">Anbieter</th><th scope="col" class="num">Bonus</th><th scope="col" class="num">Startguthaben</th><th scope="col" class="num">Nötiger Umsatz</th><th scope="col" class="num">Drehs à 0,20 €</th></tr>
       </thead>
       <tbody>
         {zehner.map((z) => (
@@ -46,26 +46,26 @@ const rund = eurCent;
             <td class="num">{rund(z.bonus)}</td>
             <td class="num">{rund(z.start)}</td>
             <td class="num">{z.umsatz ? rund(z.umsatz) : 'kein Umsatz'}</td>
-            <td class="num">{z.umsatz ? `ca. ${rund(z.verlust)}` : '–'}</td>
+            <td class="num">{z.umsatz ? z.drehs.toLocaleString('de-DE') : '–'}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
   <p>
-    Liegen die Kosten des Umsatzes über dem Bonus, kostet das Umsetzen rechnerisch mehr, als der Bonus bringt. Freispiele sind hier
-    nicht eingerechnet; manche Anbieter vergeben sie erst ab einer höheren Einzahlung.
+    Mit 10 € Einzahlung verdoppelst du also mindestens dein Startguthaben und hast einige Tausend Drehs Spielzeit vor dir.
+    Freispiele sind hier nicht eingerechnet; manche Anbieter vergeben sie erst ab einer höheren Einzahlung.
   </p>
 
   <h2>Lohnt sich ein Bonus mit 10 €?</h2>
   <p>
-    Kleine Einzahlung, kleines Risiko: Mit 10 € kannst du ein Casino ausprobieren, ohne viel Geld zu binden. Der
-    Umsatz wächst dabei mit dem Bonus. Bekommst du auf 10 € Einzahlung 10 € Bonus mit 40× Umsatz, musst du 400 €
-    setzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 16 € verloren, mehr als der Bonus wert ist.
+    Kleine Einzahlung, kleines Risiko: Mit 10 € kannst du ein Casino ausprobieren, ohne viel Geld zu binden, und der
+    Bonus verdoppelt dein Guthaben. Der Umsatz wächst mit dem Bonus: 10 € Bonus mit 40× Umsatz heißt 400 € Einsatz,
+    bei 0,20 € pro Dreh also 2.000 Drehs, bevor du Bonusgewinne auszahlen kannst.
   </p>
   <p>
-    Rechne vor der Einzahlung nach, ob sich der Bonus für dich lohnt, oder spiel ohne Bonus: Dann kannst du Gewinne
-    jederzeit auszahlen. Eigene Beträge probierst du im <a href={url('/#rechner')}>Bonusrechner</a> aus.
+    Willst du vor allem lange spielen, ist der Bonus die bessere Wahl. Willst du einen frühen Gewinn sofort auszahlen,
+    spielst du ohne Bonus flexibler. Eigene Beträge probierst du im <a href={url('/#rechner')}>Bonusrechner</a> aus.
   </p>
   <h2>Zahlungsmethoden für kleine Beträge</h2>
   <p>

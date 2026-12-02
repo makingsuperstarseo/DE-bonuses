@@ -23,7 +23,7 @@ const hubs = [
     icon: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>' },
   { href: '/zahlungsmethoden/', title: 'Zahlungsmethoden', text: 'Welche Casinos welche Ein- und Auszahlungswege anbieten.',
     icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>' },
-  { href: '/freispiele/', title: 'Casino Freispiele', text: 'Wie viele Freispiele es gibt und wie teuer der Umsatz darauf ist.',
+  { href: '/freispiele/', title: 'Casino Freispiele', text: 'Wie viele Freispiele es gibt und was sie nach dem Umsetzen bringen.',
     icon: '<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>' },
   { href: '/krypto-casinos/', title: 'Krypto Casinos', text: 'Welche Casinos Bitcoin, Ethereum und andere Coins annehmen.',
     icon: '<circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2 2 0 0 1 0 4h-4zM9.5 12h4.5a2 2 0 0 1 0 4H9.5zM9.5 6.5v11M11.5 6.5V8M11.5 16v1.5"/>' },
@@ -150,8 +150,8 @@ const top = rangliste[0];
     <details>
       <summary>Welcher Casino-Bonus ist der beste?</summary>
       <p>
-        Der mit dem höchsten Wert nach dem Umsetzen, nicht der mit der größten Zahl. In unserem Vergleich liegt derzeit
-        {top.c.data.name} vorn: {top.c.data.bonus}, nachgerechnet {top.w.wert > 0 ? '+' : ''}{eur(Math.round(top.w.wert))}.
+        Der, bei dem dir nach dem Umsetzen am meisten bleibt, nicht der mit der größten Zahl. In unserem Vergleich liegt
+        derzeit {top.c.data.name} vorn: {top.c.data.bonus}, im Schnitt {eur(Math.round(top.w.vorteil))} mehr als ohne Bonus.
         Die ganze Rangliste steht im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
       </p>
     </details>

@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
 import TableCta from './TableCta.astro';
 import { url } from '../lib/url';
-import { bonusWert, eur, startguthaben, sgZeile } from '../lib/casinos';
+import { bonusWert, eur, startguthaben, sgZeile, plusEur, VORTEIL } from '../lib/casinos';
 
 interface Props {
   title: string;
@@ -42,7 +42,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
     <div class="kurz card">
       <p class="kurz-titel">Das Wichtigste in Kürze</p>
       <ul>
-        {besterWert && <li><strong>Bester Bonuswert:</strong> <a href={url(`/online-casinos/${besterWert.c.id}/`)}>{besterWert.c.data.name}</a> mit {besterWert.w!.wert > 0 ? '+' : ''}{eur(Math.round(besterWert.w!.wert))}</li>}
+        {besterWert && <li><strong>Platz 1:</strong> <a href={url(`/online-casinos/${besterWert.c.id}/`)}>{besterWert.c.data.name}</a>, mit Bonus im Schnitt {plusEur(besterWert.w!.vorteil)} gegenüber Spielen ohne</li>}
         <li><strong>Niedrigste Mindesteinzahlung:</strong> {eur(minEinz)} bei {liste(guenstig)}</li>
         {minUmsatz !== null && <li><strong>Niedrigster Umsatz auf Bonusgeld:</strong> {minUmsatz}× bei {liste(niedrigUmsatz)}</li>}
         <li><strong>Anbieter im Vergleich:</strong> {casinos.length}, Stand November 2026</li>
@@ -57,7 +57,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
             <th scope="col">Anbieter</th>
             <th scope="col">Willkommensbonus</th>
             <th scope="col" class="num">Min. Einzahlung</th>
-            <th scope="col" class="num">Bonuswert</th>
+            <th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th>
             {extraCol && <th scope="col">{extraCol.head}</th>}
             {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
           </tr>
@@ -70,7 +70,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
                 <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
                 <td>{c.data.bonus}{sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}</td>
                 <td class="num">{eur(c.data.minDeposit)}</td>
-                <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+                <td class="num wert plus">{w ? plusEur(w.vorteil) : '–'}</td>
                 {extraCol && <td>{extraCol.value(c) ?? 'keine Angabe'}</td>}
                 {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos={path.replace(/^\/|\/$/g, '')} /></td>}
               </tr>
@@ -96,7 +96,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
             ? `Bei ${eur(startguthaben(besterWert.c.data).einzahlung)} ${startguthaben(besterWert.c.data).erste ? 'erster ' : ''}Einzahlung startest du mit ${eur(startguthaben(besterWert.c.data).start)}`
             : `Bei ${eur(besterWert.w!.einzahlung)} Einzahlung`}
           {besterWert.w!.umsatz > 0
-            ? `${startguthaben(besterWert.c.data).bonus > 0 ? ' und behältst' : ' behältst du'} nach dem Umsetzen im Schnitt ${eur(Math.round(besterWert.w!.einzahlung + besterWert.w!.wert))}.`
+            ? `${startguthaben(besterWert.c.data).bonus > 0 ? ' und hast' : ' hast du'} nach dem Umsetzen im Schnitt ${eur(Math.round(besterWert.w!.vorteil))} mehr als ohne Bonus.`
             : ' bleibt der Bonus ohne Umsatzbedingung voll erhalten (Gewinnlimit beachten).'}
         </p>
         {guenstig.length < casinos.length && (

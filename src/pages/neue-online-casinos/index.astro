@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur, startguthaben, sgZeile } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, startguthaben, sgZeile, plusEur, VORTEIL } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
 const alle = await getCasinos();
@@ -13,7 +13,7 @@ const neu = alle.filter(istNeu).sort((a, b) => b.data.gegruendet! - a.data.gegru
 const uebrige = alle.filter((c) => !istNeu(c));
 // Kennzahlen: neue Anbieter gegen den Rest des Vergleichs
 const kennzahlen = (xs: typeof alle) => {
-  const werte = xs.map((c) => bonusWert(c.data)?.wert).filter((w): w is number => w != null);
+  const werte = xs.map((c) => bonusWert(c.data)?.vorteil).filter((w): w is number => w != null);
   const umsatz = xs.filter((c) => c.data.wagerCash > 0).map((c) => c.data.wagerCash);
   return {
     wert: werte.length ? werte.reduce((a, b) => a + b, 0) / werte.length : null,
@@ -45,7 +45,7 @@ const zahl = (x: number | null, f: (v: number) => string) => (x == null ? '–' 
       <p class="kurz-titel">Das Wichtigste in Kürze</p>
       <ul>
         <li><strong>Neuester Anbieter:</strong> <a href={url(`/online-casinos/${neu[0].id}/`)}>{neu[0].data.name}</a>, gegründet {neu[0].data.gegruendet}</li>
-        <li><strong>Bester Bonuswert unter den neuen:</strong> <a href={url(`/online-casinos/${bester.id}/`)}>{bester.data.name}</a> mit {bester.data.bonus}</li>
+        <li><strong>Bester Bonus unter den neuen:</strong> <a href={url(`/online-casinos/${bester.id}/`)}>{bester.data.name}</a> mit {bester.data.bonus}</li>
         <li><strong>Neue Anbieter im Vergleich:</strong> {neu.length} von {alle.length}, Stand November 2026</li>
       </ul>
     </div>
@@ -53,14 +53,14 @@ const zahl = (x: number | null, f: (v: number) => string) => (x == null ? '–' 
   {neu.length ? (
     <div class="table-scroll">
       <table>
-        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col" class="num">Bonuswert</th>{neu.some((c) => c.data.partnerUrl) && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}</tr></thead>
+        <thead><tr><th scope="col">Anbieter</th><th scope="col">Gegründet</th><th scope="col">Willkommensbonus</th><th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th>{neu.some((c) => c.data.partnerUrl) && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}</tr></thead>
         <tbody>
           {neu.map((c) => (
             <tr>
               <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
               <td>{c.data.gegruendet}</td>
               <td>{c.data.bonus}{sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}</td>
-              <td class="num">{(() => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; })()}</td>
+              <td class="num wert plus">{(() => { const w = bonusWert(c.data); return w ? plusEur(w.vorteil) : '–'; })()}</td>
               {neu.some((x) => x.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="neue" /></td>}
             </tr>
           ))}
@@ -86,7 +86,7 @@ const zahl = (x: number | null, f: (v: number) => string) => (x == null ? '–' 
         <caption class="visually-hidden">Neue gegen etablierte Online Casinos</caption>
         <thead><tr><th scope="col">Kennzahl</th><th scope="col" class="num">Neue Casinos</th><th scope="col" class="num">Übrige Casinos</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Bonuswert im Schnitt</th><td class="num">{zahl(kNeu.wert, (v) => `${v > 0 ? '+' : ''}${eur(Math.round(v))}`)}</td><td class="num">{zahl(kAlt.wert, (v) => `${v > 0 ? '+' : ''}${eur(Math.round(v))}`)}</td></tr>
+          <tr><th scope="row">Vorteil mit Bonus im Schnitt</th><td class="num">{zahl(kNeu.wert, (v) => `${v > 0 ? '+' : ''}${eur(Math.round(v))}`)}</td><td class="num">{zahl(kAlt.wert, (v) => `${v > 0 ? '+' : ''}${eur(Math.round(v))}`)}</td></tr>
           <tr><th scope="row">Umsatz auf Bonusgeld im Schnitt</th><td class="num">{zahl(kNeu.umsatz, (v) => `${Math.round(v)}×`)}</td><td class="num">{zahl(kAlt.umsatz, (v) => `${Math.round(v)}×`)}</td></tr>
           <tr><th scope="row">Freispiele im Schnitt</th><td class="num">{Math.round(kNeu.fs)}</td><td class="num">{Math.round(kAlt.fs)}</td></tr>
           <tr><th scope="row">Mit Krypto-Zahlung</th><td class="num">{kNeu.krypto} von {kNeu.n}</td><td class="num">{kAlt.krypto} von {kAlt.n}</td></tr>
@@ -99,7 +99,7 @@ const zahl = (x: number | null, f: (v: number) => string) => (x == null ? '–' 
     <p>
       Junge Anbieter bringen oft moderne, schnelle Websites, große Spielauswahl von Anfang an und Kryptowährungen als
       Zahlungsmethode mit. Um Kunden zu gewinnen, fallen ihre Willkommensboni häufig großzügiger aus als bei etablierten
-      Marken. Ob ein großer Bonus auch viel wert ist, entscheidet aber der Umsatz; die Spalte Bonuswert oben zeigt es.
+      Marken. Ob ein großer Bonus auch viel wert ist, entscheidet aber der Umsatz; die Spalte Vorteil mit Bonus oben zeigt, wie viel er dir im Schnitt bringt.
     </p>
     <h2>Risiken bei neuen Anbietern</h2>
     <p>

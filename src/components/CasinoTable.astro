@@ -3,7 +3,7 @@
 // (kein seitliches Scrollen). Die Rangnummer ist die echte Reihenfolge.
 import { url } from '../lib/url';
 import TableCta from './TableCta.astro';
-import { getCasinos, bonusWert, prozent, logoFor, staerken, startguthaben, sgZeile } from '../lib/casinos';
+import { getCasinos, bonusWert, prozent, logoFor, staerken, startguthaben, sgZeile, plusEur, VORTEIL } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`.replace('-', '−');
@@ -26,7 +26,7 @@ const etikett = new Map(await Promise.all(casinos.map(async (c) => [c.id, (await
         <th scope="col">Willkommensbonus</th>
         <th scope="col" class="num">Min. Einzahlung</th>
         <th scope="col" class="num">Umsatz</th>
-        <th scope="col" class="num"><abbr title="Was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zur Einzahlung (Simulation, RTP 96 %)">Bonuswert</abbr></th>
+        <th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th>
         <th scope="col" class="num"><abbr title="Wie oft der Umsatz in der Simulation geschafft wird">Umsatz geschafft</abbr></th>
         <th scope="col"><span class="sr-only">Aktion</span></th>
       </tr>
@@ -42,7 +42,7 @@ const etikett = new Map(await Promise.all(casinos.map(async (c) => [c.id, (await
               <span class="name">
                 {logo && <img class="mini-logo" src={url(logo)} alt="" width="28" height="28" />}
                 <a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>
-                {i === 0 && <span class="badge">Bester Bonuswert</span>}
+                {i === 0 && <span class="badge">Platz 1</span>}
                 {c.data.entwurf && <small class="draft">Entwurf</small>}
               </span>
             </th>
@@ -53,7 +53,7 @@ const etikett = new Map(await Promise.all(casinos.map(async (c) => [c.id, (await
             </td>
             <td class="num" data-label="Min. Einzahlung">{eur(c.data.minDeposit)}</td>
             <td class="num" data-label="Umsatz">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
-            <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]} data-label="Bonuswert">{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+            <td class="num wert plus" data-label="Vorteil mit Bonus">{w ? plusEur(w.vorteil) : '–'}</td>
             <td class="num" data-label="Umsatz geschafft">{w ? (w.umsatz > 0 ? prozent(w.chance) : '100 %') : '–'}</td>
             <td class="aktion">
               {hatLinks && c.data.partnerUrl
@@ -67,9 +67,10 @@ const etikett = new Map(await Promise.all(casinos.map(async (c) => [c.id, (await
   </table>
 </div>
   <p class="legende">
-    <strong>Bonuswert</strong> = was dir bei 100 € Einzahlung nach dem Umsetzen im Schnitt bleibt, im Vergleich zu deiner
-    Einzahlung. Wir haben jeden Bonus mehrere tausend Mal durchgespielt (1 € Einsatz, RTP 96 %). „−15 €“ heißt: Von 100 €
-    bekommst du im Schnitt 85 € zurück. <strong>Umsatz geschafft</strong> zeigt, wie oft das Guthaben bis zum Ende reicht.
+    <strong>Vorteil mit Bonus</strong> = so viel hast du bei 100 € Einzahlung nach dem Umsetzen im Schnitt mehr als bei
+    gleicher Spielweise ohne Bonus. Wir haben jeden Bonus 4.000-mal durchgespielt (1 € Einsatz, RTP 96 %).
+    <strong>Umsatz geschafft</strong> zeigt, wie oft das Guthaben bis zum Ende reicht. Die Reihenfolge ergibt sich aus dem
+    Bonuswert, also dem, was von deiner Einzahlung nach dem Umsetzen im Schnitt übrig bleibt.
     Eigene Beträge rechnest du im <a href={url('/#rechner')}>Bonusrechner</a> nach, die Methode steht unter
     <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
   </p>

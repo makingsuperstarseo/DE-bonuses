@@ -19,6 +19,7 @@ const daten = await Promise.all(
       min: c.data.minDeposit,
       umsatz: c.data.wagerCash,
       wert: w ? Math.round(w.wert) : -999,
+      vorteil: w ? Math.round(w.vorteil) : 0,
       fs: c.data.freeSpins,
       sport: c.data.sportwetten === true,
       live: c.data.liveCasino === true,
@@ -70,7 +71,7 @@ const daten = await Promise.all(
 </section>
 
 <script>
-  type C = { id: string; name: string; rang: number; bonus: string; min: number; umsatz: number; wert: number; fs: number; sport: boolean;
+  type C = { id: string; name: string; rang: number; bonus: string; min: number; umsatz: number; wert: number; vorteil: number; fs: number; sport: boolean;
     cashback: boolean; krypto: boolean; karte: boolean; ewallet: boolean; start: string; staerken: string[]; go: string; analyse: string; logo: string };
   const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toLocaleString('de-DE')} €`.replace('-', '−');
   document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
@@ -107,7 +108,7 @@ const daten = await Promise.all(
         else kopf.append(el('strong', 'k-name', c.name));
         li.append(kopf, el('p', 'k-bonus', c.bonus));
         if (c.start) li.append(el('p', 'k-start', c.start));
-        const dl = el('p', 'k-fakten', `Umsatz ${c.umsatz === 0 ? 'ohne' : c.umsatz + '×'} · ab ${c.min} € · Bonuswert ${fmt(c.wert)}`);
+        const dl = el('p', 'k-fakten', `Umsatz ${c.umsatz === 0 ? 'ohne' : c.umsatz + '×'} · ab ${c.min} € · Vorteil mit Bonus ${fmt(c.vorteil)}`);
         li.append(dl);
         if (c.staerken.length) {
           const ul = el('ul', 'k-pros');

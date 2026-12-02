@@ -46,7 +46,7 @@ const geld = eurCent;
   <div class="table-scroll">
     <table>
       <caption class="visually-hidden">Freispiele in Euro umgerechnet</caption>
-      <thead><tr><th scope="col">Anbieter</th><th scope="col" class="num">Freispiele</th><th scope="col" class="num">Nennwert</th><th scope="col" class="num">Erwarteter Gewinn</th><th scope="col" class="num">Umsatz darauf</th><th scope="col" class="num">Kosten je 1 € Gewinn</th></tr></thead>
+      <thead><tr><th scope="col">Anbieter</th><th scope="col" class="num">Freispiele</th><th scope="col" class="num">Nennwert</th><th scope="col" class="num">Erwarteter Gewinn</th><th scope="col" class="num">Umsatz darauf</th></tr></thead>
       <tbody>
         {fs.map((x) => (
           <tr>
@@ -55,17 +55,16 @@ const geld = eurCent;
             <td class="num">{geld(x.nominal)}</td>
             <td class="num">{geld(x.gewinn)}</td>
             <td class="num">{x.umsatz ? geld(x.umsatz) : 'keiner'}</td>
-            <td class="num">{x.kosten ? geld(x.kosten) : '–'}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
   <p>
-    Die letzte Spalte ist die wichtigste: Bei 35-fachem Umsatz kostet das Umsetzen im Schnitt 1,40 € für jeden Euro, den
-    du mit den Freispielen gewonnen hast. Im Durchschnitt bleibt also wenig übrig; etwas Echtgeld entsteht vor allem dann,
-    wenn ein Freispiel einen größeren Gewinn bringt. Freispiele sind deshalb eine nette Zugabe, aber kein Grund, sich für
-    einen Anbieter zu entscheiden. Viele Anbieter verteilen sie außerdem auf mehrere Tage oder Einzahlungen.
+    Freispiele sind Spielzeit, die du nicht selbst bezahlst: Jeder Gewinn daraus ist zusätzliches Guthaben, mit dem du
+    weiterspielst. Die Spalte „Umsatz darauf“ zeigt, wie viel Einsatz nötig ist, bis daraus auszahlbares Geld wird. Am
+    meisten bleibt bei niedrigem Umsatz, höherem Wert pro Dreh und einem Slot mit hohem RTP. Viele Anbieter verteilen die
+    Freispiele auf mehrere Tage oder Einzahlungen; hol dir jedes Paket ab, sonst verfällt es.
   </p>
 
   <h2>Viele Freispiele oder niedriger Umsatz?</h2>

@@ -9,16 +9,16 @@ const { c } = Astro.props;
 const zeilen = bonusAmpel(c);
 type Farbe = 'gruen' | 'gelb' | 'rot' | 'grau';
 const zaehl = (f: Farbe) => zeilen.filter((z) => z.farbe === f).length;
-const label: Record<Farbe, string> = { gruen: 'gut', gelb: 'mittel', rot: 'ungünstig', grau: 'unbekannt' };
+const label: Record<Farbe, string> = { gruen: 'fair', gelb: 'üblich', rot: 'streng', grau: 'unbekannt' };
 ---
 
 <section class="ampel card" aria-labelledby="bonus-ampel">
   <div class="a-kopf">
     <h2 id="bonus-ampel">Bonus-Ampel: Die Bedingungen auf einen Blick</h2>
     <p class="summe">
-      <span class="punkt gruen" aria-hidden="true"></span>{zaehl('gruen')} gut
-      <span class="punkt gelb" aria-hidden="true"></span>{zaehl('gelb')} mittel
-      <span class="punkt rot" aria-hidden="true"></span>{zaehl('rot')} ungünstig
+      <span class="punkt gruen" aria-hidden="true"></span>{zaehl('gruen')} fair
+      <span class="punkt gelb" aria-hidden="true"></span>{zaehl('gelb')} üblich
+      <span class="punkt rot" aria-hidden="true"></span>{zaehl('rot')} streng
     </p>
   </div>
   <ul>

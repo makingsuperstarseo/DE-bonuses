@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
-import { getCasinos, eur, bonusWert } from '../../lib/casinos';
+import { getCasinos, eur, bonusWert, plusEur, VORTEIL } from '../../lib/casinos';
 
 const KRYPTO = ['Bitcoin', 'Ethereum', 'Litecoin', 'Tether', 'Dogecoin', 'Tron', 'Bitcoin Cash', 'Binance Pay'];
 const jahr = new Date().getFullYear();
@@ -43,7 +43,7 @@ const niedrig = mitUmsatz.filter(({ c }) => c.data.wagerCash === minUmsatz).map(
       <p class="kurz-titel">Das Wichtigste in Kürze</p>
       <ul>
         <li><strong>Casinos mit Krypto-Auszahlung:</strong> {liste.length} von {gesamt} im Vergleich</li>
-        {bester && <li><strong>Bester Bonuswert darunter:</strong> <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>, {bester.c.data.bonus}</li>}
+        {bester && <li><strong>Bester Bonus darunter:</strong> <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>, {bester.c.data.bonus}</li>}
         {ohneUmsatz.length > 0
           ? <li><strong>Bonus ohne Umsatz, also ohne Wartezeit beim Auszahlen:</strong> {listeText(ohneUmsatz.map(({ c }) => c.data.name))}</li>
           : minUmsatz !== null && <li><strong>Niedrigster Umsatz:</strong> {minUmsatz}× bei {listeText(niedrig)}</li>}
@@ -61,7 +61,7 @@ const niedrig = mitUmsatz.filter(({ c }) => c.data.wagerCash === minUmsatz).map(
           <th scope="col">Kryptowährungen</th>
           <th scope="col">Auszahlungsdauer (Richtwert)</th>
           <th scope="col">Auszahlungslimit</th>
-          <th scope="col" class="num">Bonuswert</th>
+          <th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th>
           {liste.some(({ c }) => c.data.partnerUrl) && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
         </tr>
       </thead>
@@ -74,7 +74,7 @@ const niedrig = mitUmsatz.filter(({ c }) => c.data.wagerCash === minUmsatz).map(
               <td>{krypto.join(', ')}</td>
               <td>{richtwert(c.data.auszahlungsdauer)}</td>
               <td>{c.data.maxAuszahlung ?? '–'}</td>
-              <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+              <td class="num wert plus">{w ? plusEur(w.vorteil) : '–'}</td>
               {liste.some(({ c }) => c.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="auszahlung" /></td>}
             </tr>
           );
@@ -92,8 +92,8 @@ const niedrig = mitUmsatz.filter(({ c }) => c.data.wagerCash === minUmsatz).map(
       das geht, erklärt der Ratgeber <a href={url('/ratgeber/verifizierung-kyc/')}>Casino-Verifizierung</a>.
     </p>
     <p>
-      Ein aktiver Bonus blockiert Auszahlungen, bis der Umsatz erfüllt ist. Wer schnell an sein Geld will, spielt ohne
-      Bonus oder wählt einen mit niedrigem Umsatz. Welcher Bonus wie teuer ist, siehst du im
+      Ein aktiver Bonus blockiert Auszahlungen, bis der Umsatz erfüllt ist. Wer es eilig hat, wählt einen Bonus mit
+      niedrigem Umsatz oder ganz ohne Umsatzbedingung. Welche Boni das sind, siehst du im
       <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
     </p>
     <h2>In fünf Schritten zur schnellen Auszahlung</h2>

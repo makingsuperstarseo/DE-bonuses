@@ -1,6 +1,6 @@
 ---
 // Datenblock unter einem Ratgeber-Artikel: verbindet die Erklärung mit den Zahlen aus unserem Vergleich.
-import { getCasinos, bonusWert, eur, prozent } from '../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, plusEur, VORTEIL } from '../lib/casinos';
 import { ampelSumme } from '../lib/ampel';
 import { url } from '../lib/url';
 import { RATGEBER_DATEN } from '../data/ratgeberDaten';
@@ -12,7 +12,7 @@ const casinos = await getCasinos();
 const KRYPTO = /bitcoin|ethereum|litecoin|tether|dogecoin|tron/i;
 const wertText = (c: (typeof casinos)[number]) => {
   const w = bonusWert(c.data);
-  return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–';
+  return w ? plusEur(w.vorteil) : '–';
 };
 const link = (c: (typeof casinos)[number]) => url(`/online-casinos/${c.id}/`);
 const basisText = (c: (typeof casinos)[number]) => (c.data.wagerCash === 0 ? 'kein Umsatz' : `${c.data.wagerCash}× ${c.data.wagerBase === 'bonus' ? 'Bonus' : 'Einz. + Bonus'}`);
@@ -68,7 +68,7 @@ const mitFrist = casinos.filter((c) => c.data.frist).length;
         <div class="table-scroll">
           <table>
             <caption class="visually-hidden">Umsatz in Euro bei 100 € Einzahlung</caption>
-            <thead><tr><th scope="col">Anbieter</th><th scope="col" class="num">Bonus</th><th scope="col" class="num">Umsatz in Euro</th><th scope="col" class="num">Umsatz geschafft</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col" class="num">Bonus</th><th scope="col" class="num">Umsatz in Euro</th><th scope="col" class="num">Umsatz geschafft</th><th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th></tr></thead>
             <tbody>
               {casinos.filter((c) => bonusWert(c.data)).map((c) => {
                 const w = bonusWert(c.data)!;
@@ -78,7 +78,7 @@ const mitFrist = casinos.filter((c) => c.data.frist).length;
                     <td class="num">{eur(w.bonus)}</td>
                     <td class="num">{w.umsatz ? eur(w.umsatz) : 'kein Umsatz'}</td>
                     <td class="num">{prozent(w.chance)}</td>
-                    <td class="num">{wertText(c)}</td>
+                    <td class="num plus">{wertText(c)}</td>
                   </tr>
                 );
               })}
@@ -114,14 +114,14 @@ const mitFrist = casinos.filter((c) => c.data.frist).length;
 
     {thema === 'bonus-ohne-umsatzbedingungen' && (
       <>
-        <p>Die fünf Boni mit dem niedrigsten Umsatz in unserem Vergleich, mit nachgerechnetem Bonuswert bei 100 € Einzahlung:</p>
+        <p>Die fünf Boni mit dem niedrigsten Umsatz in unserem Vergleich, mit dem Vorteil gegenüber Spielen ohne Bonus bei 100 € Einzahlung:</p>
         <div class="table-scroll">
           <table>
             <caption class="visually-hidden">Boni mit dem niedrigsten Umsatz</caption>
-            <thead><tr><th scope="col">Anbieter</th><th scope="col">Bonus</th><th scope="col">Umsatz</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col">Bonus</th><th scope="col">Umsatz</th><th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th></tr></thead>
             <tbody>
               {nachUmsatz.map((c) => (
-                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.bonus}</td><td>{basisText(c)}</td><td class="num">{wertText(c)}</td></tr>
+                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.bonus}</td><td>{basisText(c)}</td><td class="num plus">{wertText(c)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -135,10 +135,10 @@ const mitFrist = casinos.filter((c) => c.data.frist).length;
         <div class="table-scroll">
           <table>
             <caption class="visually-hidden">Krypto-Casinos im Vergleich</caption>
-            <thead><tr><th scope="col">Anbieter</th><th scope="col">Kryptowährungen</th><th scope="col">Auszahlungsdauer laut Anbieter</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col">Kryptowährungen</th><th scope="col">Auszahlungsdauer laut Anbieter</th><th scope="col" class="num"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th></tr></thead>
             <tbody>
               {krypto.map((c) => (
-                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.zahlungsmethoden.filter((z) => KRYPTO.test(z)).join(', ')}</td><td>{c.data.auszahlungsdauer || '–'}</td><td class="num">{wertText(c)}</td></tr>
+                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.zahlungsmethoden.filter((z) => KRYPTO.test(z)).join(', ')}</td><td>{c.data.auszahlungsdauer || '–'}</td><td class="num plus">{wertText(c)}</td></tr>
               ))}
             </tbody>
           </table>
@@ -155,5 +155,6 @@ const mitFrist = casinos.filter((c) => c.data.frist).length;
   .ampel .g { color: var(--felt); font-weight: 700; }
   .ampel .y { color: var(--brass-ink); font-weight: 700; }
   .ampel .r { color: var(--chip); font-weight: 700; }
+  .plus { color: var(--felt); font-weight: 700; }
   .klein { font-size: var(--step--1); color: var(--ink-soft); }
 </style>

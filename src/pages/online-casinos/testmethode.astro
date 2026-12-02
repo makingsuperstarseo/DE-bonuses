@@ -6,6 +6,8 @@ import { getCasinos, bonusWert, eur, prozent } from '../../lib/casinos';
 // Rechenbeispiel mit dem bestplatzierten Bonus, der eine Umsatzbedingung hat
 const bsp = (await getCasinos()).find((c) => c.data.wagerCash > 0 && bonusWert(c.data));
 const w = bsp ? bonusWert(bsp.data)! : null;
+const alle = await getCasinos();
+const positiv = alle.filter((c) => (bonusWert(c.data)?.vorteil ?? 0) > 0).length;
 const vz = (x: number) => `${x > 0 ? '+' : ''}${eur(Math.round(x))}`;
 ---
 
@@ -71,7 +73,7 @@ const vz = (x: number) => `${x > 0 ? '+' : ''}${eur(Math.round(x))}`;
             <tr><th scope="row">Rechnerischer Verlust beim Umsetzen ({100 - DEFAULT_RTP} % von {eur(w.umsatz)})</th><td class="num">{eur(Math.round(w.verlust))}</td></tr>
             <tr><th scope="row">Umsatz geschafft in der Simulation</th><td class="num">{prozent(w.chance)} der Durchläufe</td></tr>
             <tr><th scope="row">Bonuswert (Schnitt der Auszahlung minus Einzahlung)</th><td class="num"><strong>{vz(w.wert)}</strong></td></tr>
-            <tr><th scope="row">Unterschied zum Spielen ohne Bonus</th><td class="num">{vz(w.vorteil)}</td></tr>
+            <tr><th scope="row">Vorteil mit Bonus (gegenüber Spielen ohne Bonus)</th><td class="num">{vz(w.vorteil)}</td></tr>
           </tbody>
         </table>
       </div>
@@ -110,6 +112,14 @@ const vz = (x: number) => `${x > 0 ? '+' : ''}${eur(Math.round(x))}`;
     weil das Casino bei jedem Einsatz im Mittel einen kleinen Teil behält. Positiv sind sie bei Boni ohne oder mit sehr
     niedrigem Umsatz. Mit einem Slot hoher Volatilität und höheren Einsätzen fällt der Durchschnitt oft besser aus, dafür
     schaffst du den Umsatz seltener; das kannst du im <a href={url('/#rechner')}>Bonusrechner</a> ausprobieren.
+  </p>
+
+  <h2>Vorteil mit Bonus</h2>
+  <p>
+    Dass vom Geld nach vielen Einsätzen im Schnitt etwas weniger übrig bleibt, liegt am Hausvorteil und gilt mit und ohne
+    Bonus. Die entscheidende Frage ist deshalb: Stehst du mit Bonus besser da als ohne? In Tabellen und Karten zeigen wir
+    vor allem diese Zahl, den <strong>Vorteil mit Bonus</strong>: wie viel du nach dem Umsetzen im Schnitt mehr hast als
+    bei derselben Spielweise ohne Bonus. Positiv ist er derzeit bei {positiv} von {alle.length} Boni in unserem Vergleich.
   </p>
 
   <h2>Reihenfolge</h2>

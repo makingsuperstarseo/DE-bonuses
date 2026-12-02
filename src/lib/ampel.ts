@@ -15,15 +15,15 @@ zeilen.push(c.wagerCash === 0
   ? { name: 'Umsatz auf Bonusgeld', wert: 'keiner', farbe: 'gruen', text: 'Gewinne aus dem Bonus sind ohne Umsatz auszahlbar.' }
   : { name: 'Umsatz auf Bonusgeld', wert: `${c.wagerCash}×${c.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`,
       farbe: c.wagerCash <= 30 && c.wagerBase === 'bonus' ? 'gruen' : c.wagerCash <= 40 && c.wagerBase === 'bonus' ? 'gelb' : 'rot',
-      text: c.wagerCash <= 30 ? 'Niedrig: Das Umsetzen kostet vergleichsweise wenig.' : c.wagerCash <= 40 ? 'Marktüblich: Das Umsetzen kostet im Schnitt etwas Geld.' : 'Hoch: Der Bonus wird beim Umsetzen teuer.' });
+      text: c.wagerCash <= 30 ? 'Niedrig: Gute Chancen, den Bonus umzusetzen.' : c.wagerCash <= 40 ? 'Marktüblich: Mit Slots gut machbar.' : 'Streng: Du brauchst mehr Einsatz, bis du auszahlen kannst.' });
 
 if (c.freeSpins > 0 && c.wagerFs !== null) zeilen.push({ name: 'Umsatz auf Freispielgewinne', wert: `${c.wagerFs}×`,
   farbe: c.wagerFs <= 35 ? 'gruen' : c.wagerFs <= 40 ? 'gelb' : 'rot',
-  text: c.wagerFs <= 35 ? 'Freispielgewinne sind vergleichsweise leicht umzusetzen.' : c.wagerFs <= 40 ? 'Üblicher Umsatz auf Freispielgewinne.' : 'Hoch: Gewinne aus Freispielen bleiben selten übrig.' });
+  text: c.wagerFs <= 35 ? 'Freispielgewinne sind vergleichsweise leicht umzusetzen.' : c.wagerFs <= 40 ? 'Üblicher Umsatz auf Freispielgewinne.' : 'Streng: Gewinne aus Freispielen brauchen viel Einsatz.' });
 
 zeilen.push({ name: 'Mindesteinzahlung', wert: `${c.minDeposit} €`,
   farbe: c.minDeposit <= 10 ? 'gruen' : c.minDeposit <= 20 ? 'gelb' : 'rot',
-  text: c.minDeposit <= 10 ? 'Einstieg schon mit kleinem Betrag.' : c.minDeposit <= 20 ? 'Üblicher Einstiegsbetrag.' : 'Hoher Einstieg für den Bonus.' });
+  text: c.minDeposit <= 10 ? 'Einstieg schon mit kleinem Betrag.' : c.minDeposit <= 20 ? 'Üblicher Einstiegsbetrag.' : 'Höherer Einstieg für den Bonus.' });
 
 const t = tage(c.frist);
 zeilen.push(Number.isNaN(t)

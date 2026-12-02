@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur, prozent, startguthaben, sgZeile } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, startguthaben, sgZeile, plusEur, VORTEIL } from '../../lib/casinos';
 
 const casinos = (await getCasinos())
   .map((c) => ({ c, w: bonusWert(c.data) }))
@@ -39,7 +39,7 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
           <th scope="col">Willkommensbonus</th>
           <th scope="col">Umsatz</th>
           <th scope="col">Umsatz bei 100 €</th>
-          <th scope="col">Bonuswert</th>
+          <th scope="col"><abbr title={VORTEIL.info}>{VORTEIL.kurz}</abbr></th>
           <th scope="col">Umsatz geschafft</th>
           {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
         </tr>
@@ -51,7 +51,7 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
             <td>{c.data.bonus}{sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}</td>
             <td>{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×${c.data.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`}</td>
             <td>{w ? eur(w.umsatz) : '–'}</td>
-            <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{w.wert > 0 ? '+' : ''}{eur(Math.round(w.wert))}</strong> : '–'}</td>
+            <td>{w ? <strong class="wert plus">{plusEur(w.vorteil)}</strong> : '–'}</td>
             <td>{w ? prozent(w.chance) : '–'}</td>
             {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="bonusvergleich" /></td>}
           </tr>
@@ -61,8 +61,9 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
   </div>
   <p class="hinweis">
     So rechnen wir: 100 € Einzahlung (oder die Mindesteinzahlung, wenn sie höher ist), Umsatz laut Bonusbedingungen,
-    jeder Bonus mehrere tausend Mal durchgespielt mit 1 € Einsatz bei 96 % Auszahlungsquote. Der Bonuswert zeigt, was
-    im Schnitt von deiner Einzahlung übrig bleibt. Eigene Werte probierst du im
+    jeder Bonus mehrere tausend Mal durchgespielt mit 1 € Einsatz bei 96 % Auszahlungsquote. Der Vorteil mit Bonus zeigt,
+    wie viel du nach dem Umsetzen im Schnitt mehr hast als bei gleicher Spielweise ohne Bonus. Die Reihenfolge ergibt sich
+    aus dem Bonuswert, also dem, was von deiner Einzahlung im Schnitt übrig bleibt. Eigene Werte probierst du im
     <a href={url('/#rechner')}>Bonusrechner</a> aus. Was hinter dem Umsatz steckt, erklärt der Ratgeber
     <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
   </p>

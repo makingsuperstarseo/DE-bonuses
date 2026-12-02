@@ -104,6 +104,12 @@ export function bonusWert(roh: BonusDaten, rtp = 96) {
   if (!cache.has(key)) cache.set(key, rechne(d, rtp));
   return cache.get(key)!;
 }
+export const plusEur = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
+/** Hauptkennzahl in Tabellen und Karten: Vorteil gegenüber derselben Spielweise ohne Bonus. */
+export const VORTEIL = {
+  kurz: 'Vorteil mit Bonus',
+  info: 'So viel hast du nach dem Umsetzen im Schnitt mehr als bei gleicher Spielweise ohne Bonus (100 € Einzahlung, 1 € Einsatz, RTP 96 %, Simulation)',
+};
 export const prozent = (x: number) => `${Math.round(x * 100)} %`;
 
 export const eur = (n: number) =>

@@ -20,7 +20,7 @@ Der RTP entscheidet, was dich das Freispielen eines Bonus im Schnitt kostet. Die
 
 **Erwarteter Verlust = Umsatz × (100 % − RTP)**
 
-Musst du 4.000 € umsetzen und spielst Slots mit 96 % RTP, verlierst du dabei im Schnitt 160 €. Ist der Bonus nur 100 € wert, legst du im Durchschnitt drauf. Probier es mit dem [Umsatzrechner](../../#rechner) selbst aus.
+Musst du 4.000 € umsetzen und spielst Slots mit 96 % RTP, ergibt die Formel einen Verlust von 160 €. Sie übertreibt allerdings: Mehr als dein Guthaben kannst du nicht verlieren, und Gewinne unterwegs verlängern das Spiel. Deshalb spielen wir jeden Bonus in einer Simulation durch. Ergebnis: Gegenüber derselben Spielweise ohne Bonus hast du mit den Boni in unserem Vergleich im Schnitt mehr Geld übrig. Probier es mit dem [Umsatzrechner](../../#rechner) selbst aus.
 
 ## RTP in Deutschland
 

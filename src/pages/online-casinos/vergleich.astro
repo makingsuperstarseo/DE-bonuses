@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur, sgZeile } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, sgZeile, plusEur } from '../../lib/casinos';
 import { ampelSumme } from '../../lib/ampel';
 import TableCta from '../../components/TableCta.astro';
 
@@ -17,7 +17,7 @@ const besteBei = (f: (c: (typeof casinos)[number]) => number, richtung: 1 | -1) 
   return { wert: ziel, namen: casinos.filter((c, i) => werte[i] === ziel) };
 };
 const sieger = [
-  { titel: 'Bester Bonuswert', ...besteBei((c) => bonusWert(c.data)?.wert ?? -1e9, 1), text: (w: number) => `${w > 0 ? '+' : ''}${eur(Math.round(w))}` },
+  { titel: 'Platz 1 im Vergleich', ...besteBei((c) => bonusWert(c.data)?.wert ?? -1e9, 1), text: () => `${plusEur(bonusWert(casinos[0].data)?.vorteil ?? 0)} mit Bonus` },
   { titel: 'Niedrigster Umsatz', ...besteBei((c) => c.data.wagerCash, -1), text: (w: number) => (w === 0 ? 'ohne Umsatz' : `${w}×`) },
   { titel: 'Niedrigste Mindesteinzahlung', ...besteBei((c) => c.data.minDeposit, -1), text: (w: number) => eur(w) },
   { titel: 'Meiste Freispiele', ...besteBei((c) => c.data.freeSpins, 1), text: (w: number) => `${w} Freispiele` },
@@ -27,9 +27,10 @@ const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
 const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] = [
   { label: 'Willkommensbonus', value: (c) => c.data.bonus },
   { label: 'Startguthaben', value: (c) => sgZeile(c.data) ?? (c.data.paket ? 'Paket, erste Stufe ohne Angabe' : '–') },
-  { label: 'Bonuswert (100 € Einz.)', value: (c) => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}${c.data.paket && !c.data.ersteEinzahlung ? ' (Näherung)' : ''}` : '–'; } },
+  { label: 'Vorteil mit Bonus', value: (c) => { const w = bonusWert(c.data); return w ? `${plusEur(w.vorteil)}${c.data.paket && !c.data.ersteEinzahlung ? ' (Näherung)' : ''}` : '–'; } },
+  { label: 'Im Schnitt übrig von 100 €', value: (c) => { const w = bonusWert(c.data); return w ? eur(Math.round(w.einzahlung + w.wert)) : '–'; } },
   { label: 'Umsatz geschafft', value: (c) => { const w = bonusWert(c.data); return w ? (w.umsatz > 0 ? `${Math.round(w.chance * 100)} %` : 'kein Umsatz') : '–'; } },
-  { label: 'Bonus-Ampel', value: (c) => { const a = ampelSumme(c.data); return `${a.gut}× gut, ${a.mittel}× mittel, ${a.schlecht}× ungünstig`; } },
+  { label: 'Bonus-Ampel', value: (c) => { const a = ampelSumme(c.data); return `${a.gut}× fair, ${a.mittel}× üblich, ${a.schlecht}× streng`; } },
   { label: 'Umsatz', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}× ${c.data.wagerBase === 'deposit_bonus' ? 'Einz. + Bonus' : 'Bonus'}`) },
   { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? '–' },
   { label: 'Mindesteinzahlung', value: (c) => eur(c.data.minDeposit) },
@@ -51,7 +52,7 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
 
 <Base
   title="Online Casino Vergleich: 3 Anbieter nebeneinander"
-  description="Wähle bis zu drei Online Casinos und vergleiche Bonuswert, Umsatz, Auszahlungsdauer, Zahlungsmethoden und Lizenz direkt nebeneinander."
+  description="Wähle bis zu drei Online Casinos und vergleiche Bonus, Vorteil, Umsatz, Auszahlungsdauer, Zahlungsmethoden und Lizenz direkt nebeneinander."
   crumbs={[
     { label: 'Online Casinos', href: '/online-casinos/' },
     { label: 'Vergleich', href: '/online-casinos/vergleich/' },
@@ -111,8 +112,8 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
   </div>
 
   <p class="hinweis">
-    Bonuswert: was bei 100 € Einzahlung nach dem Umsetzen im Schnitt übrig bleibt, im Vergleich zur Einzahlung
-    (Simulation, 96 % Auszahlungsquote). Alle Boni sortiert nach Wert
+    Vorteil mit Bonus: so viel hast du bei 100 € Einzahlung nach dem Umsetzen im Schnitt mehr als bei gleicher
+    Spielweise ohne Bonus (Simulation, 96 % Auszahlungsquote). Alle Boni sortiert
     findest du im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
   </p>
   <Notice18 />
