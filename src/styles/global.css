@@ -370,3 +370,9 @@ h1 {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+/* In einem eigenen Scroll-Container füllt die Tabelle die volle Breite */
+.prose .table-scroll table {
+  display: table;
+  width: 100%;
+  overflow: visible;
+}

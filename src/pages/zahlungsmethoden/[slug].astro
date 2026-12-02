@@ -1,23 +1,48 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
-import { getZahlungsmethoden, eur, methodenSlug } from '../../lib/casinos';
-import { ZAHLUNGSINFO } from '../../data/zahlungsinfo';
+import { getZahlungsmethoden, eur, methodenSlug, bonusWert, startguthaben } from '../../lib/casinos';
+import { ZAHLUNGSINFO, TYP_NAME, schritte } from '../../data/zahlungsinfo';
 
 export async function getStaticPaths() {
   const methoden = await getZahlungsmethoden();
-  return methoden.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+  return methoden.map((m) => ({ params: { slug: m.slug }, props: { m, alle: methoden.map(({ name, slug, casinos }) => ({ name, slug, n: casinos.length })) } }));
 }
-const { m } = Astro.props;
+const { m, alle } = Astro.props;
 const info = ZAHLUNGSINFO[m.name];
-// Detailangaben je Methode, falls im Testbericht eingetragen
+const ablauf = info ? schritte(info.typ, m.name) : null;
+const n = m.casinos.length;
+const jahr = new Date().getFullYear();
+// Detailangaben je Methode, falls in der Bonus-Analyse eingetragen
 const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z) => methodenSlug(z.methode) === m.slug);
+const maxAusz = (c: (typeof m.casinos)[number]) => detail(c)?.auszahlungMax ?? c.data.maxAuszahlung;
+const zeigeMax = m.casinos.some((c) => maxAusz(c));
+const zeigeGebuehr = m.casinos.some((c) => detail(c)?.gebuehr);
+const hatLinks = m.casinos.some((c) => c.data.partnerUrl);
+
+const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
+const mitWert = m.casinos.map((c) => ({ c, w: bonusWert(c.data) })).filter((x) => x.w);
+const bester = [...mitWert].sort((a, b) => b.w!.wert - a.w!.wert)[0];
+const einzMin = (c: (typeof m.casinos)[number]) => detail(c)?.einzahlungMin ?? c.data.minDeposit;
+const minEinz = Math.min(...m.casinos.map(einzMin));
+const guenstig = m.casinos.filter((c) => einzMin(c) === minEinz).map((c) => c.data.name);
+// Wer die Methode laut Bonus-AGB vom Willkommensbonus ausschließt
+const ausgeschlossen = m.casinos.filter((c) => (c.data.ohneBonusBei ?? '').toLowerCase().includes(m.name.toLowerCase()));
+const nurEinzahlung = info?.typ === 'bank';
+const mitLimit = m.casinos.filter((c) => maxAusz(c));
+
+// Andere Methoden: zuerst gleiche Art, dann der Rest
+const andere = alle.filter((x) => x.slug !== m.slug);
+const gleicheArt = info ? andere.filter((x) => ZAHLUNGSINFO[x.name]?.typ === info.typ) : [];
+const andereArt = andere.filter((x) => !gleicheArt.includes(x)).slice(0, 6);
+const sg = bester ? startguthaben(bester.c.data) : null;
 ---
 
 <Base
-  title={`${m.name} Casinos ${new Date().getFullYear()}: ${m.casinos.length} Anbieter im Vergleich`}
-  description={`Online Casinos mit ${m.name} im Vergleich: Mindesteinzahlung, Auszahlungslimit und Bonus von ${m.casinos.length} Anbietern, nachgerechnet und mit Stand-Datum.`}
+  title={`${m.name} Casinos ${jahr}: ${n} Anbieter im Vergleich`}
+  description={`Online Casinos mit ${m.name}: ${n} Anbieter mit Bonus, Mindesteinzahlung und Auszahlungsdauer im Vergleich, dazu Anleitung, Gebühren und Tipps.`}
   crumbs={[
     { label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' },
     { label: m.name, href: `/zahlungsmethoden/${m.slug}/` },
@@ -26,54 +51,212 @@ const detail = (c: (typeof m.casinos)[number]) => c.data.zahlungsdetails.find((z
   <Fragment slot="head">
     <h1>Online Casinos mit {m.name}</h1>
     <p class="lead">
-      {m.casinos.length} Casinos aus unserem Vergleich akzeptieren {m.name}. Auszahlungsdauer und Limits sind Richtwerte
-      laut Anbietern, Stand November 2026.
+      {n} Casinos aus unserem Vergleich akzeptieren {m.name}. Wir zeigen, wo sich der Bonus am meisten lohnt, wie Ein-
+      und Auszahlung ablaufen und worauf du achten solltest. Stand November 2026.
     </p>
   </Fragment>
+
+  <div class="kurz card">
+    <p class="kurz-titel">Das Wichtigste in Kürze</p>
+    <ul>
+      {info && <li><strong>Art:</strong> {TYP_NAME[info.typ]}{nurEinzahlung ? ', nur für Einzahlungen' : ', für Ein- und Auszahlung'}</li>}
+      {bester && sg && (
+        <li>
+          <strong>Bester Bonus mit {m.name}:</strong> <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>,
+          {' '}{sg.bonus > 0 ? `${eur(sg.einzahlung)} einzahlen, mit ${eur(sg.start)} spielen` : bester.c.data.bonus}
+        </li>
+      )}
+      <li><strong>Niedrigste Mindesteinzahlung:</strong> {eur(minEinz)} bei {liste(guenstig)}</li>
+      <li>
+        <strong>Bonus mit {m.name}:</strong>{' '}
+        {ausgeschlossen.length ? `bei ${liste(ausgeschlossen.map((c) => c.data.name))} ausgeschlossen` : `kein Ausschluss in den Bonusbedingungen der ${n} Anbieter gefunden`}
+      </li>
+    </ul>
+  </div>
+
   <div class="table-scroll">
     <table>
+      <caption class="visually-hidden">Online Casinos mit {m.name} im Vergleich</caption>
       <thead>
-        <tr><th scope="col">Anbieter</th><th scope="col">Mindesteinzahlung</th><th scope="col">Max. Auszahlung</th><th scope="col">Auszahlungsdauer</th><th scope="col">Gebühr</th></tr>
+        <tr>
+          <th scope="col">Anbieter</th>
+          <th scope="col">Willkommensbonus</th>
+          <th scope="col" class="num">Min. Einzahlung</th>
+          <th scope="col" class="num">Bonuswert</th>
+          <th scope="col">Auszahlungsdauer</th>
+          {zeigeMax && <th scope="col">Max. Auszahlung</th>}
+          {zeigeGebuehr && <th scope="col">Gebühr</th>}
+          {hatLinks && <th scope="col"><span class="visually-hidden">Partnerlink</span></th>}
+        </tr>
       </thead>
       <tbody>
-        {m.casinos.map((c) => (
-          <tr>
-            <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
-            <td>{detail(c)?.einzahlungMin != null ? eur(detail(c)!.einzahlungMin!) : eur(c.data.minDeposit)}</td>
-            <td>{detail(c)?.auszahlungMax ?? c.data.maxAuszahlung ?? '–'}</td>
-            <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer || '–')}</td>
-            <td>{detail(c)?.gebuehr ?? '–'}</td>
-          </tr>
-        ))}
+        {m.casinos.map((c) => {
+          const w = bonusWert(c.data);
+          const s = startguthaben(c.data);
+          return (
+            <tr>
+              <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
+              <td>{c.data.bonus}{s.bonus > 0 && <span class="sg-zeile">{eur(s.einzahlung)} einzahlen, mit {eur(s.start)} spielen</span>}</td>
+              <td class="num">{eur(einzMin(c))}</td>
+              <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
+              <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer || '–')}</td>
+              {zeigeMax && <td>{maxAusz(c) ?? '–'}</td>}
+              {zeigeGebuehr && <td>{detail(c)?.gebuehr ?? '–'}</td>}
+              {hatLinks && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos={`zahlung-${m.slug}`} /></td>}
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   </div>
-  {info && (
-    <div class="prose info">
-      <h2>So funktioniert {m.name} im Online Casino</h2>
-      <p>{info.was}</p>
-      <div class="pc">
-        <div class="card"><h3>Vorteile</h3><ul>{info.plus.map((x) => <li>{x}</li>)}</ul></div>
-        <div class="card"><h3>Nachteile</h3><ul>{info.minus.map((x) => <li>{x}</li>)}</ul></div>
-      </div>
-      <h2>Bonus mit {m.name}</h2>
-      <p>
-        Prüfe vor der Einzahlung, ob {m.name} für den Willkommensbonus zugelassen ist: Manche Anbieter schließen einzelne
-        Zahlungsmethoden vom Bonus aus. Was ein Bonus nach dem Umsetzen wert ist, zeigt der
-        <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
-      </p>
-    </div>
-  )}
-  <p>
-    Alle Zahlungsmethoden im Überblick findest du unter <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>, alle
-    Anbieter nebeneinander im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.
+  <p class="tabellen-hinweis">
+    Sortiert nach Bonuswert: So viel bleibt bei 100 € Einzahlung nach dem Umsetzen im Schnitt mehr oder weniger übrig als
+    ohne Bonus. Die Rechnung erklärt <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
   </p>
+
+  <div class="prose info">
+    {info && (
+      <>
+        <h2>So funktioniert {m.name} im Online Casino</h2>
+        <p>{info.was}</p>
+        <div class="pc">
+          <div class="card"><h3>Vorteile</h3><ul>{info.plus.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="card"><h3>Nachteile</h3><ul>{info.minus.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+      </>
+    )}
+
+    {ablauf && (
+      <>
+        <h2>Mit {m.name} einzahlen: Schritt für Schritt</h2>
+        <ol>{ablauf.ein.map((x) => <li>{x}</li>)}</ol>
+        <h2>{nurEinzahlung ? `Auszahlen, wenn du mit ${m.name} eingezahlt hast` : `Mit ${m.name} auszahlen`}</h2>
+        <ol>{ablauf.aus.map((x) => <li>{x}</li>)}</ol>
+      </>
+    )}
+
+    <h2>Gebühren und Limits</h2>
+    {info?.gebuehren && <p>{info.gebuehren}</p>}
+    {mitLimit.length > 0 ? (
+      <>
+        <p>Diese Auszahlungslimits nennen die Anbieter in ihren Bedingungen:</p>
+        <ul>{mitLimit.map((c) => <li><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a>: {maxAusz(c)}</li>)}</ul>
+        {mitLimit.length < n && <p>Für die übrigen Anbieter haben wir kein festes Auszahlungslimit gefunden.</p>}
+      </>
+    ) : (
+      <p>Feste Auszahlungslimits haben wir bei diesen Anbietern nicht gefunden.</p>
+    )}
+    <p>
+      Was hinter Tages-, Wochen- und Monatslimits steckt und wann sie bei großen Gewinnen wichtig werden, erklärt unser
+      Ratgeber <a href={url('/ratgeber/auszahlungslimits/')}>Auszahlungslimits im Online Casino</a>.
+    </p>
+
+    <h2>Bonus mit {m.name}</h2>
+    {ausgeschlossen.length ? (
+      <p>
+        Achtung: {liste(ausgeschlossen.map((c) => c.data.name))} {ausgeschlossen.length > 1 ? 'schließen' : 'schließt'} Einzahlungen mit
+        {' '}{m.name} laut Bonusbedingungen vom Willkommensbonus aus. Wer dort den Bonus will, zahlt besser mit einer anderen Methode ein.
+      </p>
+    ) : (
+      <p>
+        In den Bonusbedingungen der {n} Anbieter haben wir keinen Ausschluss für {m.name} gefunden. Boni ändern sich aber
+        oft: Prüfe vor der Einzahlung, ob {m.name} für den Bonus zugelassen ist.
+      </p>
+    )}
+    {bester && sg && (
+      <p>
+        Den höchsten Bonuswert mit {m.name} hat <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>
+        {' '}({bester.c.data.bonus}).{sg.bonus > 0 && ` Bei ${eur(sg.einzahlung)} Einzahlung startest du dort mit ${eur(sg.start)}.`}
+        {' '}Ob sich ein Bonus für dich lohnt, rechnet der <a href={url('/#rechner')}>Bonusrechner</a> mit deinem Betrag nach.
+      </p>
+    )}
+    {info?.tipp && (
+      <div class="tipp card">
+        <p><strong>Tipp:</strong> {info.tipp}</p>
+      </div>
+    )}
+
+    {(gleicheArt.length > 0 || andereArt.length > 0) && (
+      <>
+        <h2>Alternativen zu {m.name}</h2>
+        {gleicheArt.length > 0 && info && (
+          <p>
+            Weitere Methoden der Art {TYP_NAME[info.typ]}:{' '}
+            {gleicheArt.map((x, i) => <>{i > 0 && ', '}<a href={url(`/zahlungsmethoden/${x.slug}/`)}>{x.name}</a> ({x.n} Anbieter)</>)}.
+          </p>
+        )}
+        {andereArt.length > 0 && (
+          <p>
+            Andere Zahlungsarten:{' '}
+            {andereArt.map((x, i) => <>{i > 0 && ', '}<a href={url(`/zahlungsmethoden/${x.slug}/`)}>{x.name}</a></>)}.
+            {' '}Alle im Überblick unter <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>.
+          </p>
+        )}
+      </>
+    )}
+
+    <h2>Häufige Fragen zu {m.name} im Casino</h2>
+    {bester && (
+      <>
+        <h3>Welches Casino mit {m.name} hat den besten Bonus?</h3>
+        <p>
+          Nach Bonuswert liegt {bester.c.data.name} vorn.{n === 2
+            ? ` Der zweite Anbieter mit ${m.name} steht in der Tabelle oben.`
+            : ` Die übrigen ${n - 1} Anbieter mit ${m.name} findest du in der Tabelle oben, sortiert nach dem gleichen Maßstab.`}
+        </p>
+      </>
+    )}
+    <h3>Ab welchem Betrag kann ich mit {m.name} einzahlen?</h3>
+    <p>
+      In unserem Vergleich ab {eur(minEinz)} bei {liste(guenstig)}.{info?.typ === 'krypto' && ` Bei ${m.name} gilt die Mindesteinzahlung umgerechnet in Euro; die Netzwerkgebühr kommt dazu.`}
+    </p>
+    <h3>Kann ich mit {m.name} auch auszahlen?</h3>
+    <p>
+      {nurEinzahlung
+        ? `Nein. ${m.name} ist nur für Einzahlungen gedacht. Gewinne bekommst du per Banküberweisung oder über eine andere Methode, die das Casino anbietet.`
+        : info?.typ === 'karte'
+          ? `Nicht bei jedem Anbieter. Wo es nicht geht, zahlt das Casino per Banküberweisung oder E-Wallet aus. Kartenauszahlungen dauern laut Anbietern meist mehrere Werktage.`
+          : `Ja. Casinos zahlen in der Regel über dieselbe Methode aus, mit der du eingezahlt hast. Vorher musst du dein Konto verifizieren.`}
+    </p>
+    <h3>Wie schnell kommt eine Auszahlung an?</h3>
+    <p>
+      Das hängt vom Anbieter ab: Die angegebene Dauer steht in der Tabelle oben. Dazu kommt bei der ersten Auszahlung die
+      Prüfung deiner Unterlagen. Welche Anbieter laut eigenen Angaben besonders schnell auszahlen, zeigt
+      <a href={url('/schnelle-auszahlung/')}>Casinos mit schneller Auszahlung</a>.
+    </p>
+    <h3>Wie aktuell sind die Angaben?</h3>
+    <p>
+      Stand November 2026, Quelle sind die Zahlungs- und Bonusbedingungen der Anbieter. Prüfe Limits und Gebühren vor der
+      Einzahlung direkt in der Kasse des Casinos.
+    </p>
+  </div>
   <Notice18 />
 </Base>
 
 <style>
+  .kurz {
+    margin-bottom: var(--space-3);
+    border-left: 4px solid var(--brass);
+    max-width: 46rem;
+  }
+  .kurz-titel {
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .kurz ul { margin: 0; padding-left: 1.1rem; }
+  .kurz li + li { margin-top: 0.25rem; }
+  table { min-width: 46rem; }
+  .sg-zeile { display: block; margin-top: 0.2rem; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
+  .wert { font-weight: 700; }
+  .wert.plus { color: var(--felt); }
+  .wert.minus { color: var(--chip); }
+  .tabellen-hinweis { font-size: var(--step--1); color: var(--ink-soft); margin-top: var(--space-1); max-width: 46rem; }
   .info { margin-top: var(--space-4); }
+  .info h3 { font-size: var(--step-1); margin: var(--space-3) 0 0.4rem; }
   .pc { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-bottom: var(--space-3); }
   .pc h3 { margin: 0 0 0.5rem; }
   .pc ul { margin: 0; }
+  .tipp { border-left: 4px solid var(--felt); margin: var(--space-2) 0; }
+  .tipp p { margin: 0; }
 </style>

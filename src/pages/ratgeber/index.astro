@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SectionIndex from '../../components/SectionIndex.astro';
+import { url } from '../../lib/url';
 
 const entries = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
 const items = entries.map((e) => ({ href: `/ratgeber/${e.id}/`, h1: e.data.h1, description: e.data.description }));
@@ -13,4 +14,34 @@ const items = entries.map((e) => ({ href: `/ratgeber/${e.id}/`, h1: e.data.h1, d
   lead="Die wichtigsten Begriffe rund um Casino-Boni und die deutschen Regeln, ohne Fachchinesisch."
   section={{ label: 'Ratgeber', href: '/ratgeber/' }}
   items={items}
-/>
+>
+  <div class="prose rg-mehr">
+    <h2>Wo du anfangen solltest</h2>
+    <ol>
+      <li><strong>Vor dem ersten Bonus:</strong> <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>. Umsatz, Frist und Höchsteinsatz entscheiden, ob ein Bonus etwas wert ist.</li>
+      <li><strong>Während du spielst:</strong> <a href={url('/ratgeber/bonus-umsetzen/')}>Bonus umsetzen</a>. Welche Spiele zählen, wie hoch du setzen darfst und wann Aufhören klüger ist.</li>
+      <li><strong>Vor der Auszahlung:</strong> <a href={url('/ratgeber/verifizierung-kyc/')}>Verifizierung (KYC)</a> und <a href={url('/ratgeber/auszahlungslimits/')}>Auszahlungslimits</a>. So kommt dein Gewinn ohne Verzögerung an.</li>
+    </ol>
+    <p>Begriffe wie Wager, Cashback oder Sticky Bonus schlägst du im <a href={url('/ratgeber/glossar/')}>Casino-Glossar</a> nach.</p>
+
+    <h2>Fünf Regeln vor jeder Einzahlung mit Bonus</h2>
+    <ul>
+      <li>Rechne den Umsatz in Euro aus: Bonus mal Umsatzfaktor, bei „Einzahlung plus Bonus“ entsprechend mehr.</li>
+      <li>Prüfe die Frist. Unter sieben Tagen wird es mit hohem Umsatz knapp.</li>
+      <li>Halte den Höchsteinsatz pro Runde ein, sonst kann der Anbieter Gewinne streichen.</li>
+      <li>Zahle mit einer Methode ein, die für den Bonus zugelassen ist. E-Wallets sind oft ausgeschlossen.</li>
+      <li>Lies das Gewinnlimit: Manche Boni deckeln, wie viel du aus dem Bonus auszahlen darfst.</li>
+    </ul>
+    <p>
+      Unsere <a href={url('/online-casinos/')}>Bonus-Analysen</a> fassen genau diese Punkte für jeden Anbieter in der
+      Bonus-Ampel zusammen. Ob sich ein Angebot mit deinem Betrag lohnt, rechnet der <a href={url('/#rechner')}>Bonusrechner</a> nach.
+    </p>
+  </div>
+</SectionIndex>
+
+<style>
+  .rg-mehr {
+    margin-top: var(--space-4);
+    max-width: none;
+  }
+</style>

@@ -3,6 +3,8 @@ import Page from '../layouts/Page.astro';
 import { url } from '../lib/url';
 import AuthorAvatar from '../components/AuthorAvatar.astro';
 import { AUTHOR } from '../consts';
+import { getCasinos } from '../lib/casinos';
+const anzahl = (await getCasinos()).length;
 ---
 
 <Page
@@ -23,15 +25,62 @@ import { AUTHOR } from '../consts';
 
   <h2>Unser Ansatz</h2>
   <p>
-    Wir bewerten Boni nach ihren echten Kosten, nicht nach der Höhe der Zahl in der Werbung. Jede Bewertung folgt
-    unserer offenen Rechenmethode: <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
+    Ein „400 % Bonus bis 7.000 €“ klingt besser als „100 % bis 100 €“. Ob er es ist, entscheiden Umsatz, Frist,
+    Höchsteinsatz und Gewinnlimit. Deshalb bewerten wir Boni nach ihren echten Kosten, nicht nach der Höhe der Zahl in der
+    Werbung. Jede Bewertung folgt unserer offenen Rechenmethode: <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
   </p>
+  <p>
+    Kern ist der <strong>Bonuswert</strong>: Wir spielen jeden Bonus mit seinen Bedingungen 4.000-mal am Computer durch,
+    bei 100 € Einzahlung und einem Slot mit 96 % RTP. Heraus kommt, wie viel im Schnitt nach dem Umsetzen übrig bleibt, im
+    Vergleich zum Spielen ohne Bonus. So lassen sich Angebote mit ganz unterschiedlichen Bedingungen direkt vergleichen.
+  </p>
+
+  <h2>Was wir bei jedem Bonus prüfen</h2>
+  <ul>
+    <li>Bonushöhe, Prozentsatz und Freispiele</li>
+    <li>Umsatzbedingung und worauf sie gilt: nur Bonus oder Einzahlung plus Bonus</li>
+    <li>Frist zum Umsetzen und maximaler Einsatz pro Runde</li>
+    <li>Gewinnlimits und welche Spiele wie viel zum Umsatz zählen</li>
+    <li>Zahlungsmethoden, die vom Bonus ausgeschlossen sind</li>
+    <li>Auszahlungsdauer und Auszahlungslimits laut Anbieter</li>
+  </ul>
+  <p>
+    Die Ergebnisse fassen wir in der Bonus-Ampel zusammen: Grün heißt fair, Gelb heißt genau hinschauen, Rot heißt teuer.
+    Aktuell haben wir {anzahl} Anbieter analysiert, alle nebeneinander im <a href={url('/online-casinos/vergleich/')}>Casino-Vergleich</a>.
+  </p>
+
+  <h2>Was wir nicht tun</h2>
+  <ul>
+    <li>Wir verkaufen keine Platzierungen. Die Reihenfolge ergibt sich aus dem Bonuswert.</li>
+    <li>Wir schreiben keine erfundenen Spielerfahrungen. Unsere Analysen beruhen auf den veröffentlichten Bonus- und Zahlungsbedingungen der Anbieter.</li>
+    <li>Wir verschweigen keine Schwächen. Teure Bedingungen stehen in jeder Analyse, auch beim Partner.</li>
+  </ul>
+
+  <h2>Aktualität</h2>
+  <p>
+    Casino-Boni ändern sich häufig. Jede Analyse trägt ein Stand-Datum, und wir gleichen die Angaben regelmäßig mit den
+    Bedingungen der Anbieter ab. Verbindlich sind immer die Bedingungen beim Anbieter selbst; prüfe sie vor der Einzahlung.
+  </p>
+
+  <h2>Werkzeuge für dich</h2>
+  <ul>
+    <li><a href={url('/#rechner')}>Bonusrechner</a>: Rechnet nach, ob sich ein Bonus mit deinem Betrag lohnt.</li>
+    <li><a href={url('/casino-bonus/#bonus-finder')}>Bonus-Finder</a>: Drei Fragen, passende Angebote.</li>
+    <li><a href={url('/ratgeber/')}>Ratgeber</a>: Bonusbedingungen, Verifizierung und Auszahlungslimits verständlich erklärt.</li>
+  </ul>
 
   <h2>Finanzierung</h2>
   <p>
     Wir finanzieren uns über Partnerprovisionen: Eröffnest du über einen mit „Werbung“ gekennzeichneten Link ein
     Konto, erhalten wir eine Vergütung vom Anbieter. Für dich entstehen keine Kosten. Provisionen beeinflussen weder
     Reihenfolge noch Bewertung, und die Schwächen eines Anbieters nennen wir in jeder Bonus-Analyse.
+  </p>
+
+  <h2>Verantwortung</h2>
+  <p>
+    Glücksspiel ist nur für Erwachsene ab 18 Jahren und kann süchtig machen. Ein Bonus ist kein Weg, Geld zu verdienen:
+    Auf lange Sicht gewinnt das Casino. Setze nur Geld ein, dessen Verlust du verkraften kannst. Hilfe und Werkzeuge wie
+    Limits und Selbstsperre findest du unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.
   </p>
 
 </Page>

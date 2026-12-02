@@ -7,9 +7,26 @@ import { url } from '../../lib/url';
 import { getCasinos, bonusWert, eur, startguthaben } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
-const neu = (await getCasinos())
-  .filter((c) => c.data.gegruendet !== null && c.data.gegruendet >= jahr - 2)
-  .sort((a, b) => b.data.gegruendet! - a.data.gegruendet!);
+const alle = await getCasinos();
+const istNeu = (c: (typeof alle)[number]) => c.data.gegruendet !== null && c.data.gegruendet >= jahr - 2;
+const neu = alle.filter(istNeu).sort((a, b) => b.data.gegruendet! - a.data.gegruendet!);
+const uebrige = alle.filter((c) => !istNeu(c));
+// Kennzahlen: neue Anbieter gegen den Rest des Vergleichs
+const kennzahlen = (xs: typeof alle) => {
+  const werte = xs.map((c) => bonusWert(c.data)?.wert).filter((w): w is number => w != null);
+  const umsatz = xs.filter((c) => c.data.wagerCash > 0).map((c) => c.data.wagerCash);
+  return {
+    wert: werte.length ? werte.reduce((a, b) => a + b, 0) / werte.length : null,
+    umsatz: umsatz.length ? umsatz.reduce((a, b) => a + b, 0) / umsatz.length : null,
+    fs: xs.length ? xs.reduce((a, c) => a + c.data.freeSpins, 0) / xs.length : 0,
+    krypto: xs.filter((c) => c.data.zahlungsmethoden.some((z) => /bitcoin|ethereum|litecoin|tether/i.test(z))).length,
+    n: xs.length,
+  };
+};
+const kNeu = kennzahlen(neu);
+const kAlt = kennzahlen(uebrige);
+const bester = [...neu].sort((a, b) => (bonusWert(b.data)?.wert ?? -1e9) - (bonusWert(a.data)?.wert ?? -1e9))[0];
+const zahl = (x: number | null, f: (v: number) => string) => (x == null ? '–' : f(x));
 ---
 
 <Base
@@ -23,6 +40,16 @@ const neu = (await getCasinos())
     <p class="lead">Anbieter, die seit {jahr - 2} gestartet sind, mit Bonus und nachgerechnetem Bonuswert.</p>
   </Fragment>
 
+  {neu.length >= 1 && bester && (
+    <div class="kurz card">
+      <p class="kurz-titel">Das Wichtigste in Kürze</p>
+      <ul>
+        <li><strong>Neuester Anbieter:</strong> <a href={url(`/online-casinos/${neu[0].id}/`)}>{neu[0].data.name}</a>, gegründet {neu[0].data.gegruendet}</li>
+        <li><strong>Bester Bonuswert unter den neuen:</strong> <a href={url(`/online-casinos/${bester.id}/`)}>{bester.data.name}</a> mit {bester.data.bonus}</li>
+        <li><strong>Neue Anbieter im Vergleich:</strong> {neu.length} von {alle.length}, Stand November 2026</li>
+      </ul>
+    </div>
+  )}
   {neu.length ? (
     <div class="table-scroll">
       <table>
@@ -34,7 +61,7 @@ const neu = (await getCasinos())
               <td>{c.data.gegruendet}</td>
               <td>{c.data.bonus}{startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}</td>
               <td class="num">{(() => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; })()}</td>
-              {neu.some((x) => x.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos=\"neue\" /></td>}
+              {neu.some((x) => x.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos="neue" /></td>}
             </tr>
           ))}
         </tbody>
@@ -52,6 +79,22 @@ const neu = (await getCasinos())
       Betrag ein und wieder aus, bevor du mehr Geld einsetzt. Krypto-Auszahlungen und Limits im Vergleich findest du unter
       <a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a>.
     </p>
+    <h2>Neue und etablierte Casinos im Vergleich</h2>
+    <p>Wie schneiden die {neu.length} neuen Anbieter gegen die übrigen {uebrige.length} Casinos unseres Vergleichs ab? Durchschnittswerte aus den Bonusbedingungen:</p>
+    <div class="table-scroll">
+      <table class="vgl">
+        <caption class="visually-hidden">Neue gegen etablierte Online Casinos</caption>
+        <thead><tr><th scope="col">Kennzahl</th><th scope="col" class="num">Neue Casinos</th><th scope="col" class="num">Übrige Casinos</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bonuswert im Schnitt</th><td class="num">{zahl(kNeu.wert, (v) => `${v > 0 ? '+' : ''}${eur(Math.round(v))}`)}</td><td class="num">{zahl(kAlt.wert, (v) => `${v > 0 ? '+' : ''}${eur(Math.round(v))}`)}</td></tr>
+          <tr><th scope="row">Umsatz auf Bonusgeld im Schnitt</th><td class="num">{zahl(kNeu.umsatz, (v) => `${Math.round(v)}×`)}</td><td class="num">{zahl(kAlt.umsatz, (v) => `${Math.round(v)}×`)}</td></tr>
+          <tr><th scope="row">Freispiele im Schnitt</th><td class="num">{Math.round(kNeu.fs)}</td><td class="num">{Math.round(kAlt.fs)}</td></tr>
+          <tr><th scope="row">Mit Krypto-Zahlung</th><td class="num">{kNeu.krypto} von {kNeu.n}</td><td class="num">{kAlt.krypto} von {kAlt.n}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="klein">Bei wenigen Anbietern sind Durchschnittswerte nur ein grober Anhaltspunkt. Entscheidend ist der einzelne Bonus.</p>
+
     <h2>Vorteile neuer Online Casinos</h2>
     <p>
       Junge Anbieter bringen oft moderne, schnelle Websites, große Spielauswahl von Anfang an und Kryptowährungen als
@@ -65,6 +108,23 @@ const neu = (await getCasinos())
       Auszahlung und darauf, welche Firma hinter dem Angebot steht. Wie die Verifizierung abläuft, erklärt der Ratgeber
       <a href={url('/ratgeber/verifizierung-kyc/')}>Casino-Verifizierung</a>.
     </p>
+
+    <h2>Neues Casino in fünf Minuten prüfen</h2>
+    <ol>
+      <li><strong>Impressum und Lizenz:</strong> Steht im Fußbereich eine Betreiberfirma mit Lizenznummer? Fehlt beides, lass die Finger davon.</li>
+      <li><strong>Bonusbedingungen:</strong> Umsatz, Frist, Höchsteinsatz und Gewinnlimit. Unsere <a href={url('/online-casinos/')}>Bonus-Analysen</a> fassen sie in der Bonus-Ampel zusammen.</li>
+      <li><strong>Auszahlungslimits:</strong> Wie viel darfst du pro Tag, Woche oder Monat auszahlen?</li>
+      <li><strong>Zahlungsmethoden:</strong> Ist deine Methode für den Bonus zugelassen? Siehe <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>.</li>
+      <li><strong>Kleiner Test:</strong> Erst wenig einzahlen und eine kleine Auszahlung beantragen, bevor du größere Beträge einsetzt.</li>
+    </ol>
+
+    <h2>Häufige Fragen zu neuen Online Casinos</h2>
+    <h3>Ab wann gilt ein Casino bei uns als neu?</h3>
+    <p>Wenn es in den letzten zwei Jahren gegründet wurde, also seit {jahr - 2}. Ältere Anbieter findest du im <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.</p>
+    <h3>Sind neue Online Casinos seriös?</h3>
+    <p>Das Gründungsjahr sagt wenig über die Seriosität. Wichtiger sind Lizenz, Betreiberfirma, klare Bonusbedingungen und zuverlässige Auszahlungen. Gerade bei neuen Anbietern lohnt der kleine Auszahlungstest vor größeren Einzahlungen.</p>
+    <h3>Haben neue Casinos bessere Boni?</h3>
+    <p>Oft größere, aber nicht automatisch bessere. Ein hoher Bonus mit hohem Umsatz kann weniger wert sein als ein kleiner mit fairen Bedingungen. Der Vergleich oben zeigt, wie die neuen Anbieter in unserem Vergleich abschneiden.</p>
     <Notice18 />
   </div>
 </Base>
@@ -74,4 +134,10 @@ const neu = (await getCasinos())
   .mehr {
     margin-top: var(--space-4);
   }
+  .mehr h3 { font-size: var(--step-1); margin: var(--space-3) 0 0.4rem; }
+  .klein { font-size: var(--step--1); color: var(--ink-soft); }
+  .kurz { margin-bottom: var(--space-3); border-left: 4px solid var(--brass); max-width: 46rem; }
+  .kurz-titel { font-family: var(--font-display); font-weight: 700; margin-bottom: 0.4rem; }
+  .kurz ul { margin: 0; padding-left: 1.1rem; }
+  .kurz li + li { margin-top: 0.25rem; }
 </style>

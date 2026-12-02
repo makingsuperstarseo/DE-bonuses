@@ -1,35 +1,146 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getZahlungsmethoden } from '../../lib/casinos';
+import { getZahlungsmethoden, getCasinos } from '../../lib/casinos';
+import { ZAHLUNGSINFO, TYP_NAME, type ZahlungsTyp } from '../../data/zahlungsinfo';
 const methoden = await getZahlungsmethoden();
+const casinos = await getCasinos();
+const reihenfolge: ZahlungsTyp[] = ['krypto', 'ewallet', 'karte', 'bank'];
+const gruppen = reihenfolge
+  .map((typ) => ({ typ, liste: methoden.filter((m) => ZAHLUNGSINFO[m.name]?.typ === typ) }))
+  .filter((g) => g.liste.length);
+const ohneTyp = methoden.filter((m) => !ZAHLUNGSINFO[m.name]);
+const mitKrypto = casinos.filter((c) => c.data.zahlungsmethoden.some((z) => ZAHLUNGSINFO[z]?.typ === 'krypto')).length;
+const mitAusschluss = casinos.filter((c) => c.data.ohneBonusBei).length;
+const GRUPPE_TEXT: Record<ZahlungsTyp, string> = {
+  krypto: 'Schnelle Auszahlungen laut Anbietern, dafür Kursrisiko und nicht umkehrbare Überweisungen.',
+  ewallet: 'Bankdaten bleiben beim Casino verborgen, Auszahlungen meist innerhalb eines Tages. Häufiger vom Bonus ausgeschlossen.',
+  karte: 'Bekannt und einfach für Einzahlungen; Auszahlungen dauern oft mehrere Werktage.',
+  bank: 'Einzahlung direkt aus dem Online-Banking, Auszahlung per Banküberweisung.',
+};
 ---
 
 <Base
   title="Zahlungsmethoden im Online Casino: Ein- und Auszahlung"
-  description="Welche Zahlungsmethoden die Online Casinos in unserem Vergleich anbieten: Mindesteinzahlung, Auszahlungslimits und Bonus je Methode im Überblick."
+  description="Krypto, E-Wallet, Karte oder Online-Banking: welche Zahlungsmethode im Casino am schnellsten auszahlt, was sie kostet und wann der Bonus wegfällt."
   crumbs={[{ label: 'Zahlungsmethoden', href: '/zahlungsmethoden/' }]}
   noindex={methoden.length === 0}
 >
   <Fragment slot="head">
     <h1>Zahlungsmethoden im Online Casino</h1>
-    <p class="lead">Welche Casinos du mit welcher Methode nutzen kannst und welche Auszahlungslimits gelten.</p>
+    <p class="lead">
+      Die Wahl der Zahlungsmethode entscheidet, wie schnell dein Gewinn ankommt, was du an Gebühren zahlst und ob du den
+      Bonus überhaupt bekommst. Hier siehst du, welche Methoden die {casinos.length} Casinos aus unserem Vergleich anbieten.
+    </p>
   </Fragment>
+
   {methoden.length ? (
-    <ul class="methoden">
-      {methoden.map((m) => (
-        <li>
-          <a href={url(`/zahlungsmethoden/${m.slug}/`)}><span class="name">{m.name}</span><span class="sr-only"> – Online Casinos mit {m.name}</span></a>
-          <span class="count">{m.casinos.length} {m.casinos.length === 1 ? 'Anbieter' : 'Anbieter'}</span>
-        </li>
+    <div class="gruppen">
+      {gruppen.map((g) => (
+        <section class="gruppe" aria-labelledby={`g-${g.typ}`}>
+          <h2 id={`g-${g.typ}`}>{TYP_NAME[g.typ]}</h2>
+          <p class="gruppe-text">{GRUPPE_TEXT[g.typ]}</p>
+          <ul class="methoden">
+            {g.liste.map((m) => (
+              <li>
+                <a href={url(`/zahlungsmethoden/${m.slug}/`)}><span class="name">{m.name}</span><span class="sr-only"> – Online Casinos mit {m.name}</span></a>
+                <span class="count">{m.casinos.length} Anbieter</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+      {ohneTyp.length > 0 && (
+        <section class="gruppe" aria-labelledby="g-weitere">
+          <h2 id="g-weitere">Weitere Methoden</h2>
+          <ul class="methoden">
+            {ohneTyp.map((m) => (
+              <li>
+                <a href={url(`/zahlungsmethoden/${m.slug}/`)}><span class="name">{m.name}</span></a>
+                <span class="count">{m.casinos.length} Anbieter</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   ) : (
     <p>Die Übersicht entsteht automatisch, sobald Zahlungsmethoden eingetragen sind.</p>
   )}
+
+  <div class="prose mehr">
+    <h2>Zahlungsarten im Vergleich</h2>
+    <div class="table-scroll">
+      <table>
+        <caption class="visually-hidden">Zahlungsarten im Online Casino im Vergleich</caption>
+        <thead>
+          <tr><th scope="col">Art</th><th scope="col">Einzahlung</th><th scope="col">Auszahlung</th><th scope="col">Gebühren</th><th scope="col">Bonus</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kryptowährung</th><td>nach Bestätigung, meist Minuten</td><td>laut Anbietern oft unter 2 Std.</td><td>Netzwerkgebühr, schwankt</td><td>meist zugelassen</td></tr>
+          <tr><th scope="row">E-Wallet</th><td>sofort</td><td>meist bis 24 Std.</td><td>beim Auf- und Abbuchen möglich</td><td>häufiger ausgeschlossen</td></tr>
+          <tr><th scope="row">Kreditkarte</th><td>sofort</td><td>meist 1–5 Werktage, nicht überall</td><td>Bankgebühren möglich</td><td>meist zugelassen</td></tr>
+          <tr><th scope="row">Online-Banking</th><td>sofort</td><td>nur per Überweisung, 1–5 Werktage</td><td>meist keine</td><td>meist zugelassen</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="klein">Richtwerte aus den Zahlungsbedingungen der Anbieter in unserem Vergleich, Stand November 2026. Die genauen Werte je Casino stehen auf den Seiten der einzelnen Methoden.</p>
+
+    <h2>Welche Zahlungsmethode passt zum Bonus?</h2>
+    <p>
+      {mitAusschluss} von {casinos.length} Casinos in unserem Vergleich schließen einzelne Zahlungsmethoden vom
+      Willkommensbonus aus. Betroffen sind fast immer E-Wallets wie Skrill oder Neteller. Wer mit so einer Methode zum ersten
+      Mal einzahlt, bekommt keinen Bonus, und das lässt sich nachträglich meist nicht ändern. Prüfe deshalb vor der ersten
+      Einzahlung die Bonusbedingungen; auf jeder <a href={url('/online-casinos/')}>Bonus-Analyse</a> steht, welche Methoden
+      ausgeschlossen sind.
+    </p>
+    <p>
+      {mitKrypto} der {casinos.length} Anbieter akzeptieren Kryptowährungen. Das ist praktisch für schnelle Auszahlungen,
+      bringt aber ein Kursrisiko mit: Zwischen Einzahlung und Auszahlung kann sich der Euro-Wert deiner Coins ändern.
+      Mehr dazu unter <a href={url('/krypto-casinos/')}>Krypto Casinos</a>.
+    </p>
+
+    <h2>Schnell auszahlen: darauf kommt es an</h2>
+    <ul>
+      <li><strong>Verifizierung vorher erledigen.</strong> Die erste Auszahlung hängt fast immer an der Prüfung von Ausweis und Adresse. Wer die Unterlagen gleich nach der Anmeldung hochlädt, spart Tage.</li>
+      <li><strong>Mit derselben Methode auszahlen.</strong> Casinos zahlen meist auf den Weg zurück, über den eingezahlt wurde. Wer per Sofortüberweisung einzahlt, bekommt sein Geld per Banküberweisung.</li>
+      <li><strong>Bonus erst umsetzen.</strong> Solange ein Bonus aktiv ist, ist eine Auszahlung oft gesperrt oder lässt das Bonusguthaben verfallen.</li>
+      <li><strong>Limits kennen.</strong> Tages-, Wochen- und Monatslimits bestimmen, wie schnell ein großer Gewinn ankommt. Mehr im Ratgeber <a href={url('/ratgeber/auszahlungslimits/')}>Auszahlungslimits</a>.</li>
+    </ul>
+    <p>
+      Welche Anbieter laut eigenen Angaben am schnellsten auszahlen, zeigt die Übersicht
+      <a href={url('/schnelle-auszahlung/')}>Casinos mit schneller Auszahlung</a>.
+    </p>
+
+    <h2>Sicher bezahlen im Online Casino</h2>
+    <ul>
+      <li>Zahle nur von Konten und Wallets ein, die auf deinen eigenen Namen laufen. Zahlungen von fremden Konten führen oft zur Kontosperre.</li>
+      <li>Kopiere Krypto-Adressen immer direkt aus der Kasse und prüfe das Netzwerk. Fehlüberweisungen lassen sich nicht zurückholen.</li>
+      <li>Setze dir vorher ein Einzahlungslimit. Fast alle Anbieter bieten das im Konto an; mehr unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.</li>
+    </ul>
+
+    <h2>Häufige Fragen zu Zahlungsmethoden</h2>
+    <h3>Welche Zahlungsmethode zahlt im Casino am schnellsten aus?</h3>
+    <p>Laut Angaben der Anbieter sind Kryptowährungen am schnellsten, oft unter zwei Stunden nach der Freigabe. E-Wallets folgen mit meist bis zu 24 Stunden, Karten und Überweisungen brauchen mehrere Werktage.</p>
+    <h3>Mit welcher Methode bekomme ich sicher den Bonus?</h3>
+    <p>Eine Garantie gibt es nicht, aber Krypto, Karte und Online-Banking werden selten ausgeschlossen. E-Wallets wie Skrill und Neteller sind am häufigsten vom Willkommensbonus ausgenommen.</p>
+    <h3>Kostet die Einzahlung im Casino Gebühren?</h3>
+    <p>Die Casinos in unserem Vergleich berechnen für Einzahlungen meist nichts. Gebühren entstehen eher beim Zahlungsdienst: Netzwerkgebühren bei Krypto, Auflade- und Abhebegebühren bei E-Wallets, mögliche Bankgebühren bei Karten.</p>
+    <h3>Kann ich mit einer anderen Methode auszahlen als eingezahlt?</h3>
+    <p>Meist nur, wenn die Einzahlungsmethode keine Auszahlungen unterstützt, etwa bei Sofortüberweisung oder Prepaid-Karten. Dann bietet die Kasse in der Regel eine Banküberweisung an.</p>
+  </div>
+  <Notice18 />
 </Base>
 
 <style>
+  .gruppen { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
+  .gruppe h2 { margin: 0 0 0.3rem; }
+  .gruppe-text { color: var(--ink-soft); margin: 0 0 var(--space-1); max-width: 46rem; }
+  .mehr { margin-top: var(--space-4); }
+  .mehr h3 { font-size: var(--step-1); margin: var(--space-3) 0 0.4rem; }
+  .klein { font-size: var(--step--1); color: var(--ink-soft); }
+  table { min-width: 40rem; }
   .methoden {
     list-style: none;
     padding: 0;
