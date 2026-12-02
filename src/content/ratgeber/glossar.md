@@ -3,14 +3,14 @@ title: "Casino-Glossar: Wager, Cashback, RTP & Co. erklärt"
 description: "Die wichtigsten Begriffe aus Online Casinos kurz erklärt: von Auszahlungslimit über Cashback und Freispiele bis Wager und Volatilität."
 h1: "Casino-Glossar: Die wichtigsten Begriffe von A bis Z"
 order: 5
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 Bonusbedingungen und Casino-Seiten stecken voller Fachbegriffe. Hier findest du die wichtigsten kurz erklärt, mit Links zu den ausführlichen Ratgebern.
 
 ## Auszahlungslimit
 
-Der Höchstbetrag, den ein Casino pro Tag, Woche oder Monat auszahlt. Gewinnst du mehr, wird der Rest in Raten überwiesen. Das Limit steht in jeder unserer [Bonus-Analysen](../../online-casinos/) in der Übersicht.
+Der Höchstbetrag, den ein Casino pro Tag, Woche oder Monat auszahlt. Gewinnst du mehr, wird der Rest in Raten überwiesen. Das Limit steht in jeder unserer [Bonus-Analysen](../../online-casinos/) in der Übersicht. Mehr im Ratgeber [Auszahlungslimits](../auszahlungslimits/).
 
 ## Bonus Code
 
@@ -43,6 +43,10 @@ Obergrenze für Gewinne aus einem Bonus oder aus Freispielen. Was darüber liegt
 ## Hausvorteil
 
 Der Anteil jedes Einsatzes, den das Casino langfristig im Schnitt behält. Bei einem RTP von 96 % beträgt der Hausvorteil 4 %.
+
+## Highroller-Bonus
+
+Bonus für hohe Einzahlungen, meist mit höherem Maximalbetrag. Umsatz und Höchsteinsatz gelten wie bei anderen Boni.
 
 ## KYC (Verifizierung)
 

@@ -84,4 +84,4 @@ Bei den meisten Anbietern kannst du einen aktiven Bonus im Konto stornieren. Dab
 3. Erwarteten Verlust schätzen: Umsatz mal Hausvorteil (bei 96 % RTP also 4 %).
 4. Vergleichen: Ist der Bonus mehr wert als der erwartete Verlust?
 
-Den Rechenweg nimmt dir der [Bonusrechner](../../) ab. Alle Boni nach diesem Wert sortiert findest du im [Casino Bonus Vergleich](../../casino-bonus/).
+Den Rechenweg nimmt dir der [Bonusrechner](../../) ab. Wie du beim Umsetzen vorgehst und welcher Einsatz was bewirkt, erklärt der Ratgeber [Casino Bonus umsetzen](../bonus-umsetzen/). Alle Boni nach diesem Wert sortiert findest du im [Casino Bonus Vergleich](../../casino-bonus/).

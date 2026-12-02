@@ -1,0 +1,40 @@
+---
+import FeatureHub from '../../components/FeatureHub.astro';
+import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+
+const jahr = new Date().getFullYear();
+const casinos = (await getCasinos()).filter((c) => c.data.bestandskunden !== null || c.data.cashback !== null);
+---
+
+<FeatureHub
+  title={`Casino Bonus für Bestandskunden ${jahr}: Reload & Cashback`}
+  description="Casino-Angebote nach dem Willkommensbonus im Vergleich: Reload-Boni, Cashback, Wochenend-Boni und VIP-Programme, mit Bonuswert und Tipps."
+  h1="Bonus für Bestandskunden"
+  lead="Nach dem Willkommensbonus geht es weiter: Diese Casinos bieten regelmäßige Reload-Boni, Cashback oder Wochenend-Angebote."
+  path="/bonus-bestandskunden/"
+  label="Bonus für Bestandskunden"
+  casinos={casinos}
+  extraCol={{ head: 'Angebote für Bestandskunden', value: (c) => [c.data.bestandskunden, c.data.cashback && `Cashback: ${c.data.cashback}`].filter(Boolean).join('; ') }}
+>
+  <h2>Welche Angebote es gibt</h2>
+  <ul>
+    <li><strong>Reload-Bonus:</strong> ein Bonus auf eine weitere Einzahlung, oft an festen Wochentagen. Meist kleiner als der Willkommensbonus und mit ähnlichem Umsatz.</li>
+    <li><strong>Cashback:</strong> ein Teil der Verluste kommt zurück. Als Echtgeld sofort auszahlbar, als Bonusgeld mit Umsatz. Mehr unter <a href={url('/cashback-casino/')}>Cashback Casino</a>.</li>
+    <li><strong>Freispiele:</strong> wöchentliche Freispiele, oft an einen bestimmten Slot gebunden.</li>
+    <li><strong>VIP-Programm:</strong> Punkte für Einsätze, höhere Stufen bringen mehr Cashback und höhere Auszahlungslimits.</li>
+  </ul>
+  <h2>Gelten dieselben Regeln wie beim Willkommensbonus?</h2>
+  <p>
+    Fast immer: Umsatzbedingung, Höchsteinsatz und Frist gelten auch für Reload-Boni. Rechne deshalb jeden Bonus einzeln
+    nach. Ein Reload-Bonus mit 40× Umsatz kostet im Schnitt genauso viel wie ein Willkommensbonus mit 40×. Wie das
+    funktioniert, zeigt der <a href={url('/#rechner')}>Bonusrechner</a>; Tipps zum Umsetzen stehen im Ratgeber
+    <a href={url('/ratgeber/bonus-umsetzen/')}>Casino Bonus umsetzen</a>.
+  </p>
+  <h2>Treue nicht mit Geld verwechseln</h2>
+  <p>
+    VIP-Stufen und Treuepunkte belohnen vor allem hohe Einsätze. Spiel nicht mehr, um eine Stufe zu erreichen: Die
+    Prämien sind fast immer kleiner als der Hausvorteil auf die zusätzlichen Einsätze. Setz dir feste Limits; Hilfe
+    findest du unter <a href={url('/spielerschutz/')}>Spielerschutz</a>.
+  </p>
+</FeatureHub>
