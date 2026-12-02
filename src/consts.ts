@@ -11,22 +11,6 @@ export const SITE = {
 // Durchschnittlicher Hausvorteil, mit dem der Rechner den erwarteten Verlust schätzt (RTP 96 %).
 export const DEFAULT_RTP = 96;
 
-// ИМПРЕССУМ — обязателен для немецкоязычного сайта. Впиши РЕАЛЬНЫЕ данные (не образцы вроде Max Mustermann).
-// Пока обязательные поля пустые, включить индексацию нельзя: сборка остановится с ошибкой.
-export const IMPRESSUM = {
-  name: '', // имя и фамилия или название компании
-  strasse: '', // улица и номер дома
-  ort: '', // индекс и город
-  land: '', // страна, например 'Deutschland' или 'Polen'
-  email: '', // e-mail для связи (обязательно)
-  telefon: '', // по желанию
-  registereintrag: '', // для компании: например 'Amtsgericht Berlin, HRB 12345' (иначе пусто)
-  ustId: '', // USt-IdNr., если есть (иначе пусто)
-};
-export const impressumVollstaendig = () =>
-  [IMPRESSUM.name, IMPRESSUM.strasse, IMPRESSUM.ort, IMPRESSUM.land, IMPRESSUM.email].every((x) => x.trim() !== '') &&
-  !/mustermann|musterstra/i.test(Object.values(IMPRESSUM).join(' '));
-
 // Глобальный выключатель индексации. false = на всех страницах noindex (сайт в разработке).
 // Когда сайт готов к запуску, поставь true.
 export const INDEXING_ENABLED = false;

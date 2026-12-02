@@ -2,17 +2,14 @@
 
 Сайт технически готов к индексации. Проверено на пробной сборке с включённой индексацией (2 декабря 2026):
 Lighthouse SEO 100, доступность 100, скорость 97–100; 51 страница в sitemap, canonical и разметка без ошибок,
-на страницах нет русского текста, страницы `/go/`, Impressum и Datenschutz закрыты от индексации.
+на страницах нет русского текста, страницы `/go/` и Datenschutz закрыты от индексации.
 
 ## Обязательно перед открытием
 
-1. **Импрессум** — файл `src/consts.ts`, блок `IMPRESSUM`.
-   Впиши реальные: `name`, `strasse`, `ort`, `land`, `email` (телефон, регистр и USt-ID — по желанию).
-   Без этих полей включить индексацию нельзя: сборка остановится с ошибкой «Impressum unvollständig».
-2. **Партнёрские ссылки** — в файлах `src/content/casinos/<бренд>.md` строка
+1. **Партнёрские ссылки** — в файлах `src/content/casinos/<бренд>.md` строка
    `partnerUrl: "https://..."` (в кавычках, целиком). Логотипы — в `public/logos/<бренд>.png|svg`.
-3. **Включить индексацию** — в `src/consts.ts`: `export const INDEXING_ENABLED = true;`
-4. **Search Console** — после публикации: Sitemaps → добавить `sitemap-index.xml`.
+2. **Включить индексацию** — в `src/consts.ts`: `export const INDEXING_ENABLED = true;`
+3. **Search Console** — после публикации: Sitemaps → добавить `sitemap-index.xml`.
 
 ## Желательно (до или сразу после)
 
@@ -21,4 +18,6 @@ Lighthouse SEO 100, доступность 100, скорость 97–100; 51 с
   В `astro.config.mjs`: `site: 'https://твой-домен.de'`, `BASE = ''`. Datenschutz — поправить раздел о хостинге.
 - **Номера лицензий и операторы** — поля `license` и `betreiber` в файлах брендов: сильный сигнал доверия.
 - **Bing Webmaster Tools** — импорт из Search Console за пару минут.
-- Показать Impressum и Datenschutz юристу.
+- **Импрессум удалён по решению владельца.** В Германии он обязателен (§ 5 DDG), без него возможны Abmahnungen.
+  Чтобы вернуть: восстановить `src/pages/impressum.astro` из истории git и вписать реальные данные; ссылку в подвал — в `src/layouts/Base.astro`.
+- Показать Datenschutz юристу.
