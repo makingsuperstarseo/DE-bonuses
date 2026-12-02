@@ -4,15 +4,30 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, sgZeile } from '../../lib/casinos';
 import { ampelSumme } from '../../lib/ampel';
 import TableCta from '../../components/TableCta.astro';
 
 const casinos = await getCasinos();
+// Sieger je Kategorie für den Kurzüberblick
+const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
+const besteBei = (f: (c: (typeof casinos)[number]) => number, richtung: 1 | -1) => {
+  const werte = casinos.map(f);
+  const ziel = richtung === 1 ? Math.max(...werte) : Math.min(...werte);
+  return { wert: ziel, namen: casinos.filter((c, i) => werte[i] === ziel) };
+};
+const sieger = [
+  { titel: 'Bester Bonuswert', ...besteBei((c) => bonusWert(c.data)?.wert ?? -1e9, 1), text: (w: number) => `${w > 0 ? '+' : ''}${eur(Math.round(w))}` },
+  { titel: 'Niedrigster Umsatz', ...besteBei((c) => c.data.wagerCash, -1), text: (w: number) => (w === 0 ? 'ohne Umsatz' : `${w}×`) },
+  { titel: 'Niedrigste Mindesteinzahlung', ...besteBei((c) => c.data.minDeposit, -1), text: (w: number) => eur(w) },
+  { titel: 'Meiste Freispiele', ...besteBei((c) => c.data.freeSpins, 1), text: (w: number) => `${w} Freispiele` },
+  { titel: 'Höchste Umsatz-Chance', ...besteBei((c) => { const w = bonusWert(c.data); return w && w.umsatz > 0 ? w.chance : -1; }, 1), text: (w: number) => `${Math.round(w * 100)} % geschafft` },
+];
 const jaNein = (v: boolean | null) => (v === null ? '–' : v ? 'ja' : 'nein');
 const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] = [
   { label: 'Willkommensbonus', value: (c) => c.data.bonus },
-  { label: 'Bonuswert (100 € Einz.)', value: (c) => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; } },
+  { label: 'Startguthaben', value: (c) => sgZeile(c.data) ?? (c.data.paket ? 'Paket, erste Stufe ohne Angabe' : '–') },
+  { label: 'Bonuswert (100 € Einz.)', value: (c) => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}${c.data.paket && !c.data.ersteEinzahlung ? ' (Näherung)' : ''}` : '–'; } },
   { label: 'Umsatz geschafft', value: (c) => { const w = bonusWert(c.data); return w ? (w.umsatz > 0 ? `${Math.round(w.chance * 100)} %` : 'kein Umsatz') : '–'; } },
   { label: 'Bonus-Ampel', value: (c) => { const a = ampelSumme(c.data); return `${a.gut}× gut, ${a.mittel}× mittel, ${a.schlecht}× ungünstig`; } },
   { label: 'Umsatz', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}× ${c.data.wagerBase === 'deposit_bonus' ? 'Einz. + Bonus' : 'Bonus'}`) },
@@ -47,6 +62,20 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
     <p class="lead">Wähle bis zu drei Anbieter. Die Tabelle zeigt sie direkt nebeneinander.</p>
   </Fragment>
 
+  <section class="sieger" aria-labelledby="sieger-titel">
+    <h2 id="sieger-titel">Die Besten je Kategorie</h2>
+    <ul>
+      {sieger.map((x) => (
+        <li class="card">
+          <span class="s-titel">{x.titel}</span>
+          <strong>{x.namen.map((c, i) => <>{i > 0 && (i === x.namen.length - 1 ? ' und ' : ', ')}<a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></>)}</strong>
+          <span class="s-wert">{x.text(x.wert)}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <h2 class="tabelle-titel">Bis zu drei Anbieter nebeneinander</h2>
   <fieldset class="auswahl" data-auswahl hidden>
     <legend>Anbieter auswählen (max. 3)</legend>
     {casinos.map((c, i) => (
@@ -108,6 +137,12 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
 </script>
 
 <style>
+  .sieger ul { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+  .sieger li { display: grid; gap: 0.2rem; border-left: 4px solid var(--brass); }
+  .sieger h2 { margin-top: 0; }
+  .s-titel { font-size: var(--step--1); color: var(--ink-soft); }
+  .s-wert { font-size: var(--step--1); color: var(--felt); font-weight: 700; }
+  .tabelle-titel { margin-top: 0; }
   .auswahl {
     display: flex;
     flex-wrap: wrap;
