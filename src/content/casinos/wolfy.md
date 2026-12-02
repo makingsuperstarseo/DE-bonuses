@@ -72,7 +72,7 @@ auszahlungstest: null
 #   videoUrl: "https://www.youtube.com/watch?v=..."   # необязательно: запись теста
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
-partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
+partnerUrl: "https://linkometryx.com/wolfy-de?source=41737"
 
 summary: "Wolfy Casino Bonus im Check: 100 % bis 200 € ohne Umsatzbedingungen. Ohne Umsatz bleibt der Bonus voll erhalten: der beste Bonuswert in unserem Vergleich."
 pros:

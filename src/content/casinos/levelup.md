@@ -75,7 +75,7 @@ auszahlungstest: null
 #   videoUrl: "https://www.youtube.com/watch?v=..."   # необязательно: запись теста
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
-partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
+partnerUrl: "https://linkometryx.com/levelup-de?source=41737"
 
 summary: "LevelUP Casino Bonus im Check: 350 % bis 8.000 € plus 350 Freispiele bei 35× Umsatz."
 pros:

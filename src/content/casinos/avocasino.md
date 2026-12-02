@@ -70,7 +70,7 @@ auszahlungstest: null
 #   videoUrl: "https://www.youtube.com/watch?v=..."   # необязательно: запись теста
 #   notiz: "Verifizierung vorher nötig, dauerte 1 Tag."
 
-partnerUrl: null          # твоя партнёрская ссылка, например "https://..."
+partnerUrl: "https://linkometryx.com/avocasino-de?source=41737"
 
 summary: "Avocasino Bonus im Check: 400 % bis 4.000 € plus 200 Freispiele bei 30× Umsatz."
 pros:
