@@ -11,6 +11,7 @@ import { getZahlungsmethoden, methodenSlug } from '../../lib/casinos';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
 import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor, staerken, startguthaben } from '../../lib/casinos';
 import Startguthaben from '../../components/Startguthaben.astro';
+import BonusAmpel from '../../components/BonusAmpel.astro';
 import TableCta from '../../components/TableCta.astro';
 
 export async function getStaticPaths() {
@@ -65,6 +66,7 @@ const description = wert
 // Inhaltsverzeichnis aus den H2 des Testtexts + feste Abschnitte
 const toc = [
   { slug: 'ueberblick', text: 'Auf einen Blick' },
+  { slug: 'bonus-ampel', text: 'Bonus-Ampel' },
   ...(c.zahlungsdetails.length ? [{ slug: 'zahlungen', text: 'Ein- und Auszahlung je Methode' }] : []),
   { slug: 'bonusrechner', text: 'Bonus nachrechnen' },
   ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
@@ -282,6 +284,8 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
         <ul>{c.cons.map((p) => <li>{p}</li>)}</ul>
       </section>
     </div>
+
+    <BonusAmpel c={c} />
 
     <section class="schritte card" aria-labelledby="so-holst-du">
       <h2 id="so-holst-du">So holst du dir den {c.name} Bonus</h2>

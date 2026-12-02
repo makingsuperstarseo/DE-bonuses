@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import TopCasinos from '../components/TopCasinos.astro';
 import { url } from '../lib/url';
 ---
 
@@ -10,11 +11,24 @@ import { url } from '../lib/url';
 >
   <Fragment slot="head">
     <h1>Diese Seite gibt es nicht</h1>
-    <p class="lead">Vielleicht hat sich die Adresse geändert. Hier geht es weiter:</p>
+    <p class="lead">Vielleicht hat sich die Adresse geändert. Hier findest du weiter:</p>
   </Fragment>
-  <ul>
-    <li><a href={url('/')}>Startseite mit Umsatzrechner</a></li>
-    <li><a href={url('/online-casinos/')}>Online Casinos im Vergleich</a></li>
-    <li><a href={url('/ratgeber/')}>Ratgeber</a></li>
+  <ul class="wege">
+    <li><a href={url('/online-casinos/')}><strong>Online Casinos</strong><span>Alle Anbieter nach Bonuswert</span></a></li>
+    <li><a href={url('/casino-bonus/')}><strong>Casino Bonus Vergleich</strong><span>Boni mit Bonus-Finder</span></a></li>
+    <li><a href={url('/#rechner')}><strong>Bonusrechner</strong><span>Eigene Beträge nachrechnen</span></a></li>
+    <li><a href={url('/ratgeber/')}><strong>Ratgeber</strong><span>Bonusbedingungen, Umsatz, Auszahlung</span></a></li>
   </ul>
+  <div class="top"><TopCasinos pos="404" /></div>
 </Base>
+
+<style>
+  .wege { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .wege a {
+    display: grid; gap: 0.2rem; height: 100%; padding: var(--space-2); background: var(--surface); border-radius: var(--radius-l);
+    box-shadow: var(--shadow-1); border-left: 4px solid var(--felt); color: var(--ink); text-decoration: none;
+  }
+  .wege a:hover strong { color: var(--felt); text-decoration: underline; }
+  .wege span { font-size: var(--step--1); color: var(--ink-soft); }
+  .top { margin-top: var(--space-4); }
+</style>

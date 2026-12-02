@@ -91,6 +91,27 @@ const top = rangliste[0];
     <CasinoTable />
   </section>
 
+  <section class="warum" aria-labelledby="warum-titel">
+    <h2 id="warum-titel">Warum Bonuslupe?</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>
+        <strong>Nachgerechnet statt abgeschrieben</strong>
+        <span>Jeder Bonus wird tausendfach durchgespielt. Du siehst, was bei 100 € Einzahlung im Schnitt übrig bleibt.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <strong>Offene Rangliste</strong>
+        <span>Die Reihenfolge ergibt sich nur aus dem Bonuswert. Kein Anbieter kann sich einen Platz kaufen.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <strong>Kleingedrucktes sichtbar</strong>
+        <span>Umsatz, Frist, Höchsteinsatz und Ausschlüsse stehen bei jedem Anbieter, mit Stand-Datum und Quelle.</span>
+      </li>
+    </ul>
+  </section>
+
   <BonusFinder />
 
   <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
@@ -173,6 +194,19 @@ const top = rangliste[0];
 </Base>
 
 <style>
+  .warum ul {
+    list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .warum li {
+    display: grid; gap: 0.35rem; align-content: start; background: var(--surface);
+    border-radius: var(--radius-l); box-shadow: var(--shadow-1); padding: var(--space-2) var(--space-3);
+  }
+  .warum svg {
+    width: 2.4rem; height: 2.4rem; padding: 0.45rem; border-radius: var(--radius-s); background: var(--felt-soft);
+    fill: none; stroke: var(--felt); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .warum span { color: var(--ink-soft); font-size: var(--step--1); }
   .hero-cta {
     display: flex;
     flex-wrap: wrap;
