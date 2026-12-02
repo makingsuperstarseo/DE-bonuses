@@ -15,6 +15,7 @@
   --chip: #b8312f;
   --chip-soft: #fbe9e7;
   --brass: #9a7426;
+  --brass-ink: #6f5118; /* Messing für Text und Abzeichen mit weißer Schrift, ausreichender Kontrast */
   --focus: #1d6fd1;
   --band: #0a3128;
   --band-ink-soft: #c3d9cf;
@@ -360,4 +361,12 @@ h1 {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Tabellen im Fließtext (Markdown): auf dem Handy seitlich scrollbar statt die Seite zu verbreitern */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }

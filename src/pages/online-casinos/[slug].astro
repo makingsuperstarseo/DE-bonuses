@@ -224,9 +224,10 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     <h2 id="ueberblick">{c.name} auf einen Blick</h2>
     <div class="table-scroll facts">
       <table>
+        <caption class="visually-hidden">{c.name} Bonus: alle Eckdaten</caption>
         {factGroups.map((g) => (
           <tbody>
-            <tr class="group"><th colspan="2" scope="colgroup">{g.title}</th></tr>
+            <tr class="group"><th scope="rowgroup">{g.title}</th><td aria-hidden="true"></td></tr>
             {g.rows.map((r) => (
               <tr>
                 <th scope="row">{r.label}</th>
@@ -554,7 +555,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--step--1);
-    color: var(--brass);
+    color: var(--brass-ink);
     border: 2px solid currentColor;
     border-radius: 999px;
     padding: 0.05rem 0.6rem;
@@ -702,6 +703,9 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     width: 42%;
     color: var(--ink-soft);
     font-weight: 400;
+  }
+  .facts .group td {
+    background: var(--felt-soft);
   }
   .facts .group th {
     font-family: var(--font-display);

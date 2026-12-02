@@ -106,6 +106,10 @@ const articleSchema = {
   .article-layout {
     display: grid;
     gap: var(--space-3);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .article-layout > * {
+    min-width: 0;
   }
   @media (min-width: 64rem) {
     .article-layout.has-toc {
