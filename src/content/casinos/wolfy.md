@@ -89,7 +89,7 @@ faq:
   - frage: "Ist Wolfy seriös?"
     antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Wolfy nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
   - frage: "Wie lange dauert die Auszahlung bei Wolfy?"
-    antwort: "Als Richtwert nennt der Anbieter: Krypto und E-Wallets bis 24 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
+    antwort: "Als Richtwert nennt der Anbieter: Krypto und E-Wallets bis 24 Std. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Wolfy Bonus wert?"
     antwort: "Der Bonus bringt bis 200 € ohne Umsatzbedingungen. Rechnerisch ist er damit die vollen 200 € wert; die Auszahlung aus dem Bonus ist allerdings begrenzt."
   - frage: "Muss ich den Wolfy Bonus umsetzen?"
@@ -131,7 +131,7 @@ Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber 
 
 ## Ein- und Auszahlung bei Wolfy
 
-Laut Anbieter kannst du bei Wolfy unter anderem mit Bitcoin, Ethereum und Litecoin zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto und E-Wallets bis 24 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
+Laut Anbieter kannst du bei Wolfy unter anderem mit Bitcoin, Ethereum und Litecoin zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto und E-Wallets bis 24 Std. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
 ## Weitere Boni ohne Umsatz
 

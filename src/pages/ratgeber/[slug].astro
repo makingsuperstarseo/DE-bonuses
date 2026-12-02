@@ -1,6 +1,8 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ArticleView from '../../components/ArticleView.astro';
+import RatgeberDaten from '../../components/RatgeberDaten.astro';
+import { RATGEBER_DATEN } from '../../data/ratgeberDaten';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
@@ -22,4 +24,11 @@ interface Props {
 const { entry, related } = Astro.props;
 ---
 
-<ArticleView entry={entry} section={{ label: 'Ratgeber', href: '/ratgeber/' }} related={related} />
+<ArticleView
+  entry={entry}
+  section={{ label: 'Ratgeber', href: '/ratgeber/' }}
+  related={related}
+  extraToc={RATGEBER_DATEN[entry.id] ? [RATGEBER_DATEN[entry.id]] : []}
+>
+  <RatgeberDaten thema={entry.id} />
+</ArticleView>

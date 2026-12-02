@@ -138,7 +138,7 @@ Laut Anbieter kannst du bei 55Bet unter anderem mit Sofortüberweisung, Visa, Re
 
 ## Lizenz und Betreiber
 
-Betrieben wird 55Bet Casino von Novatech Solutions N.V.. 55Bet hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
+Betrieben wird 55Bet Casino von Novatech Solutions N.V. 55Bet hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
 ## Für wen sich der 55Bet Bonus eignet
 

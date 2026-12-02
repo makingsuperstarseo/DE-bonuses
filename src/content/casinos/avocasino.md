@@ -138,7 +138,7 @@ Bei Avocasino sammelst du laut Anbieter für Einsätze und Einzahlungen Münzen,
 
 ## Lizenz und Betreiber
 
-Betrieben wird Avocasino von Fintech Szofver N.V.. Avocasino hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
+Betrieben wird Avocasino von Fintech Szofver N.V. Avocasino hat keine Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.
 
 ## Für wen sich der Avocasino Bonus eignet
 

@@ -86,7 +86,7 @@ faq:
   - frage: "Ist Fortuneplay seriös?"
     antwort: "Den Betreiber und die Lizenznummer nennt die Website im Footer; unsere Quellen sind dazu nicht einheitlich. Eine Erlaubnis der deutschen Glücksspielbehörde GGL hat Fortuneplay nicht. Prüfe vor einer Einzahlung Lizenz, Bonusbedingungen und Auszahlungslimits."
   - frage: "Wie lange dauert die Auszahlung bei Fortuneplay?"
-    antwort: "Als Richtwert nennt der Anbieter: Krypto rund 1 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
+    antwort: "Als Richtwert nennt der Anbieter: Krypto rund 1 Std. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos."
   - frage: "Was ist der Fortuneplay Bonus wert?"
     antwort: "Für den vollen Bonus von 5.000 € musst du 199.980 € umsetzen. Bei 96 % Auszahlungsquote gehen dabei im Schnitt 7.999 € verloren, der Bonus ist rechnerisch also −3.000 € wert."
   - frage: "Wie oft muss ich den Fortuneplay Bonus umsetzen?"
@@ -131,7 +131,7 @@ Was Höchsteinsatz, Fristen und Spielgewichtung bedeuten, erklärt der Ratgeber 
 
 ## Ein- und Auszahlung bei Fortuneplay
 
-Laut Anbieter kannst du bei Fortuneplay unter anderem mit Bitcoin, Ethereum, Litecoin, Dogecoin, Bitcoin Cash, Binance Pay, MuchBetter, Jeton und MiFinity zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto rund 1 Std.. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
+Laut Anbieter kannst du bei Fortuneplay unter anderem mit Bitcoin, Ethereum, Litecoin, Dogecoin, Bitcoin Cash, Binance Pay, MuchBetter, Jeton und MiFinity zahlen. Als Richtwert für die Auszahlungsdauer nennt der Anbieter: Krypto rund 1 Std. Die erste Auszahlung kommt meist erst nach der Verifizierung deines Kontos; wie das abläuft, steht im Ratgeber [Casino-Verifizierung](../../ratgeber/verifizierung-kyc/).
 
 ## Reload-Boni und Sportwetten
 

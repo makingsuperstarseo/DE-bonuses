@@ -13,10 +13,13 @@ interface Props {
   entry: CollectionEntry<'ratgeber'> | CollectionEntry<'spiele'>;
   section: { label: string; href: string };
   related: { title: string; href: string }[];
+  casinoBox?: boolean;
+  // Zusätzliche Überschriften aus dem Slot fürs Inhaltsverzeichnis
+  extraToc?: { slug: string; text: string }[];
 }
-const { entry, section, related, casinoBox = true } = Astro.props;
+const { entry, section, related, casinoBox = true, extraToc = [] } = Astro.props;
 const { Content, headings } = await render(entry);
-const tocItems = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+const tocItems = [...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })), ...extraToc];
 // Lesezeit: ca. 200 Wörter pro Minute
 const woerter = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
 const lesezeit = Math.max(1, Math.round(woerter / 200));

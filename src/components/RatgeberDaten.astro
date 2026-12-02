@@ -1,0 +1,159 @@
+---
+// Datenblock unter einem Ratgeber-Artikel: verbindet die Erklärung mit den Zahlen aus unserem Vergleich.
+import { getCasinos, bonusWert, eur, prozent } from '../lib/casinos';
+import { ampelSumme } from '../lib/ampel';
+import { url } from '../lib/url';
+import { RATGEBER_DATEN } from '../data/ratgeberDaten';
+
+interface Props { thema: string }
+const { thema } = Astro.props;
+const info = RATGEBER_DATEN[thema];
+const casinos = await getCasinos();
+const KRYPTO = /bitcoin|ethereum|litecoin|tether|dogecoin|tron/i;
+const wertText = (c: (typeof casinos)[number]) => {
+  const w = bonusWert(c.data);
+  return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–';
+};
+const link = (c: (typeof casinos)[number]) => url(`/online-casinos/${c.id}/`);
+const basisText = (c: (typeof casinos)[number]) => (c.data.wagerCash === 0 ? 'kein Umsatz' : `${c.data.wagerCash}× ${c.data.wagerBase === 'bonus' ? 'Bonus' : 'Einz. + Bonus'}`);
+
+const mitLimit = casinos.filter((c) => c.data.maxAuszahlung);
+const ohneLimit = casinos.filter((c) => !c.data.maxAuszahlung);
+const nachUmsatz = [...casinos].sort((a, b) => a.data.wagerCash - b.data.wagerCash || (bonusWert(b.data)?.wert ?? 0) - (bonusWert(a.data)?.wert ?? 0)).slice(0, 5);
+const krypto = casinos.filter((c) => c.data.zahlungsmethoden.some((z) => KRYPTO.test(z)));
+const aufEinzahlung = casinos.filter((c) => c.data.wagerBase === 'deposit_bonus').length;
+const mitFrist = casinos.filter((c) => c.data.frist).length;
+---
+
+{info && (
+  <section class="rg-daten" aria-labelledby={info.slug}>
+    <h2 id={info.slug}>{info.text}</h2>
+
+    {thema === 'bonusbedingungen' && (
+      <>
+        <p>
+          So sehen die wichtigsten Bedingungen bei den {casinos.length} Anbietern in unserem Vergleich aus.
+          {aufEinzahlung > 0 ? ` ${aufEinzahlung} davon verlangen Umsatz auf Einzahlung plus Bonus.` : ' Alle verlangen Umsatz nur auf das Bonusgeld.'}
+          {mitFrist < casinos.length && ` Bei ${casinos.length - mitFrist} Anbietern haben wir keine Frist in den Bedingungen gefunden.`}
+        </p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">Bonusbedingungen der Anbieter im Vergleich</caption>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col">Umsatz</th><th scope="col">Frist</th><th scope="col">Höchsteinsatz</th><th scope="col">Bonus-Ampel</th></tr></thead>
+            <tbody>
+              {casinos.map((c) => {
+                const a = ampelSumme(c.data);
+                return (
+                  <tr>
+                    <th scope="row"><a href={link(c)}>{c.data.name}</a></th>
+                    <td>{basisText(c)}</td>
+                    <td>{c.data.frist ?? 'keine Angabe'}</td>
+                    <td>{c.data.maxEinsatz ?? 'keine Angabe'}</td>
+                    <td class="ampel">{[a.gut && <span class="g">{a.gut} grün</span>, a.mittel && <span class="y">{a.mittel} gelb</span>, a.schlecht && <span class="r">{a.schlecht} rot</span>].filter(Boolean).map((x, i) => <>{i > 0 && ', '}{x}</>)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+
+    {thema === 'bonus-umsetzen' && (
+      <>
+        <p>
+          Wie viel du bei 100 € Einzahlung umsetzen musst und wie oft das in unserer Simulation gelingt (1 € pro Dreh, Slot mit
+          96 % RTP). Je höher der Umsatz in Euro, desto seltener bleibt am Ende etwas übrig.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">Umsatz in Euro bei 100 € Einzahlung</caption>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col" class="num">Bonus</th><th scope="col" class="num">Umsatz in Euro</th><th scope="col" class="num">Umsatz geschafft</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+            <tbody>
+              {casinos.filter((c) => bonusWert(c.data)).map((c) => {
+                const w = bonusWert(c.data)!;
+                return (
+                  <tr>
+                    <th scope="row"><a href={link(c)}>{c.data.name}</a></th>
+                    <td class="num">{eur(w.bonus)}</td>
+                    <td class="num">{w.umsatz ? eur(w.umsatz) : 'kein Umsatz'}</td>
+                    <td class="num">{prozent(w.chance)}</td>
+                    <td class="num">{wertText(c)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="klein">Bei Anbietern mit höherer Mindesteinzahlung rechnen wir mit dieser. Methode: <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.</p>
+      </>
+    )}
+
+    {thema === 'auszahlungslimits' && (
+      <>
+        <p>Diese Limits nennen die Anbieter in unserem Vergleich in ihren Bedingungen (Stand November 2026):</p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">Auszahlungslimits der Anbieter</caption>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col">Auszahlungslimit</th><th scope="col">Auszahlungsdauer laut Anbieter</th></tr></thead>
+            <tbody>
+              {mitLimit.map((c) => (
+                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.maxAuszahlung}</td><td>{c.data.auszahlungsdauer || '–'}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {ohneLimit.length > 0 && (
+          <p>
+            Bei {ohneLimit.map((c, i) => <>{i > 0 && (i === ohneLimit.length - 1 ? ' und ' : ', ')}<a href={link(c)}>{c.data.name}</a></>)} haben
+            wir kein festes Limit gefunden. Das heißt nicht, dass es keines gibt: Frag vor einer großen Einzahlung beim Kundendienst nach.
+          </p>
+        )}
+      </>
+    )}
+
+    {thema === 'bonus-ohne-umsatzbedingungen' && (
+      <>
+        <p>Die fünf Boni mit dem niedrigsten Umsatz in unserem Vergleich, mit nachgerechnetem Bonuswert bei 100 € Einzahlung:</p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">Boni mit dem niedrigsten Umsatz</caption>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col">Bonus</th><th scope="col">Umsatz</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+            <tbody>
+              {nachUmsatz.map((c) => (
+                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.bonus}</td><td>{basisText(c)}</td><td class="num">{wertText(c)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+
+    {thema === 'krypto-casino' && (
+      <>
+        <p>{krypto.length} der {casinos.length} Anbieter in unserem Vergleich akzeptieren Kryptowährungen:</p>
+        <div class="table-scroll">
+          <table>
+            <caption class="visually-hidden">Krypto-Casinos im Vergleich</caption>
+            <thead><tr><th scope="col">Anbieter</th><th scope="col">Kryptowährungen</th><th scope="col">Auszahlungsdauer laut Anbieter</th><th scope="col" class="num">Bonuswert</th></tr></thead>
+            <tbody>
+              {krypto.map((c) => (
+                <tr><th scope="row"><a href={link(c)}>{c.data.name}</a></th><td>{c.data.zahlungsmethoden.filter((z) => KRYPTO.test(z)).join(', ')}</td><td>{c.data.auszahlungsdauer || '–'}</td><td class="num">{wertText(c)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Mehr zu Bonus und Limits je Coin unter <a href={url('/krypto-casinos/')}>Krypto Casinos</a> und <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>.</p>
+      </>
+    )}
+  </section>
+)}
+
+<style>
+  .rg-daten { margin-top: var(--space-4); }
+  .ampel { white-space: nowrap; font-size: var(--step--1); }
+  .ampel .g { color: var(--felt); font-weight: 700; }
+  .ampel .y { color: var(--brass-ink); font-weight: 700; }
+  .ampel .r { color: var(--chip); font-weight: 700; }
+  .klein { font-size: var(--step--1); color: var(--ink-soft); }
+</style>
