@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import WagerCalculator from '../components/WagerCalculator.astro';
 import CasinoTable from '../components/CasinoTable.astro';
 import TopCasinos from '../components/TopCasinos.astro';
+import BonusFinder from '../components/BonusFinder.astro';
 import Notice18 from '../components/Notice18.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
@@ -48,7 +49,7 @@ const top = rangliste[0];
       </p>
       <p class="hero-cta">
         <a class="button button-gold" href="#beste-boni">Beste Boni ansehen</a>
-        <a class="button button-hell" href="#rechner">Bonus nachrechnen</a>
+        <a class="button button-hell" href="#bonus-finder">Passenden Bonus finden</a>
       </p>
     </div>
     {/* Motiv: die Lupe über dem Kleingedruckten eines Bonusangebots */}
@@ -89,6 +90,8 @@ const top = rangliste[0];
     </p>
     <CasinoTable />
   </section>
+
+  <BonusFinder />
 
   <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
 

@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
 import TableCta from './TableCta.astro';
 import { url } from '../lib/url';
-import { bonusWert, eur } from '../lib/casinos';
+import { bonusWert, eur, startguthaben } from '../lib/casinos';
 
 interface Props {
   title: string;
@@ -67,7 +67,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
             return (
               <tr>
                 <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
-                <td>{c.data.bonus}</td>
+                <td>{c.data.bonus}{startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}</td>
                 <td class="num">{eur(c.data.minDeposit)}</td>
                 <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
                 {extraCol && <td>{extraCol.value(c) ?? 'keine Angabe'}</td>}
@@ -89,6 +89,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
 </Base>
 
 <style>
+  .sg-zeile { display: block; margin-top: 0.2rem; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
   table {
     min-width: 46rem;
   }

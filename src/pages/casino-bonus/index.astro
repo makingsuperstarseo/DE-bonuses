@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur, prozent } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, startguthaben } from '../../lib/casinos';
 
 const casinos = (await getCasinos())
   .map((c) => ({ c, w: bonusWert(c.data) }))
@@ -13,6 +13,7 @@ const mitCode = casinos.filter(({ c }) => c.data.bonusCode);
 const treue = casinos.filter(({ c }) => c.data.cashback || c.data.vip || c.data.bestandskunden);
 const jahr = new Date().getFullYear();
 import TableCta from '../../components/TableCta.astro';
+import BonusFinder from '../../components/BonusFinder.astro';
 const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
 ---
 
@@ -47,7 +48,7 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
         {casinos.map(({ c, w }) => (
           <tr>
             <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
-            <td>{c.data.bonus}</td>
+            <td>{c.data.bonus}{startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}</td>
             <td>{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×${c.data.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`}</td>
             <td>{w ? eur(w.umsatz) : '–'}</td>
             <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{w.wert > 0 ? '+' : ''}{eur(Math.round(w.wert))}</strong> : '–'}</td>
@@ -65,6 +66,8 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
     <a href={url('/#rechner')}>Bonusrechner</a> aus. Was hinter dem Umsatz steckt, erklärt der Ratgeber
     <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
   </p>
+
+  <div class="finder-platz"><BonusFinder /></div>
 
   <div class="duo">
     <section class="card">
@@ -157,6 +160,10 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
 </Base>
 
 <style>
+  .sg-zeile { display: block; margin-top: 0.2rem; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
+  .finder-platz {
+    margin-top: var(--space-4);
+  }
   .faq details {
     background: var(--surface);
     border-radius: var(--radius-s);

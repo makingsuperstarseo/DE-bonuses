@@ -1,0 +1,163 @@
+---
+// Bonus-Finder: drei Fragen, danach die passenden Anbieter als Karten.
+// Gewertet wird nur, was in den Daten steht. Ohne JavaScript bleibt ein Hinweis auf die Rangliste.
+import { url, goHref } from '../lib/url';
+import { getCasinos, bonusWert, staerken, startguthaben, eur, logoFor } from '../lib/casinos';
+
+const KRYPTO = ['Bitcoin', 'Ethereum', 'Litecoin', 'Tether', 'Dogecoin', 'Tron', 'Bitcoin Cash', 'Binance Pay'];
+const EWALLET = ['Skrill', 'Neteller', 'MuchBetter', 'Jeton', 'MiFinity'];
+const daten = await Promise.all(
+  (await getCasinos()).map(async (c, i) => {
+    const w = bonusWert(c.data);
+    const s = startguthaben(c.data);
+    const z = c.data.zahlungsmethoden;
+    return {
+      id: c.id,
+      name: c.data.name,
+      rang: i,
+      bonus: c.data.bonus,
+      min: c.data.minDeposit,
+      umsatz: c.data.wagerCash,
+      wert: w ? Math.round(w.wert) : -999,
+      fs: c.data.freeSpins,
+      sport: c.data.sportwetten === true,
+      live: c.data.liveCasino === true,
+      cashback: c.data.cashback !== null,
+      krypto: z.some((m) => KRYPTO.includes(m)),
+      karte: z.some((m) => m === 'Visa' || m === 'Sofortüberweisung' || m === 'Revolut'),
+      ewallet: z.some((m) => EWALLET.includes(m)) && !(c.data.ohneBonusBei ?? '').match(/Skrill|Neteller/),
+      start: `${eur(s.einzahlung)} → ${eur(s.start)}`,
+      staerken: await staerken(c.id),
+      go: c.data.partnerUrl ? goHref(c.id) : '',
+      analyse: url(`/online-casinos/${c.id}/`),
+      logo: logoFor(c.id) ? url(logoFor(c.id)!) : '',
+    };
+  }),
+);
+---
+
+<section class="finder card" id="bonus-finder" data-finder data-casinos={JSON.stringify(daten)} aria-labelledby="finder-titel">
+  <div class="kopf">
+    <h2 id="finder-titel">Bonus-Finder: Welcher Bonus passt zu dir?</h2>
+    <p>Drei Fragen, dann siehst du die passenden Angebote aus unserem Vergleich.</p>
+  </div>
+  <form onsubmit="return false">
+    <fieldset>
+      <legend><span class="nr">1</span> Wie viel willst du einzahlen?</legend>
+      <label><input type="radio" name="budget" value="10" /> bis 20 €</label>
+      <label><input type="radio" name="budget" value="50" checked /> 20 bis 100 €</label>
+      <label><input type="radio" name="budget" value="999" /> mehr als 100 €</label>
+    </fieldset>
+    <fieldset>
+      <legend><span class="nr">2</span> Was ist dir am wichtigsten?</legend>
+      <label><input type="radio" name="ziel" value="wert" checked /> Möglichst viel übrig nach dem Umsetzen</label>
+      <label><input type="radio" name="ziel" value="gross" /> Möglichst großer Bonus</label>
+      <label><input type="radio" name="ziel" value="fs" /> Viele Freispiele</label>
+      <label><input type="radio" name="ziel" value="sport" /> Casino und Sportwetten</label>
+    </fieldset>
+    <fieldset>
+      <legend><span class="nr">3</span> Wie zahlst du am liebsten?</legend>
+      <label><input type="radio" name="zahlung" value="egal" checked /> Egal</label>
+      <label><input type="radio" name="zahlung" value="krypto" /> Krypto</label>
+      <label><input type="radio" name="zahlung" value="karte" /> Karte oder Überweisung</label>
+      <label><input type="radio" name="zahlung" value="ewallet" /> E-Wallet</label>
+    </fieldset>
+  </form>
+  <div class="ergebnis" aria-live="polite" data-ergebnis>
+    <noscript><p>Der Bonus-Finder braucht JavaScript. Alle Angebote stehen in der <a href={url('/online-casinos/')}>Rangliste</a>.</p></noscript>
+  </div>
+  <p class="hinweis">Auswahl nur aus den Angaben in unseren Bonus-Analysen. 18+. Es gelten die Bedingungen der Anbieter.</p>
+</section>
+
+<script>
+  type C = { id: string; name: string; rang: number; bonus: string; min: number; umsatz: number; wert: number; fs: number; sport: boolean;
+    cashback: boolean; krypto: boolean; karte: boolean; ewallet: boolean; start: string; staerken: string[]; go: string; analyse: string; logo: string };
+  const fmt = (n: number) => `${n > 0 ? '+' : ''}${n.toLocaleString('de-DE')} €`.replace('-', '−');
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
+    const alle: C[] = JSON.parse(root.dataset.casinos || '[]');
+    const form = root.querySelector('form')!;
+    const box = root.querySelector<HTMLElement>('[data-ergebnis]')!;
+    const el = (tag: string, cls = '', text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+
+    const zeigen = () => {
+      const f = new FormData(form);
+      const budget = Number(f.get('budget'));
+      const ziel = String(f.get('ziel'));
+      const zahlung = String(f.get('zahlung'));
+      let liste = alle.filter((c) => c.min <= Math.max(budget, 20) || budget === 999);
+      if (budget === 10) liste = alle.filter((c) => c.min <= 10);
+      if (zahlung !== 'egal') liste = liste.filter((c) => c[zahlung as 'krypto' | 'karte' | 'ewallet']);
+      if (ziel === 'sport') liste = liste.filter((c) => c.sport);
+      if (ziel === 'fs') liste = liste.filter((c) => c.fs > 0);
+      const score = (c: C) => (ziel === 'gross' ? Number((c.bonus.match(/bis zu ([\d.]+)/) || ['', '0'])[1].replace(/\./g, '')) : ziel === 'fs' ? c.fs : c.wert);
+      liste.sort((a, b) => score(b) - score(a) || a.rang - b.rang);
+      const top = liste.slice(0, 3);
+
+      box.replaceChildren();
+      if (!top.length) {
+        box.append(el('p', 'leer', 'Mit dieser Kombination gibt es in unserem Vergleich kein passendes Angebot. Ändere eine Antwort, zum Beispiel die Zahlungsmethode.'));
+        return;
+      }
+      const ol = el('ol', 'treffer');
+      top.forEach((c, i) => {
+        const li = el('li', i === 0 ? 'karte beste' : 'karte');
+        if (i === 0) li.append(el('span', 'tag', 'Passt am besten'));
+        const kopf = el('div', 'k-kopf');
+        if (c.logo) kopf.append(Object.assign(document.createElement('img'), { src: c.logo, alt: `${c.name} Logo`, width: 110, height: 36 }));
+        else kopf.append(el('strong', 'k-name', c.name));
+        li.append(kopf, el('p', 'k-bonus', c.bonus), el('p', 'k-start', `${c.start} Startguthaben`));
+        const dl = el('p', 'k-fakten', `Umsatz ${c.umsatz === 0 ? 'ohne' : c.umsatz + '×'} · ab ${c.min} € · Bonuswert ${fmt(c.wert)}`);
+        li.append(dl);
+        if (c.staerken.length) {
+          const ul = el('ul', 'k-pros');
+          c.staerken.slice(0, 2).forEach((s) => ul.append(el('li', '', s)));
+          li.append(ul);
+        }
+        const a = Object.assign(document.createElement('a'), {
+          className: 'button', href: c.go || c.analyse,
+          textContent: c.go ? 'Bonus sichern ' : `Zur ${c.name} Bonus-Analyse`,
+        });
+        if (c.go) { a.target = '_blank'; a.rel = 'noopener'; a.append(el('small', 'ad', 'Werbung')); }
+        li.append(a);
+        if (c.go) li.append(Object.assign(document.createElement('a'), { className: 'k-mehr', href: c.analyse, textContent: 'Bonus-Analyse lesen' }));
+        ol.append(li);
+      });
+      box.append(ol);
+    };
+    form.addEventListener('change', zeigen);
+    zeigen();
+  });
+</script>
+
+<style>
+  .finder { display: grid; gap: var(--space-3); border-top: 4px solid var(--brass); }
+  .kopf h2 { margin: 0 0 0.3rem; }
+  .kopf p { margin: 0; color: var(--ink-soft); }
+  form { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  fieldset { border: 1px solid var(--line); border-radius: var(--radius-l); padding: var(--space-2); margin: 0; display: grid; gap: 0.35rem; align-content: start; }
+  legend { font-family: var(--font-display); font-weight: 700; padding: 0 0.3rem; display: flex; align-items: center; gap: 0.4rem; }
+  .nr { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--felt); color: #fff; font-size: 0.85rem; }
+  fieldset label {
+    display: flex; gap: 0.55rem; align-items: center; padding: 0.45rem 0.6rem; border-radius: var(--radius-s); cursor: pointer;
+    font-size: var(--step--1);
+  }
+  fieldset label:hover { background: var(--paper); }
+  fieldset label:has(input:checked) { background: var(--felt-soft); font-weight: 700; }
+  input { accent-color: var(--felt); width: 1.05rem; height: 1.05rem; flex: none; }
+  .ergebnis :global(.treffer) { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .ergebnis :global(.karte) { position: relative; display: grid; gap: 0.5rem; align-content: start; background: var(--paper); border-radius: var(--radius-l); padding: var(--space-2); border: 1px solid var(--line); }
+  .ergebnis :global(.beste) { border: 2px solid var(--brass); background: color-mix(in srgb, var(--brass) 7%, var(--surface)); }
+  .ergebnis :global(.tag) { justify-self: start; font-size: 0.75rem; font-weight: 700; color: #fff; background: var(--brass); padding: 0.1rem 0.55rem; border-radius: 999px; }
+  .ergebnis :global(.k-name) { font-family: var(--font-display); font-size: var(--step-1); }
+  .ergebnis :global(.k-bonus) { margin: 0; font-weight: 700; line-height: 1.35; }
+  .ergebnis :global(.k-start) { margin: 0; color: var(--felt); font-weight: 700; font-family: var(--font-display); }
+  .ergebnis :global(.k-fakten) { margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
+  .ergebnis :global(.k-pros) { list-style: none; padding: 0; margin: 0; font-size: var(--step--1); display: grid; gap: 0.25rem; }
+  .ergebnis :global(.k-pros li) { position: relative; padding-left: 1.2rem; }
+  .ergebnis :global(.k-pros li::before) { content: '✓'; position: absolute; left: 0; color: var(--felt); font-weight: 800; }
+  .ergebnis :global(.button) { justify-content: center; text-align: center; width: 100%; }
+  .ergebnis :global(.ad) { font-size: 0.7em; font-weight: 500; opacity: 0.85; margin-left: 0.35rem; }
+  .ergebnis :global(.k-mehr) { font-size: var(--step--1); text-align: center; }
+  .ergebnis :global(.leer) { margin: 0; padding: var(--space-2); background: var(--paper); border-radius: var(--radius-s); }
+  .hinweis { margin: 0; font-size: var(--step--1); color: var(--ink-soft); }
+</style>

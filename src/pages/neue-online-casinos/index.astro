@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, startguthaben } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
 const neu = (await getCasinos())
@@ -32,7 +32,7 @@ const neu = (await getCasinos())
             <tr>
               <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
               <td>{c.data.gegruendet}</td>
-              <td>{c.data.bonus}</td>
+              <td>{c.data.bonus}{startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}</td>
               <td class="num">{(() => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; })()}</td>
               {neu.some((x) => x.data.partnerUrl) && <td><TableCta id={c.id} partnerUrl={c.data.partnerUrl} pos=\"neue\" /></td>}
             </tr>
@@ -70,6 +70,7 @@ const neu = (await getCasinos())
 </Base>
 
 <style>
+  .sg-zeile { display: block; margin-top: 0.2rem; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
   .mehr {
     margin-top: var(--space-4);
   }
