@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
-import { getCasinos, bonusWert, eur, prozent, startguthaben } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, startguthaben, sgZeile } from '../../lib/casinos';
 
 const casinos = (await getCasinos())
   .map((c) => ({ c, w: bonusWert(c.data) }))
@@ -48,7 +48,7 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
         {casinos.map(({ c, w }) => (
           <tr>
             <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
-            <td>{c.data.bonus}{startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}</td>
+            <td>{c.data.bonus}{sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}</td>
             <td>{c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×${c.data.wagerBase === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`}</td>
             <td>{w ? eur(w.umsatz) : '–'}</td>
             <td>{w ? <strong class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{w.wert > 0 ? '+' : ''}{eur(Math.round(w.wert))}</strong> : '–'}</td>

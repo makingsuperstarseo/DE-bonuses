@@ -3,7 +3,7 @@
 // (kein seitliches Scrollen). Die Rangnummer ist die echte Reihenfolge.
 import { url } from '../lib/url';
 import TableCta from './TableCta.astro';
-import { getCasinos, bonusWert, prozent, logoFor, staerken, startguthaben } from '../lib/casinos';
+import { getCasinos, bonusWert, prozent, logoFor, staerken, startguthaben, sgZeile } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`.replace('-', '−');
@@ -48,7 +48,7 @@ const etikett = new Map(await Promise.all(casinos.map(async (c) => [c.id, (await
             </th>
             <td class="bonus" data-label="Bonus">
               {c.data.bonus}
-              {startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}
+              {sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}
               {etikett.get(c.id) && <span class="etikett">{etikett.get(c.id)}</span>}
             </td>
             <td class="num" data-label="Min. Einzahlung">{eur(c.data.minDeposit)}</td>

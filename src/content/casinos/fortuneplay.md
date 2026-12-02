@@ -20,6 +20,8 @@ seoTitle: null            # Свой title (до 65 знаков). null = «Fort
 bonus: "275 % bis zu 5.000 € + 300 Freispiele"
 bonusPercent: 275
 bonusMax: 5000
+paket: true               # бонус разбит на несколько депозитов
+ersteEinzahlung: null   # бонус на 1-й депозит; null = неизвестно (впиши, например { prozent: 100, max: 500 })
 freeSpins: 300
 minDeposit: 20
 wagerCash: 40
@@ -113,7 +115,7 @@ Der Fortuneplay Casino Bonus bringt 275 % bis 5.000 € plus 300 Freispiele. Die
 
 ## Fortuneplay Bonus nachgerechnet
 
-Für den vollen Bonus von 5.000 € zahlst du 1.818 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 199.980 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 7.999 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Der Bonus ist ein Willkommenspaket. Wie viel davon auf die erste Einzahlung entfällt, steht in den Bonusbedingungen des Anbieters. Für das ganze Paket von 5.000 € musst du bei 40-fachem Umsatz auf das Bonusgeld 199.980 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 7.999 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
 Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 

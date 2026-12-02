@@ -62,7 +62,19 @@ function spiele(start: number, umsatz: number, rtp: number, seed: number) {
   return { quote: geschafft / SIM_DURCHLAEUFE, schnitt: summe / SIM_DURCHLAEUFE };
 }
 
-type BonusDaten = { bonusPercent: number; bonusMax: number; minDeposit: number; wagerCash: number; wagerBase: 'bonus' | 'deposit_bonus' };
+type BonusDaten = {
+  bonusPercent: number;
+  bonusMax: number;
+  minDeposit: number;
+  wagerCash: number;
+  wagerBase: 'bonus' | 'deposit_bonus';
+  paket?: boolean;
+  ersteEinzahlung?: { prozent: number; max: number } | null;
+};
+/** Bonus der ersten Einzahlung: bei Paketen mit bekannter erster Stufe diese, sonst die Angaben zum ganzen Bonus. */
+export function ersteStufe(d: { bonusPercent: number; bonusMax: number; ersteEinzahlung?: { prozent: number; max: number } | null }) {
+  return d.ersteEinzahlung ? { bonusPercent: d.ersteEinzahlung.prozent, bonusMax: d.ersteEinzahlung.max } : { bonusPercent: d.bonusPercent, bonusMax: d.bonusMax };
+}
 const cache = new Map<string, ReturnType<typeof rechne>>();
 function rechne(d: BonusDaten, rtp: number) {
   const einzahlung = Math.max(d.minDeposit, BONUSWERT_EINZAHLUNG);
@@ -85,7 +97,8 @@ function rechne(d: BonusDaten, rtp: number) {
     vorteil: mit.schnitt - ohne.schnitt,
   };
 }
-export function bonusWert(d: BonusDaten, rtp = 96) {
+export function bonusWert(roh: BonusDaten, rtp = 96) {
+  const d = { ...roh, ...ersteStufe(roh) };
   if (d.bonusPercent <= 0 || d.bonusMax <= 0) return null;
   const key = JSON.stringify([d.bonusPercent, d.bonusMax, d.minDeposit, d.wagerCash, d.wagerBase, rtp]);
   if (!cache.has(key)) cache.set(key, rechne(d, rtp));
@@ -139,10 +152,24 @@ type CasinoEintrag = Awaited<ReturnType<typeof getCasinos>>[number];
 let staerkenCache: Map<string, string[]> | null = null;
 
 /** Mit welchem Guthaben du bei 100 € (oder der höheren Mindesteinzahlung) startest. */
-export function startguthaben(d: { bonusPercent: number; bonusMax: number; minDeposit: number }) {
+type SgDaten = { bonusPercent: number; bonusMax: number; minDeposit: number; paket?: boolean; ersteEinzahlung?: { prozent: number; max: number } | null };
+/**
+ * „100 € einzahlen, mit 200 € spielen“. Bei einem Paket über mehrere Einzahlungen nur mit bekannter erster Stufe,
+ * sonst bonus = 0 (die Zeile wird dann ausgeblendet, statt das ganze Paket als eine Einzahlung darzustellen).
+ */
+export function startguthaben(d: SgDaten) {
   const einzahlung = Math.max(d.minDeposit, BONUSWERT_EINZAHLUNG);
-  const bonus = Math.min((einzahlung * d.bonusPercent) / 100, d.bonusMax);
-  return { einzahlung, bonus, start: einzahlung + bonus };
+  const erste = !!d.paket;
+  if (d.paket && !d.ersteEinzahlung) return { einzahlung, bonus: 0, start: einzahlung, erste };
+  const e = ersteStufe(d);
+  const bonus = Math.min((einzahlung * e.bonusPercent) / 100, e.bonusMax);
+  return { einzahlung, bonus, start: einzahlung + bonus, erste };
+}
+/** Kurzzeile für Tabellen; null, wenn nichts Verlässliches zu sagen ist. */
+export function sgZeile(d: SgDaten) {
+  const s = startguthaben(d);
+  if (s.bonus <= 0) return null;
+  return `${s.erste ? '1. Einzahlung: ' : ''}${eur(s.einzahlung)} einzahlen, mit ${eur(s.start)} spielen`;
 }
 
 /** Bis zu drei Stärken, die sich aus den Daten im Vergleich zu allen Anbietern ergeben (nichts Ausgedachtes). */

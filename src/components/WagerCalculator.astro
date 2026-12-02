@@ -4,7 +4,7 @@
 // 2. „Mein Gewinn“ – während des Spiels: Fortschritt, Restumsatz, was am Ende voraussichtlich auszahlbar ist.
 // Startwerte werden beim Build berechnet: ohne JavaScript ist ein Ergebnis sichtbar.
 import { DEFAULT_RTP } from '../consts';
-import { getCasinos, bonusWert } from '../lib/casinos';
+import { getCasinos, bonusWert, ersteStufe } from '../lib/casinos';
 import { url, goHref } from '../lib/url';
 
 interface Props {
@@ -44,8 +44,8 @@ const tage = (s: string | null) => {
 const vorlagen = (await getCasinos()).map((c) => ({
   id: c.id,
   name: c.data.name,
-  percent: c.data.bonusPercent,
-  max: c.data.bonusMax,
+  percent: ersteStufe(c.data).bonusPercent,
+  max: ersteStufe(c.data).bonusMax,
   minDeposit: c.data.minDeposit,
   wager: c.data.wagerCash,
   base: c.data.wagerBase,
@@ -71,7 +71,7 @@ const merke = (d: { bonusPercent: number; bonusMax: number; minDeposit: number; 
   if (!w || w.umsatz === 0) return;
   vorberechnet[[d.bonusPercent, d.bonusMax, w.einzahlung, d.wagerCash, d.wagerBase].join('|')] = { schnitt: w.einzahlung + w.wert, quote: w.chance };
 };
-for (const c of await getCasinos()) merke(c.data);
+for (const c of await getCasinos()) merke({ ...c.data, ...ersteStufe(c.data), ersteEinzahlung: null });
 if (deposit >= 100) merke({ bonusPercent: percent, bonusMax: max, minDeposit: deposit, wagerCash: wager, wagerBase: base });
 const bonus0 = Math.min((deposit * percent) / 100, max);
 const turnover0 = (base === 'deposit_bonus' ? deposit + bonus0 : bonus0) * wager;

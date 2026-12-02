@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
-import { getZahlungsmethoden, eur, methodenSlug, bonusWert, startguthaben } from '../../lib/casinos';
+import { getZahlungsmethoden, eur, methodenSlug, bonusWert, startguthaben, sgZeile } from '../../lib/casinos';
 import { ZAHLUNGSINFO, TYP_NAME, schritte } from '../../data/zahlungsinfo';
 
 export async function getStaticPaths() {
@@ -63,7 +63,7 @@ const sg = bester ? startguthaben(bester.c.data) : null;
       {bester && sg && (
         <li>
           <strong>Bester Bonus mit {m.name}:</strong> <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>,
-          {' '}{sg.bonus > 0 ? `${eur(sg.einzahlung)} einzahlen, mit ${eur(sg.start)} spielen` : bester.c.data.bonus}
+          {' '}{sgZeile(bester.c.data) ?? bester.c.data.bonus}
         </li>
       )}
       <li><strong>Niedrigste Mindesteinzahlung:</strong> {eur(minEinz)} bei {liste(guenstig)}</li>
@@ -92,11 +92,10 @@ const sg = bester ? startguthaben(bester.c.data) : null;
       <tbody>
         {m.casinos.map((c) => {
           const w = bonusWert(c.data);
-          const s = startguthaben(c.data);
           return (
             <tr>
               <th scope="row"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></th>
-              <td>{c.data.bonus}{s.bonus > 0 && <span class="sg-zeile">{eur(s.einzahlung)} einzahlen, mit {eur(s.start)} spielen</span>}</td>
+              <td>{c.data.bonus}{sgZeile(c.data) && <span class="sg-zeile">{sgZeile(c.data)}</span>}</td>
               <td class="num">{eur(einzMin(c))}</td>
               <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]}>{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
               <td>{detail(c)?.dauer ?? (c.data.auszahlungsdauer || '–')}</td>
@@ -166,7 +165,7 @@ const sg = bester ? startguthaben(bester.c.data) : null;
     {bester && sg && (
       <p>
         Den höchsten Bonuswert mit {m.name} hat <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>
-        {' '}({bester.c.data.bonus}).{sg.bonus > 0 && ` Bei ${eur(sg.einzahlung)} Einzahlung startest du dort mit ${eur(sg.start)}.`}
+        {' '}({bester.c.data.bonus}).{sg.bonus > 0 && ` Bei ${eur(sg.einzahlung)} ${sg.erste ? 'erster ' : ''}Einzahlung startest du dort mit ${eur(sg.start)}.`}
         {' '}Ob sich ein Bonus für dich lohnt, rechnet der <a href={url('/#rechner')}>Bonusrechner</a> mit deinem Betrag nach.
       </p>
     )}

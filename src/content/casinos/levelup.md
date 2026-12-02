@@ -22,6 +22,8 @@ seoTitle: null            # Свой title (до 65 знаков). null = «Leve
 bonus: "350 % bis zu 8.000 € + 350 Freispiele"
 bonusPercent: 350
 bonusMax: 8000
+paket: true               # бонус разбит на несколько депозитов
+ersteEinzahlung: null   # бонус на 1-й депозит; null = неизвестно (впиши, например { prozent: 100, max: 500 })
 freeSpins: 350
 minDeposit: 20
 wagerCash: 35
@@ -117,7 +119,7 @@ Der LevelUP Casino Bonus bringt 350 % bis 8.000 € plus 350 Freispiele. Die Min
 
 ## LevelUP Bonus nachgerechnet
 
-Für den vollen Bonus von 8.000 € zahlst du 2.286 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Der Bonus ist ein Willkommenspaket. Wie viel davon auf die erste Einzahlung entfällt, steht in den Bonusbedingungen des Anbieters. Für das ganze Paket von 8.000 € musst du bei 35-fachem Umsatz auf das Bonusgeld 280.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 11.200 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
 Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 

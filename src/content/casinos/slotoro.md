@@ -21,6 +21,8 @@ seoTitle: null            # Свой title (до 65 знаков). null = «Slot
 bonus: "375 % bis zu 2.500 € + 250 Freispiele"
 bonusPercent: 375
 bonusMax: 2500
+paket: true               # бонус разбит на несколько депозитов
+ersteEinzahlung: { prozent: 100, max: 500 }   # 1-й депозит: 100 % до 500 €
 freeSpins: 250
 minDeposit: 10
 wagerCash: 40
@@ -116,7 +118,7 @@ Der Slotoro Casino Bonus bringt 375 % bis 2.500 € plus 250 Freispiele. Die Min
 
 ## Slotoro Bonus nachgerechnet
 
-Für den vollen Bonus von 2.500 € zahlst du 667 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 100.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 4.000 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Das Paket verteilt sich auf mehrere Einzahlungen. Die erste Stufe bringt 100 % bis 500 €: Bei 100 € Einzahlung bekommst du 100 € Bonus und musst bei 40-fachem Umsatz 4.000 € setzen. Für das ganze Paket von 2.500 € wären es 100.000 € Einsatz, bei einer Auszahlungsquote von 96 % im Schnitt 4.000 € Verlust. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
 
 Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 

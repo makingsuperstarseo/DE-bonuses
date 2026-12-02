@@ -1,14 +1,15 @@
 ---
 import FeatureHub from '../../components/FeatureHub.astro';
 import { url } from '../../lib/url';
-import { getCasinos, eurCent } from '../../lib/casinos';
+import { getCasinos, eurCent, ersteStufe } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
 const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
 // Was 10 € Einzahlung konkret bringen: Bonus, Startguthaben, nötiger Umsatz in Euro, erwarteter Verlust beim Umsetzen
 const RTP_VERLUST = 0.04;
-const zehner = casinos.map((c) => {
-  const bonus = Math.min((10 * c.data.bonusPercent) / 100, c.data.bonusMax);
+const zehner = casinos.filter((c) => !c.data.paket || c.data.ersteEinzahlung).map((c) => {
+  const e = ersteStufe(c.data);
+  const bonus = Math.min((10 * e.bonusPercent) / 100, e.bonusMax);
   const basis = c.data.wagerBase === 'deposit_bonus' ? 10 + bonus : bonus;
   const umsatz = basis * c.data.wagerCash;
   return { c, bonus, start: 10 + bonus, umsatz, verlust: umsatz * RTP_VERLUST };

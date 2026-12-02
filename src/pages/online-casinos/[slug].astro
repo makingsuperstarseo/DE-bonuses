@@ -9,7 +9,7 @@ import { url, absoluteUrl } from '../../lib/url';
 import { SITE, AUTHOR } from '../../consts';
 import { getZahlungsmethoden, methodenSlug } from '../../lib/casinos';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
-import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor, staerken, startguthaben } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor, staerken, startguthaben, ersteStufe } from '../../lib/casinos';
 import Startguthaben from '../../components/Startguthaben.astro';
 import BonusAmpel from '../../components/BonusAmpel.astro';
 import TableCta from '../../components/TableCta.astro';
@@ -349,8 +349,8 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
         heading={`${c.name} Bonus nachrechnen`}
         deposit={Math.max(c.minDeposit, 100)}
         preset={casino.id}
-        percent={c.bonusPercent}
-        max={c.bonusMax}
+        percent={ersteStufe(c).bonusPercent}
+        max={ersteStufe(c).bonusMax}
         wager={c.wagerCash}
         base={c.wagerBase}
         id={`rechner-${casino.id}`}
@@ -401,7 +401,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
 
   {c.partnerUrl && (
     <div class="sticky-cta" data-sticky-cta hidden>
-      <p><strong>{c.name}: {sg.bonus > 0 ? `${eur(sg.einzahlung)} → ${eur(sg.start)}` : c.bonus}</strong> <span>{c.bonus}</span></p>
+      <p>{sg.bonus > 0 ? <><strong>{c.name}: {eur(sg.einzahlung)} → {eur(sg.start)}</strong> <span>{c.bonus}</span></> : <><strong>{c.name}</strong> <span>{c.bonus}</span></>}</p>
       <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="sticky" text="Bonus sichern" />
     </div>
   )}

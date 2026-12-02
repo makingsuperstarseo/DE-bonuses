@@ -26,7 +26,7 @@ const daten = await Promise.all(
       krypto: z.some((m) => KRYPTO.includes(m)),
       karte: z.some((m) => m === 'Visa' || m === 'Sofortüberweisung' || m === 'Revolut'),
       ewallet: z.some((m) => EWALLET.includes(m)) && !(c.data.ohneBonusBei ?? '').match(/Skrill|Neteller/),
-      start: `${eur(s.einzahlung)} → ${eur(s.start)}`,
+      start: s.bonus > 0 ? `${s.erste ? '1. Einzahlung: ' : ''}${eur(s.einzahlung)} → ${eur(s.start)} Startguthaben` : '',
       staerken: await staerken(c.id),
       go: c.data.partnerUrl ? goHref(c.id) : '',
       analyse: url(`/online-casinos/${c.id}/`),
@@ -105,7 +105,8 @@ const daten = await Promise.all(
         const kopf = el('div', 'k-kopf');
         if (c.logo) kopf.append(Object.assign(document.createElement('img'), { src: c.logo, alt: `${c.name} Logo`, width: 110, height: 36 }));
         else kopf.append(el('strong', 'k-name', c.name));
-        li.append(kopf, el('p', 'k-bonus', c.bonus), el('p', 'k-start', `${c.start} Startguthaben`));
+        li.append(kopf, el('p', 'k-bonus', c.bonus));
+        if (c.start) li.append(el('p', 'k-start', c.start));
         const dl = el('p', 'k-fakten', `Umsatz ${c.umsatz === 0 ? 'ohne' : c.umsatz + '×'} · ab ${c.min} € · Bonuswert ${fmt(c.wert)}`);
         li.append(dl);
         if (c.staerken.length) {

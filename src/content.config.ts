@@ -13,6 +13,10 @@ const casinos = defineCollection({
     bonus: z.string(),
     bonusPercent: z.number().min(0),
     bonusMax: z.number().min(0),
+    // Willkommenspaket über mehrere Einzahlungen? Dann rechnen Startguthaben und Bonuswert nur mit der ersten Stufe.
+    paket: z.boolean().default(false),
+    // Bonus auf die erste Einzahlung, falls bekannt (z. B. { prozent: 100, max: 500 })
+    ersteEinzahlung: z.object({ prozent: z.number().min(0), max: z.number().min(0) }).nullable().default(null),
     freeSpins: z.number().int().min(0),
     minDeposit: z.number().min(0),
     wagerCash: z.number().min(0),

@@ -1,13 +1,13 @@
 ---
-// „Du zahlst 100 € ein – du spielst mit 475 €“: der Vorteil des Bonus in einer Zeile.
+// „Du zahlst 100 € ein – du spielst mit 200 €“: der Vorteil des Bonus in einer Zeile (bei Paketen nur mit bekannter erster Stufe).
 import { eur, startguthaben } from '../lib/casinos';
-interface Props { daten: { bonusPercent: number; bonusMax: number; minDeposit: number }; klein?: boolean }
+interface Props { daten: Parameters<typeof startguthaben>[0]; klein?: boolean }
 const { daten, klein = false } = Astro.props;
 const s = startguthaben(daten);
 ---
 {s.bonus > 0 && (
   <p class:list={['sg', { klein }]}>
-    <span class="sg-a"><small>Du zahlst ein</small><strong>{eur(s.einzahlung)}</strong></span>
+    <span class="sg-a"><small>{s.erste ? 'Du zahlst als Erstes ein' : 'Du zahlst ein'}</small><strong>{eur(s.einzahlung)}</strong></span>
     <span class="sg-pfeil" aria-hidden="true">→</span>
     <span class="sg-b"><small>Du spielst mit</small><strong>{eur(s.start)}</strong></span>
   </p>
