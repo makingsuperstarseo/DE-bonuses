@@ -38,4 +38,37 @@ const casinos = (await getCasinos()).filter((c) => c.data.zahlungsmethoden.some(
     gesendet wird, kann verloren gehen. Wie schnell die Anbieter auszahlen, steht unter
     <a href={url('/schnelle-auszahlung/')}>Schnelle Auszahlung</a>.
   </p>
+  <h2>Welche Kryptowährung fürs Casino?</h2>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Kryptowährungen im Casino im Vergleich</caption>
+      <thead><tr><th scope="col">Coin</th><th scope="col">Bestätigung</th><th scope="col">Gebühren</th><th scope="col">Kursrisiko</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href={url('/zahlungsmethoden/bitcoin/')}>Bitcoin</a></th><td>Minuten bis über eine Stunde</td><td>schwankend, zeitweise hoch</td><td>hoch</td></tr>
+        <tr><th scope="row"><a href={url('/zahlungsmethoden/ethereum/')}>Ethereum</a></th><td>meist wenige Minuten</td><td>schwankend, zeitweise hoch</td><td>hoch</td></tr>
+        <tr><th scope="row"><a href={url('/zahlungsmethoden/litecoin/')}>Litecoin</a></th><td>meist wenige Minuten</td><td>niedrig</td><td>hoch</td></tr>
+        <tr><th scope="row"><a href={url('/zahlungsmethoden/tether/')}>Tether (USDT)</a></th><td>je nach Netzwerk Minuten</td><td>über Tron niedrig</td><td>gering, aber Dollar statt Euro</td></tr>
+        <tr><th scope="row"><a href={url('/zahlungsmethoden/dogecoin/')}>Dogecoin</a></th><td>meist wenige Minuten</td><td>sehr niedrig</td><td>sehr hoch</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Wer in Euro rechnet und das Kursrisiko vermeiden will, greift zu einem Stablecoin wie USDT. Für kleine, schnelle
+    Einzahlungen eignen sich Litecoin oder USDT über Tron wegen der niedrigen Gebühren.
+  </p>
+
+  <h2>Ist ein Krypto-Casino anonym?</h2>
+  <p>
+    Meist nicht ganz. Einzahlen kannst du oft ohne Ausweis, spätestens vor einer größeren Auszahlung verlangen aber auch
+    Krypto-Casinos eine Verifizierung. Plane das ein, bevor du einzahlst: Wer die Unterlagen nicht vorlegen will, bekommt
+    seinen Gewinn unter Umständen nicht. Welche Dokumente nötig sind, erklärt der Ratgeber
+    <a href={url('/ratgeber/verifizierung-kyc/')}>Casino-Verifizierung</a>.
+  </p>
+
+  <h2>Kursrisiko im Bonus</h2>
+  <p>
+    Die meisten Casinos führen dein Konto in Euro oder Dollar und rechnen die Einzahlung beim Eingang um. Der Bonus und
+    der Umsatz laufen dann in dieser Währung. Bei der Auszahlung wird wieder in die Kryptowährung getauscht, zum dann
+    gültigen Kurs. Steigt oder fällt der Coin in der Zwischenzeit, ändert sich, wie viel Krypto du zurückbekommst.
+  </p>
 </FeatureHub>

@@ -95,6 +95,11 @@ export const prozent = (x: number) => `${Math.round(x * 100)} %`;
 
 export const eur = (n: number) =>
   new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace('-', '−');
+// Mit Cent, wenn der Betrag nicht glatt ist (z. B. 37,50 €)
+export const eurCent = (n: number) => {
+  const r = Math.round(n * 100) / 100;
+  return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(r) ? 0 : 2, maximumFractionDigits: 2 }).format(r).replace('-', '−');
+};
 
 // Zahlungsmethoden aus den Testberichten. Eine eigene Seite entsteht erst ab MIN_ANBIETER Casinos,
 // damit keine dünnen Seiten mit nur einem Eintrag entstehen.

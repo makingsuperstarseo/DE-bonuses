@@ -1,11 +1,18 @@
 ---
 import FeatureHub from '../../components/FeatureHub.astro';
 import { url } from '../../lib/url';
-import { getCasinos } from '../../lib/casinos';
-
+import { getCasinos, eurCent } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
 const casinos = (await getCasinos()).filter((c) => c.data.freeSpins > 0).sort((a, b) => b.data.freeSpins - a.data.freeSpins);
+// Grobe Schätzung bei 0,10 € pro Freispiel und 96 % RTP; ohne Gewinnlimits
+const SPINWERT = 0.1;
+const fs = casinos.map((c) => {
+  const nominal = c.data.freeSpins * SPINWERT;
+  const gewinn = nominal * 0.96;
+  return { c, nominal, gewinn, umsatz: c.data.wagerFs ? gewinn * c.data.wagerFs : 0, kosten: c.data.wagerFs ? c.data.wagerFs * 0.04 : 0 };
+});
+const geld = eurCent;
 ---
 
 <FeatureHub
@@ -31,11 +38,53 @@ const casinos = (await getCasinos()).filter((c) => c.data.freeSpins > 0).sort((a
     Bonus-Analyse. Wie Slots, RTP und Volatilität funktionieren, erklärt die Seite
     <a href={url('/spiele/spielautomaten/')}>Online Spielautomaten</a>.
   </p>
+  <h2>Freispiele in Euro umgerechnet</h2>
+  <p>
+    Die meisten Freispiele haben einen Wert von 0,10 € bis 0,20 € pro Dreh. Mit 0,10 € und einem Slot mit 96 % RTP
+    gerechnet, ergibt sich für die Anbieter oben grob dieses Bild:
+  </p>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Freispiele in Euro umgerechnet</caption>
+      <thead><tr><th scope="col">Anbieter</th><th scope="col" class="num">Freispiele</th><th scope="col" class="num">Nennwert</th><th scope="col" class="num">Erwarteter Gewinn</th><th scope="col" class="num">Umsatz darauf</th><th scope="col" class="num">Kosten je 1 € Gewinn</th></tr></thead>
+      <tbody>
+        {fs.map((x) => (
+          <tr>
+            <th scope="row"><a href={url(`/online-casinos/${x.c.id}/`)}>{x.c.data.name}</a></th>
+            <td class="num">{x.c.data.freeSpins}</td>
+            <td class="num">{geld(x.nominal)}</td>
+            <td class="num">{geld(x.gewinn)}</td>
+            <td class="num">{x.umsatz ? geld(x.umsatz) : 'keiner'}</td>
+            <td class="num">{x.kosten ? geld(x.kosten) : '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Die letzte Spalte ist die wichtigste: Bei 35-fachem Umsatz kostet das Umsetzen im Schnitt 1,40 € für jeden Euro, den
+    du mit den Freispielen gewonnen hast. Im Durchschnitt bleibt also wenig übrig; etwas Echtgeld entsteht vor allem dann,
+    wenn ein Freispiel einen größeren Gewinn bringt. Freispiele sind deshalb eine nette Zugabe, aber kein Grund, sich für
+    einen Anbieter zu entscheiden. Viele Anbieter verteilen sie außerdem auf mehrere Tage oder Einzahlungen.
+  </p>
+
   <h2>Viele Freispiele oder niedriger Umsatz?</h2>
   <p>
     Eine hohe Zahl an Freispielen sieht in der Werbung gut aus. Für dich zählt aber, was nach dem Umsetzen übrig bleibt.
     100 Freispiele mit 35× Umsatz können mehr wert sein als 300 mit 40×. Wie du einen Bonus durchrechnest, zeigt der
     <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>; was Umsatzbedingungen bedeuten, erklärt der Ratgeber
     <a href={url('/ratgeber/bonusbedingungen/')}>Bonusbedingungen verstehen</a>.
+  </p>
+  <h2>Checkliste für Freispiele</h2>
+  <ul>
+    <li><strong>Wert pro Dreh:</strong> 0,10 € oder 0,20 € pro Freispiel machen bei 200 Freispielen 20 € Unterschied.</li>
+    <li><strong>Welche Slots:</strong> Freispiele gelten meist nur für einen bestimmten Slot. Prüfe dessen RTP.</li>
+    <li><strong>Verteilung:</strong> Kommen alle auf einmal oder in Paketen über mehrere Tage? Verpasste Pakete verfallen oft.</li>
+    <li><strong>Gültigkeit:</strong> Freispiele müssen oft innerhalb von 24 bis 72 Stunden gespielt werden.</li>
+    <li><strong>Gewinnlimit:</strong> Manche Anbieter deckeln den auszahlbaren Freispielgewinn, etwa auf 100 €.</li>
+  </ul>
+  <p>
+    Freispiele ohne Umsatz sind selten, aber deutlich mehr wert. Wie solche Angebote funktionieren, erklärt der Ratgeber
+    <a href={url('/ratgeber/bonus-ohne-umsatzbedingungen/')}>Bonus ohne Umsatzbedingungen</a>.
   </p>
 </FeatureHub>

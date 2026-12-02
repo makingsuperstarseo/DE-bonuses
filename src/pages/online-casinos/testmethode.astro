@@ -2,6 +2,11 @@
 import Page from '../../layouts/Page.astro';
 import { url } from '../../lib/url';
 import { DEFAULT_RTP } from '../../consts';
+import { getCasinos, bonusWert, eur, prozent } from '../../lib/casinos';
+// Rechenbeispiel mit dem bestplatzierten Bonus, der eine Umsatzbedingung hat
+const bsp = (await getCasinos()).find((c) => c.data.wagerCash > 0 && bonusWert(c.data));
+const w = bsp ? bonusWert(bsp.data)! : null;
+const vz = (x: number) => `${x > 0 ? '+' : ''}${eur(Math.round(x))}`;
 ---
 
 <Page
@@ -13,7 +18,7 @@ import { DEFAULT_RTP } from '../../consts';
     { label: 'Online Casinos', href: '/online-casinos/' },
     { label: 'So rechnen wir', href: '/online-casinos/testmethode/' },
   ]}
-  updated={new Date('2026-11-30')}
+  updated={new Date('2026-12-02')}
 >
   <h2>Woher die Angaben stammen</h2>
   <p>
@@ -46,6 +51,57 @@ import { DEFAULT_RTP } from '../../consts';
   <p>
     Zum Vergleich spielen wir dieselbe Spielweise ohne Bonus durch. So siehst du in jeder Bonus-Analyse, ob du mit Bonus
     besser dastehst als ohne, wenn du ohnehin spielen willst.
+  </p>
+
+  {bsp && w && (
+    <>
+      <h2>Beispiel: {bsp.data.name} Schritt für Schritt</h2>
+      <p>
+        So sieht die Rechnung für den Bonus von <a href={url(`/online-casinos/${bsp.id}/`)}>{bsp.data.name}</a> aus
+        ({bsp.data.bonus}, {bsp.data.wagerCash}-facher Umsatz auf {bsp.data.wagerBase === 'bonus' ? 'das Bonusgeld' : 'Einzahlung plus Bonus'}):
+      </p>
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Rechenbeispiel Bonuswert</caption>
+          <tbody>
+            <tr><th scope="row">Einzahlung</th><td class="num">{eur(w.einzahlung)}</td></tr>
+            <tr><th scope="row">Bonus</th><td class="num">{eur(w.bonus)}</td></tr>
+            <tr><th scope="row">Startguthaben</th><td class="num">{eur(w.einzahlung + w.bonus)}</td></tr>
+            <tr><th scope="row">Nötiger Umsatz</th><td class="num">{eur(w.umsatz)}</td></tr>
+            <tr><th scope="row">Rechnerischer Verlust beim Umsetzen ({100 - DEFAULT_RTP} % von {eur(w.umsatz)})</th><td class="num">{eur(Math.round(w.verlust))}</td></tr>
+            <tr><th scope="row">Umsatz geschafft in der Simulation</th><td class="num">{prozent(w.chance)} der Durchläufe</td></tr>
+            <tr><th scope="row">Bonuswert (Schnitt der Auszahlung minus Einzahlung)</th><td class="num"><strong>{vz(w.wert)}</strong></td></tr>
+            <tr><th scope="row">Unterschied zum Spielen ohne Bonus</th><td class="num">{vz(w.vorteil)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Der rechnerische Verlust ist {w.verlust > w.einzahlung + w.bonus ? 'größer als das ganze Startguthaben. Genau deshalb simulieren wir: Ist das Guthaben weg, endet das Spiel, und mehr als die Einzahlung kannst du nicht verlieren.' : 'kleiner als das Startguthaben. Trotzdem ist das Guthaben in vielen Durchläufen unterwegs aufgebraucht, weil Gewinne und Verluste schwanken; genau das bildet die Simulation ab.'}
+      </p>
+    </>
+  )}
+
+  <h2>Die Bonus-Ampel</h2>
+  <p>
+    Neben dem Bonuswert fassen wir die wichtigsten Bedingungen in einer Ampel zusammen. Die Grenzwerte sind für alle
+    Anbieter gleich:
+  </p>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Grenzwerte der Bonus-Ampel</caption>
+      <thead><tr><th scope="col">Bedingung</th><th scope="col">Grün</th><th scope="col">Gelb</th><th scope="col">Rot</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Umsatz auf Bonusgeld</th><td>bis 30×</td><td>31–40×</td><td>über 40× oder auf Einzahlung plus Bonus</td></tr>
+        <tr><th scope="row">Umsatz auf Freispielgewinne</th><td>bis 35×</td><td>36–40×</td><td>über 40×</td></tr>
+        <tr><th scope="row">Mindesteinzahlung</th><td>bis 10 €</td><td>bis 20 €</td><td>über 20 €</td></tr>
+        <tr><th scope="row">Frist für den Umsatz</th><td>ab 14 Tagen</td><td>7–13 Tage</td><td>unter 7 Tagen</td></tr>
+        <tr><th scope="row">Höchsteinsatz mit Bonus</th><td>ab 5 €</td><td>unter 5 €</td><td>–</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Ausgeschlossene Zahlungsarten und Gewinnlimits markieren wir immer gelb. Fehlt eine Angabe in den Bedingungen, bleibt
+    das Feld grau, statt dass wir einen Wert annehmen.
   </p>
 
   <h2>Was die Zahlen bedeuten</h2>

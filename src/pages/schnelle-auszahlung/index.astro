@@ -13,6 +13,15 @@ const liste = (await getCasinos())
   .map((c) => ({ c, krypto: c.data.zahlungsmethoden.filter((m) => KRYPTO.includes(m)) }))
   .filter((x) => x.krypto.length > 0);
 const richtwert = (s: string) => s || '–';
+const gesamt = (await getCasinos()).length;
+const listeText = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
+const mitWert = liste.map((x) => ({ ...x, w: bonusWert(x.c.data) })).filter((x) => x.w);
+const bester = [...mitWert].sort((a, b) => b.w!.wert - a.w!.wert)[0];
+const ohneLimit = liste.filter(({ c }) => !c.data.maxAuszahlung).map(({ c }) => c.data.name);
+const ohneUmsatz = liste.filter(({ c }) => c.data.wagerCash === 0);
+const mitUmsatz = liste.filter(({ c }) => c.data.wagerCash > 0);
+const minUmsatz = mitUmsatz.length ? Math.min(...mitUmsatz.map(({ c }) => c.data.wagerCash)) : null;
+const niedrig = mitUmsatz.filter(({ c }) => c.data.wagerCash === minUmsatz).map(({ c }) => c.data.name);
 ---
 
 <Base
@@ -29,8 +38,23 @@ const richtwert = (s: string) => s || '–';
     </p>
   </Fragment>
 
+  {liste.length >= 2 && (
+    <div class="kurz card">
+      <p class="kurz-titel">Das Wichtigste in Kürze</p>
+      <ul>
+        <li><strong>Casinos mit Krypto-Auszahlung:</strong> {liste.length} von {gesamt} im Vergleich</li>
+        {bester && <li><strong>Bester Bonuswert darunter:</strong> <a href={url(`/online-casinos/${bester.c.id}/`)}>{bester.c.data.name}</a>, {bester.c.data.bonus}</li>}
+        {ohneUmsatz.length > 0
+          ? <li><strong>Bonus ohne Umsatz, also ohne Wartezeit beim Auszahlen:</strong> {listeText(ohneUmsatz.map(({ c }) => c.data.name))}</li>
+          : minUmsatz !== null && <li><strong>Niedrigster Umsatz:</strong> {minUmsatz}× bei {listeText(niedrig)}</li>}
+        <li><strong>Größter Zeitfresser:</strong> die Verifizierung vor der ersten Auszahlung, nicht die Überweisung</li>
+      </ul>
+    </div>
+  )}
+
   <div class="table-scroll">
     <table>
+      <caption class="visually-hidden">Casinos mit Krypto-Auszahlung im Vergleich</caption>
       <thead>
         <tr>
           <th scope="col">Anbieter</th>
@@ -72,6 +96,15 @@ const richtwert = (s: string) => s || '–';
       Bonus oder wählt einen mit niedrigem Umsatz. Welcher Bonus wie teuer ist, siehst du im
       <a href={url('/casino-bonus/')}>Casino Bonus Vergleich</a>.
     </p>
+    <h2>In fünf Schritten zur schnellen Auszahlung</h2>
+    <ol>
+      <li><strong>Gleich nach der Anmeldung verifizieren.</strong> Ausweis und Adressnachweis hochladen, bevor du überhaupt gewinnst.</li>
+      <li><strong>Schnelle Methode wählen.</strong> Zahle schon mit Krypto oder E-Wallet ein, denn Casinos zahlen meist auf demselben Weg aus.</li>
+      <li><strong>Bonus bewusst wählen.</strong> Kein Bonus oder einer mit niedrigem Umsatz, sonst bleibt die Auszahlung gesperrt.</li>
+      <li><strong>Limits kennen.</strong> Liegt dein Gewinn über dem Tageslimit, beantrage gleich den Höchstbetrag und den Rest an den Folgetagen.</li>
+      <li><strong>Auszahlung nicht zurückholen.</strong> Manche Casinos erlauben, eine offene Auszahlung abzubrechen und weiterzuspielen. Wer das vermeidet, bekommt sein Geld.</li>
+    </ol>
+
     <h2>Krypto, E-Wallet oder Karte</h2>
     <p>
       Kryptowährungen und E-Wallets kommen laut den Anbietern oft innerhalb von Stunden an, Karten und
@@ -83,6 +116,32 @@ const richtwert = (s: string) => s || '–';
       Viele Casinos zahlen pro Tag, Woche oder Monat nur einen Höchstbetrag aus. Ein großer Gewinn kommt dann in Raten.
       Die Limits stehen in der Tabelle oben und in jeder Bonus-Analyse; wie sie funktionieren, erklärt der Ratgeber
       <a href={url('/ratgeber/auszahlungslimits/')}>Auszahlungslimits</a>.
+    </p>
+    {ohneLimit.length > 0 && ohneLimit.length < liste.length && (
+      <p>Für {listeText(ohneLimit)} haben wir in den Bedingungen kein festes Auszahlungslimit gefunden. Frag im Zweifel vor einer großen Einzahlung beim Kundendienst nach.</p>
+    )}
+
+    <h2>Häufige Fragen zur schnellen Auszahlung</h2>
+    <h3>Welches Casino zahlt am schnellsten aus?</h3>
+    <p>
+      Wir messen keine eigenen Auszahlungszeiten. Laut den Anbietern sind Krypto-Auszahlungen am schnellsten, oft innerhalb
+      von ein bis zwei Stunden nach der Freigabe. Die Richtwerte je Casino stehen in der Tabelle oben.
+    </p>
+    <h3>Warum dauert die erste Auszahlung länger?</h3>
+    <p>
+      Vor der ersten Auszahlung prüft das Casino deine Identität. Je nach Anbieter und Andrang dauert das von wenigen Stunden
+      bis zu mehreren Tagen. Danach gehen Auszahlungen meist deutlich schneller.
+    </p>
+    <h3>Gibt es Casinos mit Sofortauszahlung?</h3>
+    <p>
+      Manche Anbieter werben mit „Instant“-Auszahlungen. Gemeint ist meist, dass Krypto-Auszahlungen automatisch freigegeben
+      werden, sobald das Konto verifiziert ist und kein Bonus läuft. Eine Garantie für jede Auszahlung ist das nicht.
+    </p>
+    <h3>Kann ich mit Bonus schnell auszahlen?</h3>
+    <p>
+      Erst nach dem Umsetzen. Bis dahin ist das Bonusguthaben gesperrt, und eine Auszahlung lässt den Bonus oft verfallen.
+      Wer schnell auszahlen will, wählt einen Bonus mit niedrigem Umsatz oder spielt ohne. Mehr unter
+      <a href={url('/ratgeber/bonus-umsetzen/')}>Bonus umsetzen</a>.
     </p>
     <Notice18 />
   </div>
@@ -109,4 +168,9 @@ const richtwert = (s: string) => s || '–';
   .mehr {
     margin-top: var(--space-4);
   }
+  .mehr h3 { font-size: var(--step-1); margin: var(--space-3) 0 0.4rem; }
+  .kurz { margin-bottom: var(--space-3); border-left: 4px solid var(--brass); max-width: 46rem; }
+  .kurz-titel { font-family: var(--font-display); font-weight: 700; margin-bottom: 0.4rem; }
+  .kurz ul { margin: 0; padding-left: 1.1rem; }
+  .kurz li + li { margin-top: 0.25rem; }
 </style>

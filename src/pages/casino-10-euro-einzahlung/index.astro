@@ -1,11 +1,19 @@
 ---
 import FeatureHub from '../../components/FeatureHub.astro';
 import { url } from '../../lib/url';
-import { getCasinos } from '../../lib/casinos';
-
+import { getCasinos, eurCent } from '../../lib/casinos';
 
 const jahr = new Date().getFullYear();
 const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
+// Was 10 € Einzahlung konkret bringen: Bonus, Startguthaben, nötiger Umsatz in Euro, erwarteter Verlust beim Umsetzen
+const RTP_VERLUST = 0.04;
+const zehner = casinos.map((c) => {
+  const bonus = Math.min((10 * c.data.bonusPercent) / 100, c.data.bonusMax);
+  const basis = c.data.wagerBase === 'deposit_bonus' ? 10 + bonus : bonus;
+  const umsatz = basis * c.data.wagerCash;
+  return { c, bonus, start: 10 + bonus, umsatz, verlust: umsatz * RTP_VERLUST };
+});
+const rund = eurCent;
 ---
 
 <FeatureHub
@@ -19,6 +27,35 @@ const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
   thema="Casino mit 10 € Einzahlung"
   extraCol={{ head: 'Umsatz auf Bonusgeld', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×`) }}
 >
+  <h2>Was du für 10 € Einzahlung bekommst</h2>
+  <p>
+    Der Bonuswert in der Tabelle oben gilt für 100 € Einzahlung. Mit genau 10 € sieht die Rechnung so aus: wie viel Bonus
+    du bekommst, wie viel du dafür umsetzen musst und was das Umsetzen an einem Slot mit 96 % RTP im Schnitt kostet.
+  </p>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Bonus bei 10 € Einzahlung</caption>
+      <thead>
+        <tr><th scope="col">Anbieter</th><th scope="col" class="num">Bonus</th><th scope="col" class="num">Startguthaben</th><th scope="col" class="num">Nötiger Umsatz</th><th scope="col" class="num">Kosten des Umsatzes</th></tr>
+      </thead>
+      <tbody>
+        {zehner.map((z) => (
+          <tr>
+            <th scope="row"><a href={url(`/online-casinos/${z.c.id}/`)}>{z.c.data.name}</a></th>
+            <td class="num">{rund(z.bonus)}</td>
+            <td class="num">{rund(z.start)}</td>
+            <td class="num">{z.umsatz ? rund(z.umsatz) : 'kein Umsatz'}</td>
+            <td class="num">{z.umsatz ? `ca. ${rund(z.verlust)}` : '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Liegen die Kosten des Umsatzes über dem Bonus, kostet das Umsetzen rechnerisch mehr, als der Bonus bringt. Freispiele sind hier
+    nicht eingerechnet; manche Anbieter vergeben sie erst ab einer höheren Einzahlung.
+  </p>
+
   <h2>Lohnt sich ein Bonus mit 10 €?</h2>
   <p>
     Kleine Einzahlung, kleines Risiko: Mit 10 € kannst du ein Casino ausprobieren, ohne viel Geld zu binden. Der
@@ -27,12 +64,25 @@ const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
   </p>
   <p>
     Rechne vor der Einzahlung nach, ob sich der Bonus für dich lohnt, oder spiel ohne Bonus: Dann kannst du Gewinne
-    jederzeit auszahlen. Eigene Beträge probierst du im <a href={url('/')}>Bonusrechner</a> aus.
+    jederzeit auszahlen. Eigene Beträge probierst du im <a href={url('/#rechner')}>Bonusrechner</a> aus.
   </p>
   <h2>Zahlungsmethoden für kleine Beträge</h2>
   <p>
     Nicht jede Zahlungsmethode erlaubt 10 €. Bei Kryptowährungen und manchen E-Wallets liegen die Mindestbeträge
     höher, und einige Methoden sind vom Bonus ausgeschlossen. Welche Methoden ein Casino anbietet, steht in der
     jeweiligen Bonus-Analyse und unter <a href={url('/zahlungsmethoden/')}>Zahlungsmethoden</a>.
+  </p>
+  <h2>So holst du das Meiste aus 10 €</h2>
+  <ul>
+    <li>Wähle einen Bonus mit niedrigem Umsatz. Bei kleinen Beträgen frisst ein hoher Umsatz den Bonus besonders schnell auf.</li>
+    <li>Spiele mit kleinen Einsätzen, etwa 10 bis 20 Cent pro Dreh. So hält das Guthaben lange genug, um den Umsatz zu schaffen.</li>
+    <li>Wähle Slots mit hohem RTP und mittlerer Volatilität. Tischspiele zählen meist kaum zum Umsatz.</li>
+    <li>Prüfe die Frist: Wer nur am Wochenende spielt, braucht mehr als sieben Tage.</li>
+    <li>Plane die Auszahlung: Viele Casinos haben eine Mindestauszahlung von 10 € bis 20 €. Kleine Gewinne lassen sich erst ab diesem Betrag abheben.</li>
+  </ul>
+  <p>
+    Mehr Tipps zum Umsetzen stehen im Ratgeber <a href={url('/ratgeber/bonus-umsetzen/')}>Bonus umsetzen</a>. Ein
+    Bonus ganz ohne Umsatz ist bei kleinen Beträgen oft die bessere Wahl, siehe
+    <a href={url('/ratgeber/bonus-ohne-umsatzbedingungen/')}>Bonus ohne Umsatzbedingungen</a>.
   </p>
 </FeatureHub>

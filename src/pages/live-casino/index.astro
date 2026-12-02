@@ -38,4 +38,28 @@ const casinos = (await getCasinos()).filter((c) => c.data.liveCasino === true);
     verleitet dazu, pro Runde mehr zu setzen. Lege dir vorher ein Budget fest und halte es ein, auch wenn eine Serie
     gerade gut oder schlecht läuft. Der Hausvorteil bleibt bei Live-Spielen derselbe wie bei der digitalen Version.
   </p>
+  <h2>Live-Spiele im Überblick</h2>
+  <div class="table-scroll">
+    <table>
+      <caption class="visually-hidden">Live-Spiele und Hausvorteil</caption>
+      <thead><tr><th scope="col">Spiel</th><th scope="col">Hausvorteil</th><th scope="col">Für wen</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href={url('/spiele/blackjack/')}>Live Blackjack</a></th><td>rund 0,5 % mit Grundstrategie</td><td>Wer Entscheidungen treffen will und die Grundstrategie kennt</td></tr>
+        <tr><th scope="row">Live Baccarat</th><td>rund 1,1 % auf die Bank, 1,2 % auf den Spieler</td><td>Wer einfache Regeln mit niedrigem Hausvorteil sucht</td></tr>
+        <tr><th scope="row"><a href={url('/spiele/roulette/')}>Live Roulette (europäisch)</a></th><td>2,7 %</td><td>Wer klassisches Roulette mit echtem Kessel mag</td></tr>
+        <tr><th scope="row">Game-Shows</th><td>meist 3,5–6 % (RTP 94–96,5 %)</td><td>Wer Unterhaltung sucht; der Hausvorteil ist höher</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Bei Baccarat zieht das Casino auf Gewinne mit der Bank meist 5 % Provision ab; das ist im Hausvorteil oben schon
+    eingerechnet. Die genaue Auszahlungsquote steht im Info-Menü jedes Live-Tisches.
+  </p>
+
+  <h2>Einsätze am Live-Tisch</h2>
+  <p>
+    Live-Tische haben feste Mindesteinsätze, oft ab 0,50 € bis 1 € bei Roulette und ab 1 € bis 5 € bei Blackjack. Mit
+    kleinem Guthaben sind die Runden am Live-Tisch deshalb schneller vorbei als am Slot. Lege vorher fest, wie viele
+    Runden du spielen willst, und wähle den Einsatz danach.
+  </p>
 </FeatureHub>
