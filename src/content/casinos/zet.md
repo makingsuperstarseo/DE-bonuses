@@ -112,9 +112,9 @@ Der Zet Casino Bonus bringt 100 % bis 500 € plus 200 Freispiele. Die Mindestei
 
 ## Zet Bonus nachgerechnet
 
-Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 20.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 800 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 40-fachem Umsatz auf das Bonusgeld musst du 20.000 € setzen, bevor du auszahlen kannst. Die einfache Rechnung „Einsatz mal Hausvorteil“ ergäbe dabei 800 €. Sie übertreibt aber stark: Mehr als dein Guthaben kannst du nicht verlieren, und den Hausvorteil zahlst du beim Spielen auch ohne Bonus.
 
-Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was der Bonus dir realistisch bringt, zeigt der Vorteil mit Bonus oben: Wir haben ihn mit 100 € Einzahlung 4.000-mal durchgespielt und mit derselben Spielweise ohne Bonus verglichen. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Zet Freispiele
 

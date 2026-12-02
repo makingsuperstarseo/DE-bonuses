@@ -3,6 +3,7 @@
 // Keine eigenen Messungen: Dauer und Limits sind Richtwerte laut Anbietern.
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import StickyAngebot from '../../components/StickyAngebot.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
 import { getCasinos, eur, bonusWert, plusEur, VORTEIL } from '../../lib/casinos';
@@ -145,6 +146,7 @@ const niedrig = mitUmsatz.filter(({ c }) => c.data.wagerCash === minUmsatz).map(
     </p>
     <Notice18 />
   </div>
+  <StickyAngebot casino={liste[0]?.c} pos="sticky-auszahlung" />
 </Base>
 
 <style>

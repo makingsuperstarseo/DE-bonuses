@@ -6,7 +6,7 @@ order: 2
 updated: 2026-12-01
 ---
 
-Ein Willkommensbonus besteht aus zwei Teilen: dem Versprechen in großer Schrift und den Bedingungen im Kleingedruckten. Über den Wert entscheidet der zweite Teil. Wer die sieben wichtigsten Regeln kennt, erkennt in zwei Minuten, ob sich ein Bonus lohnt oder ob er mehr kostet, als er bringt.
+Ein Willkommensbonus besteht aus zwei Teilen: dem Versprechen in großer Schrift und den Bedingungen im Kleingedruckten. Über den Wert entscheidet der zweite Teil. Wer die sieben wichtigsten Regeln kennt, erkennt in zwei Minuten, ob ein Bonus fair ist und wie viel er dir wirklich bringt.
 
 ## Umsatzbedingung (Wager)
 
@@ -17,14 +17,14 @@ Die Umsatzbedingung sagt, wie oft du einen Betrag einsetzen musst, bevor Bonusge
 
 Derselbe Faktor 40 kann also das Doppelte bedeuten. Steht in den Bedingungen nicht klar, worauf sich der Umsatz bezieht, ist das bereits ein Warnsignal.
 
-| Bonus | Umsatz | Nötige Einsätze | Erwarteter Verlust bei 96 % RTP |
+| Bonus | Umsatz | Nötige Einsätze | Vereinfachter Hausvorteil bei 96 % RTP |
 |---|---|---|---|
 | 100 € | 30× | 3.000 € | 120 € |
 | 100 € | 35× | 3.500 € | 140 € |
 | 100 € | 40× | 4.000 € | 160 € |
 | 100 € | 50× | 5.000 € | 200 € |
 
-Schon ab etwa 25× Umsatz kostet das Umsetzen bei 96 % Auszahlungsquote im Schnitt so viel, wie der Bonus wert ist. Die meisten Boni liegen darüber. In der Praxis fällt das Ergebnis etwas milder aus, weil du nie mehr als dein Guthaben verlieren kannst; was realistisch übrig bleibt, zeigt der Bonuswert in unseren [Bonus-Analysen](../../online-casinos/).
+Die rechte Spalte ist die einfache Rechnung „Einsatz mal Hausvorteil“. Sie übertreibt: Mehr als dein Guthaben kannst du nicht verlieren, und den Hausvorteil zahlst du beim Spielen auch ohne Bonus. Aussagekräftiger ist der Vergleich mit Bonus gegen ohne Bonus. Den haben wir für jeden Anbieter durchgerechnet: In unseren [Bonus-Analysen](../../online-casinos/) steht er als Vorteil mit Bonus. Je niedriger der Umsatz, desto größer dieser Vorteil.
 
 ## Höchsteinsatz während des Bonus
 

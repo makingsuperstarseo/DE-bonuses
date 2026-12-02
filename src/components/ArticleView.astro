@@ -8,6 +8,9 @@ import TopCasinos from './TopCasinos.astro';
 import { absoluteUrl, url } from '../lib/url';
 import { SITE, AUTHOR } from '../consts';
 import AuthorAvatar from './AuthorAvatar.astro';
+import SeitenAngebot from './SeitenAngebot.astro';
+import StickyAngebot from './StickyAngebot.astro';
+import { getCasinos } from '../lib/casinos';
 
 interface Props {
   entry: CollectionEntry<'ratgeber'> | CollectionEntry<'spiele'>;
@@ -19,6 +22,7 @@ interface Props {
 }
 const { entry, section, related, casinoBox = true, extraToc = [] } = Astro.props;
 const { Content, headings } = await render(entry);
+const topCasino = (await getCasinos())[0];
 const tocItems = [...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })), ...extraToc];
 // Lesezeit: ca. 200 Wörter pro Minute
 const woerter = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
@@ -59,6 +63,7 @@ const articleSchema = {
   <div class:list={['article-layout', { 'has-toc': tocItems.length >= 3 }]}>
     {tocItems.length >= 3 && (
       <aside class="article-aside" aria-label="Inhaltsverzeichnis">
+        {casinoBox && <SeitenAngebot pos={`seite-${entry.id}`} />}
         <Toc items={tocItems} />
       </aside>
     )}
@@ -83,6 +88,7 @@ const articleSchema = {
       <Notice18 />
     </article>
   </div>
+  {casinoBox && <StickyAngebot casino={topCasino} pos={`sticky-${entry.id}`} />}
 </Base>
 
 <style>

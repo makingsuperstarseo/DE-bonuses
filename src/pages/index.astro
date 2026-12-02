@@ -5,6 +5,7 @@ import CasinoTable from '../components/CasinoTable.astro';
 import TopCasinos from '../components/TopCasinos.astro';
 import BonusFinder from '../components/BonusFinder.astro';
 import Notice18 from '../components/Notice18.astro';
+import StickyAngebot from '../components/StickyAngebot.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
 import { getCasinos, bonusWert, eur } from '../lib/casinos';
@@ -34,6 +35,7 @@ const hubs = [
 ];
 const rangliste = (await getCasinos()).map((c) => ({ c, w: bonusWert(c.data)! })).filter((x) => x.w);
 const top = rangliste[0];
+const topCasino = (await getCasinos())[0];
 ---
 
 <Base
@@ -191,6 +193,7 @@ const top = rangliste[0];
   <section>
     <Notice18 />
   </section>
+  <StickyAngebot casino={topCasino} pos="sticky-start" />
 </Base>
 
 <style>

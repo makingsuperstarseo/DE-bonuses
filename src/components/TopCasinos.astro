@@ -1,7 +1,7 @@
 ---
 // Die besten Anbieter nach Bonuswert als Karten mit Schaltfläche (Startseite, Ratgeber).
 import { url } from '../lib/url';
-import { getCasinos, bonusWert, eur, prozent, logoFor, staerken, VORTEIL } from '../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, logoFor, staerken, VORTEIL, ctaText } from '../lib/casinos';
 import Startguthaben from './Startguthaben.astro';
 import OfferButton from './OfferButton.astro';
 
@@ -35,7 +35,7 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
         {c.data.zahlungsmethoden.length > 0 && (
           <p class="chips">{c.data.zahlungsmethoden.slice(0, 4).map((m) => <span>{m}</span>)}{c.data.zahlungsmethoden.length > 4 && <span>+{c.data.zahlungsmethoden.length - 4}</span>}</p>
         )}
-        <OfferButton id={c.id} name={c.data.name} partnerUrl={c.data.partnerUrl} pos={pos} text="Bonus sichern" fallback="analyse" />
+        <OfferButton id={c.id} name={c.data.name} partnerUrl={c.data.partnerUrl} pos={pos} text={ctaText(c.data)} fallback="analyse" />
         <p class="klein">
           ab {eur(c.data.minDeposit)} Einzahlung{c.data.bonusCode ? `, Code: ${c.data.bonusCode}` : ''}. 18+.
           {c.data.partnerUrl && <a href={url(`/online-casinos/${c.id}/`)}>Bonus-Analyse</a>}

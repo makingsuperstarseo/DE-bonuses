@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import StickyAngebot from '../../components/StickyAngebot.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
 import { getZahlungsmethoden, eur, methodenSlug, bonusWert, startguthaben, sgZeile, plusEur, VORTEIL } from '../../lib/casinos';
@@ -230,6 +231,7 @@ const sg = bester ? startguthaben(bester.c.data) : null;
     </p>
   </div>
   <Notice18 />
+  <StickyAngebot casino={m.casinos[0]} pos="sticky-zahlung" />
 </Base>
 
 <style>

@@ -171,6 +171,12 @@ export function startguthaben(d: SgDaten) {
   const bonus = Math.min((einzahlung * e.bonusPercent) / 100, e.bonusMax);
   return { einzahlung, bonus, start: einzahlung + bonus, erste };
 }
+/** Nutzenorientierter Text für die Partner-Schaltfläche, z. B. „Mit 200 € starten“. */
+export function ctaText(d: SgDaten & { wagerCash: number }) {
+  const s = startguthaben(d);
+  if (s.bonus > 0) return `Mit ${eur(s.start)} starten`;
+  return d.wagerCash === 0 ? 'Bonus ohne Umsatz sichern' : 'Bonus sichern';
+}
 /** Kurzzeile für Tabellen; null, wenn nichts Verlässliches zu sagen ist. */
 export function sgZeile(d: SgDaten) {
   const s = startguthaben(d);

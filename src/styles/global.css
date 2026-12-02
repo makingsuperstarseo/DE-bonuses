@@ -253,7 +253,8 @@ thead th {
   display: flex;
   justify-content: center;
   align-items: baseline;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
   width: 100%;
   padding: 0.9rem 1.2rem;
   font-size: var(--step-1);

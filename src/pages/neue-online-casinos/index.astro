@@ -2,6 +2,7 @@
 // Casinos, die in den letzten zwei Jahren gegründet wurden (Feld gegruendet).
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import StickyAngebot from '../../components/StickyAngebot.astro';
 import TableCta from '../../components/TableCta.astro';
 import { url } from '../../lib/url';
 import { getCasinos, bonusWert, eur, startguthaben, sgZeile, plusEur, VORTEIL } from '../../lib/casinos';
@@ -127,6 +128,7 @@ const zahl = (x: number | null, f: (v: number) => string) => (x == null ? '–' 
     <p>Oft größere, aber nicht automatisch bessere. Ein hoher Bonus mit hohem Umsatz kann weniger wert sein als ein kleiner mit fairen Bedingungen. Der Vergleich oben zeigt, wie die neuen Anbieter in unserem Vergleich abschneiden.</p>
     <Notice18 />
   </div>
+  <StickyAngebot casino={bester} pos="sticky-neue" />
 </Base>
 
 <style>

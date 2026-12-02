@@ -10,7 +10,7 @@ Ein Bonus ohne Umsatzbedingungen ist der seltene Fall, in dem ein Casino-Bonus r
 
 ## Was „ohne Umsatz“ bedeutet
 
-Bei einem normalen Bonus musst du das Bonusgeld zum Beispiel 40-mal umsetzen. Bei 100 € Bonus sind das 4.000 € Einsätze, und bei 96 % Auszahlungsquote gehen dabei im Schnitt 160 € verloren. Der Bonus ist also weniger wert als nichts.
+Bei einem normalen Bonus musst du das Bonusgeld zum Beispiel 40-mal umsetzen. Bei 100 € Bonus sind das 4.000 € Einsätze, bevor du Bonusgewinne auszahlen kannst. Unterwegs ist das Guthaben oft aufgebraucht, sodass vom Bonus nur ein Teil übrig bleibt.
 
 Bei einem Bonus ohne Umsatzbedingungen entfällt dieser Schritt. Gewinne, die du mit dem Bonus erzielst, kannst du direkt auszahlen. Deshalb ist ein solcher Bonus rechnerisch die volle Bonussumme wert.
 

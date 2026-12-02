@@ -18,7 +18,7 @@ const cls = ['button', size === 'lg' && 'button-lg'];
 {
   partnerUrl ? (
     <a class:list={cls} href={goHref(id, pos)} rel="noopener" target="_blank">
-      {text ?? `Zu ${name}`} <small class="ad">Werbung</small>
+      <span class="t">{text ?? `Zu ${name}`}</span> <small class="ad">Werbung</small>
     </a>
   ) : fallback === 'analyse' ? (
     <a class:list={cls} href={url(`/online-casinos/${id}/`)}>Zur {name} Bonus-Analyse</a>
@@ -28,6 +28,7 @@ const cls = ['button', size === 'lg' && 'button-lg'];
 }
 
 <style>
+  .t { white-space: nowrap; }
   .ad {
     font-size: 0.7em;
     font-weight: 500;

@@ -2,6 +2,7 @@
 // Hub: alle Boni im Vergleich, sortiert nach Bonuswert (nicht nach Höhe).
 import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
+import StickyAngebot from '../../components/StickyAngebot.astro';
 import { url } from '../../lib/url';
 import { getCasinos, bonusWert, eur, prozent, startguthaben, sgZeile, plusEur, VORTEIL } from '../../lib/casinos';
 
@@ -158,6 +159,7 @@ const hatLinks = casinos.some(({ c }) => c.data.partnerUrl);
   </section>
 
   <Notice18 />
+  <StickyAngebot casino={casinos[0]?.c} pos="sticky-bonusvergleich" />
 </Base>
 
 <style>

@@ -1,0 +1,34 @@
+---
+// Kleine Angebotskarte für die Seitenleiste von Artikeln (nur Desktop; auf dem Handy übernimmt StickyAngebot).
+import { url } from '../lib/url';
+import OfferButton from './OfferButton.astro';
+import { getCasinos, bonusWert, sgZeile, ctaText, plusEur } from '../lib/casinos';
+interface Props { pos: string }
+const { pos } = Astro.props;
+const c = (await getCasinos())[0];
+const w = c ? bonusWert(c.data) : null;
+---
+
+{c && (
+  <div class="seiten-angebot card">
+    <p class="sa-label">Platz 1 in unserem Vergleich</p>
+    <p class="sa-name"><a href={url(`/online-casinos/${c.id}/`)}>{c.data.name}</a></p>
+    <p class="sa-bonus">{c.data.bonus}</p>
+    {sgZeile(c.data) && <p class="sa-sg">{sgZeile(c.data)}</p>}
+    {w && w.vorteil > 0 && <p class="sa-vorteil">Im Schnitt {plusEur(w.vorteil)} mit Bonus</p>}
+    <OfferButton id={c.id} name={c.data.name} partnerUrl={c.data.partnerUrl} pos={pos} text={ctaText(c.data)} fallback="analyse" />
+    <p class="sa-klein">18+. Es gelten die Bedingungen des Anbieters.</p>
+  </div>
+)}
+
+<style>
+  .seiten-angebot { display: none; margin-bottom: var(--space-2); border-top: 4px solid var(--brass); }
+  @media (min-width: 64rem) { .seiten-angebot { display: grid; gap: 0.35rem; } }
+  .seiten-angebot p { margin: 0; }
+  .sa-label { font-size: var(--step--1); color: var(--ink-soft); }
+  .sa-name { font-family: var(--font-display); font-weight: 750; font-size: var(--step-1); }
+  .sa-bonus { font-size: var(--step--1); }
+  .sa-sg, .sa-vorteil { font-size: var(--step--1); color: var(--felt); font-weight: 700; }
+  .seiten-angebot :global(.button) { margin-top: 0.4rem; justify-content: center; text-align: center; }
+  .sa-klein { font-size: 0.75rem; color: var(--ink-soft); text-align: center; }
+</style>

@@ -113,9 +113,9 @@ Der 55Bet Casino Bonus bringt 100 % bis 500 €. Die Mindesteinzahlung liegt bei
 
 ## 55Bet Bonus nachgerechnet
 
-Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 17.500 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 700 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Für den vollen Bonus von 500 € zahlst du 500 € ein. Bei 35-fachem Umsatz auf das Bonusgeld musst du 17.500 € setzen, bevor du auszahlen kannst. Die einfache Rechnung „Einsatz mal Hausvorteil“ ergäbe dabei 700 €. Sie übertreibt aber stark: Mehr als dein Guthaben kannst du nicht verlieren, und den Hausvorteil zahlst du beim Spielen auch ohne Bonus.
 
-Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was der Bonus dir realistisch bringt, zeigt der Vorteil mit Bonus oben: Wir haben ihn mit 100 € Einzahlung 4.000-mal durchgespielt und mit derselben Spielweise ohne Bonus verglichen. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Bonusbedingungen und 55Bet Bonus Code
 

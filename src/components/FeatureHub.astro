@@ -4,6 +4,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Notice18 from './Notice18.astro';
+import StickyAngebot from './StickyAngebot.astro';
 import TableCta from './TableCta.astro';
 import { url } from '../lib/url';
 import { bonusWert, eur, startguthaben, sgZeile, plusEur, VORTEIL } from '../lib/casinos';
@@ -123,6 +124,7 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
     )}
     <Notice18 />
   </div>
+  <StickyAngebot casino={casinos[0]} pos="sticky-hub" />
 </Base>
 
 <style>

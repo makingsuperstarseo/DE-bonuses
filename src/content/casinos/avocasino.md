@@ -114,9 +114,9 @@ Der Avocasino Bonus bringt 400 % bis 4.000 € plus 200 Freispiele. Die Mindeste
 
 ## Avocasino Bonus nachgerechnet
 
-Der Bonus ist ein Willkommenspaket. Wie viel davon auf die erste Einzahlung entfällt, steht in den Bonusbedingungen des Anbieters. Für das ganze Paket von 4.000 € musst du bei 30-fachem Umsatz auf das Bonusgeld 120.000 € setzen, bevor du auszahlen kannst. Bei einer Auszahlungsquote von 96 % gehen dabei im Schnitt 4.800 € verloren. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Der Bonus ist ein Willkommenspaket. Wie viel davon auf die erste Einzahlung entfällt, steht in den Bonusbedingungen des Anbieters. Für das ganze Paket von 4.000 € musst du bei 30-fachem Umsatz auf das Bonusgeld 120.000 € setzen, bevor du auszahlen kannst. Die einfache Rechnung „Einsatz mal Hausvorteil“ ergäbe dabei 4.800 €. Sie übertreibt aber stark: Mehr als dein Guthaben kannst du nicht verlieren, und den Hausvorteil zahlst du beim Spielen auch ohne Bonus.
 
-Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was der Bonus dir realistisch bringt, zeigt der Vorteil mit Bonus oben: Wir haben ihn mit 100 € Einzahlung 4.000-mal durchgespielt und mit derselben Spielweise ohne Bonus verglichen. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Avocasino Freispiele
 

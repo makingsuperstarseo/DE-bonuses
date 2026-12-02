@@ -118,9 +118,9 @@ Der Slotoro Casino Bonus bringt 375 % bis 2.500 € plus 250 Freispiele. Die Min
 
 ## Slotoro Bonus nachgerechnet
 
-Das Paket verteilt sich auf mehrere Einzahlungen. Die erste Stufe bringt 100 % bis 500 €: Bei 100 € Einzahlung bekommst du 100 € Bonus und musst bei 40-fachem Umsatz 4.000 € setzen. Für das ganze Paket von 2.500 € wären es 100.000 € Einsatz, bei einer Auszahlungsquote von 96 % im Schnitt 4.000 € Verlust. Rein rechnerisch wäre das ein deutliches Minus. In der Praxis fällt es milder aus, weil du nie mehr als dein Guthaben verlieren kannst: Ist es aufgebraucht, endet das Spiel.
+Das Paket verteilt sich auf mehrere Einzahlungen. Die erste Stufe bringt 100 % bis 500 €: Bei 100 € Einzahlung bekommst du 100 € Bonus und musst bei 40-fachem Umsatz 4.000 € setzen. Für das ganze Paket von 2.500 € wären es 100.000 € Einsatz. Die einfache Rechnung „Einsatz mal Hausvorteil“ übertreibt dabei stark: Mehr als dein Guthaben kannst du nicht verlieren, und den Hausvorteil zahlst du beim Spielen auch ohne Bonus.
 
-Was realistisch übrig bleibt, zeigt der Bonuswert oben: Wir haben den Bonus mit 100 € Einzahlung mehrere tausend Mal durchgespielt. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
+Was der Bonus dir realistisch bringt, zeigt der Vorteil mit Bonus oben: Wir haben ihn mit 100 € Einzahlung 4.000-mal durchgespielt und mit derselben Spielweise ohne Bonus verglichen. Eigene Beträge, Einsätze und Spielweisen probierst du im Rechner auf dieser Seite aus. Wie der Bonuswert entsteht, steht unter [So rechnen wir](../testmethode/).
 
 ## Slotoro Freispiele
 

@@ -2,7 +2,10 @@
 import Base from '../../layouts/Base.astro';
 import CasinoTable from '../../components/CasinoTable.astro';
 import Notice18 from '../../components/Notice18.astro';
+import StickyAngebot from '../../components/StickyAngebot.astro';
 import { url } from '../../lib/url';
+import { getCasinos } from '../../lib/casinos';
+const topCasino = (await getCasinos())[0];
 ---
 
 <Base
@@ -56,6 +59,7 @@ import { url } from '../../lib/url';
     <p>Legal sind in Deutschland Anbieter mit Erlaubnis der Gemeinsamen Glücksspielbehörde der Länder (GGL). Die Anbieter in unserem Vergleich haben diese Erlaubnis nicht. Prüfe vor einer Registrierung, ob das Angebot in deinem Wohnsitzland zulässig ist.</p>
     <Notice18 />
   </div>
+  <StickyAngebot casino={topCasino} pos="sticky-online-casinos" />
 </Base>
 
 <style>

@@ -9,7 +9,7 @@ import { url, absoluteUrl } from '../../lib/url';
 import { SITE, AUTHOR } from '../../consts';
 import { getZahlungsmethoden, methodenSlug, plusEur, VORTEIL } from '../../lib/casinos';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
-import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor, staerken, startguthaben, ersteStufe } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor, staerken, startguthaben, ersteStufe, ctaText } from '../../lib/casinos';
 import Startguthaben from '../../components/Startguthaben.astro';
 import BonusAmpel from '../../components/BonusAmpel.astro';
 import TableCta from '../../components/TableCta.astro';
@@ -215,11 +215,14 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
             {wert && <div><dt>Umsatz geschafft</dt><dd>{wert.umsatz > 0 ? prozent(wert.chance) : 'kein Umsatz'}</dd></div>}
           </dl>
           {wert && wert.vorteil > 0 && <p class="offer-vorteil">Mit Bonus hast du im Schnitt {eur(Math.round(wert.vorteil))} mehr zum Spielen und Auszahlen</p>}
-          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" pos="karte" text="Bonus sichern" />
+          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" pos="karte" text={ctaText(c)} />
           {c.zahlungsmethoden.length > 0 && (
             <p class="offer-chips">{c.zahlungsmethoden.slice(0, 5).map((m) => <span>{m}</span>)}{c.zahlungsmethoden.length > 5 && <span>+{c.zahlungsmethoden.length - 5}</span>}</p>
           )}
-          <p class="offer-small">ab {eur(c.minDeposit)} Einzahlung{c.bonusCode ? `, Code: ${c.bonusCode}` : ''}. 18+. Es gelten die Bedingungen des Anbieters.</p>
+          {c.bonusCode && (
+            <p class="offer-code">Bonuscode: <code>{c.bonusCode}</code> <button type="button" class="kopieren" data-kopieren={c.bonusCode}>Kopieren</button></p>
+          )}
+          <p class="offer-small">Bedingungen geprüft am {datum(c.updated)}. Ab {eur(c.minDeposit)} Einzahlung, 18+. Es gelten die Bedingungen des Anbieters.</p>
         </div>
         <Toc items={toc} />
       </aside>
@@ -393,7 +396,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
       {c.partnerUrl && (
         <div class="end-cta card">
           <p class="end-cta-text"><strong>{c.name}:</strong> {c.bonus}</p>
-          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="ende" text="Bonus sichern" />
+          <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="ende" text={ctaText(c)} />
         </div>
       )}
       <Notice18 />
@@ -405,7 +408,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
   {c.partnerUrl && (
     <div class="sticky-cta" data-sticky-cta hidden>
       <p>{sg.bonus > 0 ? <><strong>{c.name}: {eur(sg.einzahlung)} → {eur(sg.start)}</strong> <span>{c.bonus}</span></> : <><strong>{c.name}</strong> <span>{c.bonus}</span></>}</p>
-      <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="sticky" text="Bonus sichern" />
+      <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="sticky" text={ctaText(c)} />
     </div>
   )}
 
@@ -460,6 +463,17 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
 </Base>
 
 <script>
+  // Bonuscode in die Zwischenablage
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-kopieren]')) {
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.kopieren ?? '');
+        b.textContent = 'Kopiert';
+      } catch {
+        b.textContent = 'Bitte markieren';
+      }
+    });
+  }
   // Mobile Leiste mit dem Angebot: erscheint erst, wenn die Angebotskarte aus dem Bild gescrollt ist
   const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
   const offer = document.querySelector('[data-offer]');
@@ -958,6 +972,10 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     background: var(--felt-soft);
     font-weight: 700;
   }
+
+  .offer-code { margin: 0.5rem 0 0; font-size: var(--step--1); text-align: center; }
+  .offer-code code { font-weight: 700; padding: 0.1rem 0.4rem; border: 1px dashed var(--brass); border-radius: var(--radius-s); }
+  .kopieren { margin-left: 0.3rem; font: inherit; font-size: 0.8rem; padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--surface); cursor: pointer; }
 
   /* ── Mobile Angebotsleiste ── */
   .sticky-cta {
