@@ -16,6 +16,7 @@ const casinos = (await getCasinos()).filter((c) => c.data.zahlungsmethoden.some(
   path="/krypto-casinos/"
   label="Krypto Casinos"
   casinos={casinos}
+  thema="Krypto Casino"
   extraCol={{ head: 'Kryptowährungen', value: (c) => c.data.zahlungsmethoden.filter((m) => KRYPTO.includes(m)).join(', ') }}
 >
   <h2>Warum Krypto im Casino beliebt ist</h2>

@@ -16,6 +16,7 @@ const casinos = (await getCasinos()).filter((c) => c.data.freeSpins > 0).sort((a
   path="/freispiele/"
   label="Freispiele"
   casinos={casinos}
+  thema="Casino mit Freispielen"
   extraCol={{ head: 'Freispiele und Umsatz', value: (c) => `${c.data.freeSpins} Freispiele, Gewinne ${c.data.wagerFs}× umsetzen` }}
 >
   <h2>So viel sind Freispiele wirklich wert</h2>

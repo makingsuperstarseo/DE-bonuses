@@ -15,6 +15,7 @@ const casinos = (await getCasinos()).filter((c) => c.data.bestandskunden !== nul
   path="/bonus-bestandskunden/"
   label="Bonus für Bestandskunden"
   casinos={casinos}
+  thema="Casino mit Bestandskunden-Bonus"
   extraCol={{ head: 'Angebote für Bestandskunden', value: (c) => [c.data.bestandskunden, c.data.cashback && `Cashback: ${c.data.cashback}`].filter(Boolean).join('; ') }}
 >
   <h2>Welche Angebote es gibt</h2>

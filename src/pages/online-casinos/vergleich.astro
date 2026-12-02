@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Notice18 from '../../components/Notice18.astro';
 import { url } from '../../lib/url';
 import { getCasinos, bonusWert, eur } from '../../lib/casinos';
+import { ampelSumme } from '../../lib/ampel';
 import TableCta from '../../components/TableCta.astro';
 
 const casinos = await getCasinos();
@@ -13,12 +14,13 @@ const rows: { label: string; value: (c: (typeof casinos)[number]) => string }[] 
   { label: 'Willkommensbonus', value: (c) => c.data.bonus },
   { label: 'Bonuswert (100 € Einz.)', value: (c) => { const w = bonusWert(c.data); return w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'; } },
   { label: 'Umsatz geschafft', value: (c) => { const w = bonusWert(c.data); return w ? (w.umsatz > 0 ? `${Math.round(w.chance * 100)} %` : 'kein Umsatz') : '–'; } },
+  { label: 'Bonus-Ampel', value: (c) => { const a = ampelSumme(c.data); return `${a.gut}× gut, ${a.mittel}× mittel, ${a.schlecht}× ungünstig`; } },
   { label: 'Umsatz', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}× ${c.data.wagerBase === 'deposit_bonus' ? 'Einz. + Bonus' : 'Bonus'}`) },
-  { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? 'keiner' },
+  { label: 'Bonus ohne Einzahlung', value: (c) => c.data.ohneEinzahlung ?? '–' },
   { label: 'Mindesteinzahlung', value: (c) => eur(c.data.minDeposit) },
   { label: 'Auszahlungsdauer (Richtwert)', value: (c) => (c.data.auszahlungsdauer || '–') },
   { label: 'Auszahlungslimit', value: (c) => c.data.maxAuszahlung ?? '–' },
-  { label: 'Cashback', value: (c) => c.data.cashback ?? 'keins' },
+  { label: 'Cashback', value: (c) => c.data.cashback ?? '–' },
   { label: 'VIP-Programm', value: (c) => c.data.vip ?? '–' },
   { label: 'Turniere', value: (c) => jaNein(c.data.turniere) },
   { label: 'Sportwetten', value: (c) => jaNein(c.data.sportwetten) },

@@ -16,6 +16,7 @@ const casinos = (await getCasinos()).filter((c) => c.data.minDeposit <= 10);
   path="/casino-10-euro-einzahlung/"
   label="10 € Einzahlung"
   casinos={casinos}
+  thema="Casino mit 10 € Einzahlung"
   extraCol={{ head: 'Umsatz auf Bonusgeld', value: (c) => (c.data.wagerCash === 0 ? 'ohne' : `${c.data.wagerCash}×`) }}
 >
   <h2>Lohnt sich ein Bonus mit 10 €?</h2>

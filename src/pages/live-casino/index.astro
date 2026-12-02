@@ -15,6 +15,7 @@ const casinos = (await getCasinos()).filter((c) => c.data.liveCasino === true);
   path="/live-casino/"
   label="Live Casino"
   casinos={casinos}
+  thema="Live Casino"
   extraCol={{ head: 'Live-Spiele beim Bonusumsatz', value: (c) => c.data.spielgewichtung }}
 >
   <h2>Live-Spiele und Bonus vertragen sich selten</h2>

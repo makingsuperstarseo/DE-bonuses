@@ -16,6 +16,7 @@ const casinos = (await getCasinos()).filter((c) => c.data.cashback !== null);
   path="/cashback-casino/"
   label="Cashback Casino"
   casinos={casinos}
+  thema="Cashback Casino"
   extraCol={{ head: 'Cashback', value: (c) => c.data.cashback }}
 >
   <h2>Wie Cashback funktioniert</h2>

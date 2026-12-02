@@ -17,8 +17,9 @@ interface Props {
   label: string;
   casinos: CollectionEntry<'casinos'>[];
   extraCol?: { head: string; value: (c: CollectionEntry<'casinos'>) => string | null };
+  thema?: string; // für die automatischen Fragen, z. B. „Live Casino“
 }
-const { title, description, h1, lead, path, label, casinos, extraCol } = Astro.props;
+const { title, description, h1, lead, path, label, casinos, extraCol, thema = label } = Astro.props;
 const hatLinks = casinos.some((c) => c.data.partnerUrl);
 // Kurzfazit aus den Daten: beantwortet die Suchanfrage, bevor die Tabelle kommt
 const mitWert = casinos.map((c) => ({ c, w: bonusWert(c.data) })).filter((x) => x.w);
@@ -84,11 +85,48 @@ const liste = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
 
   <div class="prose mehr">
     <slot />
+    {casinos.length >= 2 && besterWert && (
+      <section class="hub-faq" aria-labelledby="hub-faq">
+        <h2 id="hub-faq">Häufige Fragen</h2>
+        <h3>Welches {thema} hat den besten Bonus?</h3>
+        <p>
+          Nach Bonuswert liegt <a href={url(`/online-casinos/${besterWert.c.id}/`)}>{besterWert.c.data.name}</a> vorn:
+          {' '}{besterWert.c.data.bonus}. Bei {eur(startguthaben(besterWert.c.data).einzahlung)} Einzahlung startest du mit
+          {' '}{eur(startguthaben(besterWert.c.data).start)}{besterWert.w!.umsatz > 0
+            ? ` und behältst nach dem Umsetzen im Schnitt ${eur(Math.round(startguthaben(besterWert.c.data).einzahlung + besterWert.w!.wert))}.`
+            : '; ohne Umsatzbedingung bleibt der Bonus voll erhalten (Gewinnlimit beachten).'}
+        </p>
+        {guenstig.length < casinos.length && (
+          <>
+            <h3>Welches {thema} hat die niedrigste Mindesteinzahlung?</h3>
+            <p>{liste(guenstig)} {guenstig.length > 1 ? 'starten' : 'startet'} schon ab {eur(minEinz)} Einzahlung.</p>
+          </>
+        )}
+        {minUmsatz !== null && (
+          <>
+            <h3>Welches {thema} hat den niedrigsten Umsatz?</h3>
+            <p>
+              {liste(niedrigUmsatz)} {niedrigUmsatz.length > 1 ? 'verlangen' : 'verlangt'} {minUmsatz}-fachen Umsatz auf das Bonusgeld,
+              den niedrigsten Wert in dieser Übersicht.{casinos.some((c) => c.data.wagerCash === 0) && ` Ganz ohne Umsatz kommt ${liste(casinos.filter((c) => c.data.wagerCash === 0).map((c) => c.data.name))} aus.`}
+            </p>
+          </>
+        )}
+        <h3>Wie aktuell sind die Angaben?</h3>
+        <p>
+          Stand November 2026, Quelle sind die Bonusbedingungen der Anbieter. Boni ändern sich oft: Prüfe die Bedingungen
+          vor der Einzahlung direkt beim Anbieter. Wie wir rechnen, steht unter <a href={url('/online-casinos/testmethode/')}>So rechnen wir</a>.
+        </p>
+      </section>
+    )}
     <Notice18 />
   </div>
 </Base>
 
 <style>
+  .hub-faq h3 {
+    font-size: var(--step-1);
+    margin: var(--space-3) 0 0.4rem;
+  }
   .sg-zeile { display: block; margin-top: 0.2rem; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
   table {
     min-width: 46rem;
