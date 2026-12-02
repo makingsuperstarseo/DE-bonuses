@@ -9,7 +9,8 @@ import { url, absoluteUrl } from '../../lib/url';
 import { SITE, AUTHOR } from '../../consts';
 import { getZahlungsmethoden, methodenSlug } from '../../lib/casinos';
 import AuthorAvatar from '../../components/AuthorAvatar.astro';
-import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor } from '../../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, schwesterCasinos, logoFor, staerken, startguthaben } from '../../lib/casinos';
+import Startguthaben from '../../components/Startguthaben.astro';
 import TableCta from '../../components/TableCta.astro';
 
 export async function getStaticPaths() {
@@ -166,6 +167,8 @@ const faqListe = c.faq.map((f) =>
         : `Ohne Umsatzbedingung behältst du den Bonus voll: bei ${eur(wert.einzahlung)} Einzahlung ${eur(wert.bonus)}. Es gelten ein Gewinnlimit und ein Höchsteinsatz.` }
     : f,
 );
+const meineStaerken = await staerken(casino.id);
+const sg = startguthaben(c);
 const platz = alle.findIndex((x) => x.id === casino.id) + 1;
 
 ---
@@ -199,13 +202,15 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
           </div>
           <p class="offer-label">Willkommensbonus</p>
           <p class="offer-bonus">{c.bonus}</p>
+          <Startguthaben daten={c} />
+          {meineStaerken.length > 0 && <ul class="offer-pros">{meineStaerken.map((x) => <li>{x}</li>)}</ul>}
           <dl class="offer-facts">
             {wert && <div><dt>Bonuswert (100 € Einz.)</dt><dd class:list={['wert', wert.wert >= 0 ? 'plus' : 'minus']}>{wert.wert > 0 ? '+' : ''}{eur(wert.wert)}</dd></div>}
             <div><dt>Umsatz</dt><dd>{c.wagerCash === 0 ? 'ohne' : `${c.wagerCash}×`}</dd></div>
             <div><dt>Mindesteinzahlung</dt><dd>{eur(c.minDeposit)}</dd></div>
             {wert && <div><dt>Umsatz geschafft</dt><dd>{wert.umsatz > 0 ? prozent(wert.chance) : 'kein Umsatz'}</dd></div>}
           </dl>
-          {c.pros.length > 0 && <ul class="offer-pros">{c.pros.slice(0, 3).map((x) => <li>{x}</li>)}</ul>}
+          {wert && wert.umsatz > 0 && wert.vorteil > 0 && <p class="offer-vorteil">Mit Bonus im Schnitt {eur(Math.round(wert.vorteil))} besser als ohne Bonus</p>}
           <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} size="lg" pos="karte" text="Bonus sichern" />
           {c.zahlungsmethoden.length > 0 && (
             <p class="offer-chips">{c.zahlungsmethoden.slice(0, 5).map((m) => <span>{m}</span>)}{c.zahlungsmethoden.length > 5 && <span>+{c.zahlungsmethoden.length - 5}</span>}</p>
@@ -391,7 +396,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
 
   {c.partnerUrl && (
     <div class="sticky-cta" data-sticky-cta hidden>
-      <p><strong>{c.name}</strong> <span>{c.bonus}</span></p>
+      <p><strong>{c.name}: {sg.bonus > 0 ? `${eur(sg.einzahlung)} → ${eur(sg.start)}` : c.bonus}</strong> <span>{c.bonus}</span></p>
       <OfferButton id={casino.id} name={c.name} partnerUrl={c.partnerUrl} pos="sticky" text="Bonus sichern" />
     </div>
   )}
@@ -574,7 +579,7 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-2) var(--space-1);
-    margin: var(--space-2) 0 var(--space-3);
+    margin: var(--space-2) 0 var(--space-2);
     padding-top: var(--space-2);
     border-top: 1px solid var(--line);
   }
@@ -587,10 +592,17 @@ const platz = alle.findIndex((x) => x.id === casino.id) + 1;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
+  .offer-vorteil {
+    margin: 0 0 var(--space-2) !important;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--felt);
+    text-align: center;
+  }
   .offer-pros {
     list-style: none;
     padding: 0;
-    margin: 0 0 var(--space-2) !important;
+    margin: var(--space-2) 0 0 !important;
     display: grid;
     gap: 0.35rem;
     font-size: var(--step--1);

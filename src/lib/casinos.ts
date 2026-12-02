@@ -127,3 +127,47 @@ export function schwesterCasinos<T extends { id: string; data: { betreiber: stri
   if (!key) return [];
   return alle.filter((x) => x.id !== c.id && x.data.betreiber && betreiberKey(x.data.betreiber) === key);
 }
+
+// ── Angebot für Besucher: Startguthaben und echte Stärken im Vergleich zu den anderen Anbietern ──
+const KRYPTO_NAMEN = ['Bitcoin', 'Ethereum', 'Litecoin', 'Tether', 'Dogecoin', 'Tron', 'Bitcoin Cash', 'Binance Pay'];
+type CasinoEintrag = Awaited<ReturnType<typeof getCasinos>>[number];
+let staerkenCache: Map<string, string[]> | null = null;
+
+/** Mit welchem Guthaben du bei 100 € (oder der höheren Mindesteinzahlung) startest. */
+export function startguthaben(d: { bonusPercent: number; bonusMax: number; minDeposit: number }) {
+  const einzahlung = Math.max(d.minDeposit, BONUSWERT_EINZAHLUNG);
+  const bonus = Math.min((einzahlung * d.bonusPercent) / 100, d.bonusMax);
+  return { einzahlung, bonus, start: einzahlung + bonus };
+}
+
+/** Bis zu drei Stärken, die sich aus den Daten im Vergleich zu allen Anbietern ergeben (nichts Ausgedachtes). */
+export async function staerken(id: string): Promise<string[]> {
+  if (!staerkenCache) {
+    const alle: CasinoEintrag[] = await getCasinos();
+    const mitUmsatz = alle.filter((c) => c.data.wagerCash > 0);
+    const minUmsatz = Math.min(...mitUmsatz.map((c) => c.data.wagerCash));
+    const maxBonus = Math.max(...alle.map((c) => c.data.bonusMax));
+    const maxFs = Math.max(...alle.map((c) => c.data.freeSpins));
+    const maxPct = Math.max(...alle.map((c) => c.data.bonusPercent));
+    const tage = (f: string | null) => Number((f ?? '').match(/(\d+)\s*Tag/)?.[1] ?? 0);
+    staerkenCache = new Map(
+      alle.map((c) => {
+        const d = c.data;
+        const k: string[] = [];
+        if (d.wagerCash === 0) k.push('Ohne Umsatzbedingungen');
+        else if (d.wagerCash === minUmsatz) k.push(`Niedrigster Umsatz im Vergleich: ${d.wagerCash}×`);
+        if (d.bonusMax === maxBonus) k.push(`Höchster Bonus im Vergleich: bis ${eur(d.bonusMax)}`);
+        if (d.bonusPercent === maxPct) k.push(`Höchster Prozentsatz: ${d.bonusPercent} %`);
+        if (d.freeSpins === maxFs && d.freeSpins > 0) k.push(`Meiste Freispiele: ${d.freeSpins}`);
+        if (d.minDeposit <= 10) k.push(`Schon ab ${eur(d.minDeposit)} Einzahlung`);
+        if (tage(d.frist) >= 30) k.push(`${tage(d.frist)} Tage Zeit für den Umsatz`);
+        if (d.cashback) k.push('Mit Cashback');
+        if (d.sportwetten) k.push('Casino und Sportwetten');
+        if (d.zahlungsmethoden.filter((m) => KRYPTO_NAMEN.includes(m)).length >= 3) k.push('Zahlung mit Krypto');
+        if (d.freeSpins > 0 && !k.some((x) => x.startsWith('Meiste'))) k.push(`${d.freeSpins} Freispiele inklusive`);
+        return [c.id, k.slice(0, 3)];
+      }),
+    );
+  }
+  return staerkenCache.get(id) ?? [];
+}

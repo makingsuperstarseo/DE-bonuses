@@ -1,12 +1,13 @@
 ---
 // Die besten Anbieter nach Bonuswert als Karten mit Schaltfläche (Startseite, Ratgeber).
 import { url } from '../lib/url';
-import { getCasinos, bonusWert, eur, prozent, logoFor } from '../lib/casinos';
+import { getCasinos, bonusWert, eur, prozent, logoFor, staerken } from '../lib/casinos';
+import Startguthaben from './Startguthaben.astro';
 import OfferButton from './OfferButton.astro';
 
 interface Props { anzahl?: number; pos: string; titel?: string; intro?: string; ueberschrift?: 'h2' | 'h3' }
 const { anzahl = 3, pos, titel = 'Die besten Boni nach Bonuswert', intro, ueberschrift = 'h2' } = Astro.props;
-const top = (await getCasinos()).slice(0, anzahl).map((c) => ({ c, w: bonusWert(c.data), logo: logoFor(c.id) }));
+const top = await Promise.all((await getCasinos()).slice(0, anzahl).map(async (c) => ({ c, w: bonusWert(c.data), logo: logoFor(c.id), st: await staerken(c.id) })));
 const H = ueberschrift;
 const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
 ---
@@ -15,7 +16,7 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
   <H class="top-titel">{titel}</H>
   {intro && <p class="top-intro">{intro}</p>}
   <ol class="karten">
-    {top.map(({ c, w, logo }, i) => (
+    {top.map(({ c, w, logo, st }, i) => (
       <li class="karte">
         <div class="kopf">
           <span class="platz">{i + 1}</span>
@@ -23,6 +24,7 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
         </div>
         {i === 0 && <span class="abzeichen">Bester Bonuswert</span>}
         <p class="bonus">{c.data.bonus}</p>
+        <Startguthaben daten={c.data} klein />
         {w && (
           <dl>
             <div><dt>Bonuswert</dt><dd class:list={['wert', w.wert >= 0 ? 'plus' : 'minus']}>{signed(w.wert)}</dd></div>
@@ -30,9 +32,7 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${eur(Math.round(n))}`;
           </dl>
         )}
         {w && w.umsatz > 0 && w.vorteil > 0 && <p class="vorteil">Mit Bonus im Schnitt {eur(Math.round(w.vorteil))} besser als ohne</p>}
-        {c.data.pros.length > 0 && (
-          <ul class="pros">{c.data.pros.slice(0, 2).map((x) => <li>{x}</li>)}</ul>
-        )}
+        {st.length > 0 && <ul class="pros">{st.map((x) => <li>{x}</li>)}</ul>}
         {c.data.zahlungsmethoden.length > 0 && (
           <p class="chips">{c.data.zahlungsmethoden.slice(0, 4).map((m) => <span>{m}</span>)}{c.data.zahlungsmethoden.length > 4 && <span>+{c.data.zahlungsmethoden.length - 4}</span>}</p>
         )}

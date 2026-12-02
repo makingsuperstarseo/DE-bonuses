@@ -3,13 +3,14 @@
 // (kein seitliches Scrollen). Die Rangnummer ist die echte Reihenfolge.
 import { url } from '../lib/url';
 import TableCta from './TableCta.astro';
-import { getCasinos, bonusWert, prozent, logoFor } from '../lib/casinos';
+import { getCasinos, bonusWert, prozent, logoFor, staerken, startguthaben } from '../lib/casinos';
 
 const casinos = await getCasinos();
 const eur = (n: number) => `${n.toLocaleString('de-DE')} €`.replace('-', '−');
 const wagerText = (w: number | null, base?: string) =>
   w === null ? '–' : w === 0 ? 'ohne' : `${w}×${base === 'deposit_bonus' ? ' (Einz. + Bonus)' : ''}`;
 const hatLinks = casinos.some((c) => c.data.partnerUrl);
+const etikett = new Map(await Promise.all(casinos.map(async (c) => [c.id, (await staerken(c.id))[0]] as const)));
 ---
 
 {casinos.length === 0 ? (
@@ -45,7 +46,11 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
                 {c.data.entwurf && <small class="draft">Entwurf</small>}
               </span>
             </th>
-            <td class="bonus" data-label="Bonus">{c.data.bonus}</td>
+            <td class="bonus" data-label="Bonus">
+              {c.data.bonus}
+              {startguthaben(c.data).bonus > 0 && <span class="sg-zeile">{eur(startguthaben(c.data).einzahlung)} einzahlen, mit {eur(startguthaben(c.data).start)} spielen</span>}
+              {etikett.get(c.id) && <span class="etikett">{etikett.get(c.id)}</span>}
+            </td>
             <td class="num" data-label="Min. Einzahlung">{eur(c.data.minDeposit)}</td>
             <td class="num" data-label="Umsatz">{wagerText(c.data.wagerCash, c.data.wagerBase)}</td>
             <td class:list={['num', 'wert', w && (w.wert >= 0 ? 'plus' : 'minus')]} data-label="Bonuswert">{w ? `${w.wert > 0 ? '+' : ''}${eur(Math.round(w.wert))}` : '–'}</td>
@@ -95,6 +100,11 @@ const hatLinks = casinos.some((c) => c.data.partnerUrl);
     padding: 0.15rem 0.5rem; border-radius: 999px; white-space: nowrap;
   }
   .aktion { text-align: right; white-space: nowrap; }
+  .sg-zeile { display: block; margin-top: 0.2rem; font-size: var(--step--1); color: var(--felt); font-weight: 700; }
+  .etikett {
+    display: inline-block; margin-top: 0.3rem; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px;
+    background: var(--felt-soft); color: var(--felt); font-weight: 700;
+  }
   .mehr { font-weight: 700; font-size: var(--step--1); }
   .draft { font: 600 0.7rem var(--font-body, sans-serif); background: var(--line); padding: 0.1rem 0.4rem; border-radius: var(--radius-s); }
   .empty { border: 1px dashed var(--line); padding: var(--space-2); border-radius: var(--radius-s); }

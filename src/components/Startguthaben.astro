@@ -1,0 +1,37 @@
+---
+// „Du zahlst 100 € ein – du spielst mit 475 €“: der Vorteil des Bonus in einer Zeile.
+import { eur, startguthaben } from '../lib/casinos';
+interface Props { daten: { bonusPercent: number; bonusMax: number; minDeposit: number }; klein?: boolean }
+const { daten, klein = false } = Astro.props;
+const s = startguthaben(daten);
+---
+{s.bonus > 0 && (
+  <p class:list={['sg', { klein }]}>
+    <span class="sg-a"><small>Du zahlst ein</small><strong>{eur(s.einzahlung)}</strong></span>
+    <span class="sg-pfeil" aria-hidden="true">→</span>
+    <span class="sg-b"><small>Du spielst mit</small><strong>{eur(s.start)}</strong></span>
+  </p>
+)}
+
+<style>
+  .sg {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-s);
+    background: color-mix(in srgb, var(--brass) 12%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
+  }
+  .sg span { display: grid; }
+  .sg-b { text-align: right; }
+  small { font-size: 0.75rem; color: var(--ink-soft); }
+  strong { font-family: var(--font-display); font-weight: 750; font-size: var(--step-1); font-variant-numeric: tabular-nums; }
+  .sg-b strong { color: var(--felt); font-size: var(--step-2); }
+  .sg-pfeil { color: var(--brass); font-weight: 800; font-size: 1.3rem; }
+  .klein { padding: 0.5rem 0.7rem; }
+  .klein strong { font-size: var(--step-0); }
+  .klein .sg-b strong { font-size: var(--step-1); }
+</style>
