@@ -8,7 +8,7 @@ import Notice18 from '../components/Notice18.astro';
 import StickyAngebot from '../components/StickyAngebot.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/url';
-import { getCasinos, bonusWert, eur } from '../lib/casinos';
+import { getCasinos, bonusWert, eur, ersteStufe } from '../lib/casinos';
 
 const ratgeber = (await getCollection('ratgeber')).sort((a, b) => a.data.order - b.data.order);
 
@@ -36,6 +36,8 @@ const hubs = [
 const rangliste = (await getCasinos()).map((c) => ({ c, w: bonusWert(c.data)! })).filter((x) => x.w);
 const top = rangliste[0];
 const topCasino = (await getCasinos())[0];
+// Rechner auf der Startseite ist standardmäßig auf Wolfy eingestellt
+const rechnerCasino = (await getCasinos()).find((c) => c.id === 'wolfy');
 ---
 
 <Base
@@ -116,7 +118,18 @@ const topCasino = (await getCasinos())[0];
 
   <BonusFinder />
 
-  <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
+  {rechnerCasino ? (
+    <WagerCalculator
+      deposit={Math.max(rechnerCasino.data.minDeposit, 100)}
+      preset={rechnerCasino.id}
+      percent={ersteStufe(rechnerCasino.data).bonusPercent}
+      max={ersteStufe(rechnerCasino.data).bonusMax}
+      wager={rechnerCasino.data.wagerCash}
+      base={rechnerCasino.data.wagerBase}
+    />
+  ) : (
+    <WagerCalculator deposit={100} percent={100} max={100} wager={40} />
+  )}
 
   <section aria-labelledby="schnellzugriff">
     <h2 id="schnellzugriff">Schnell zum Ziel</h2>
