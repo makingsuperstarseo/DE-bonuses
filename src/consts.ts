@@ -13,7 +13,7 @@ export const DEFAULT_RTP = 96;
 
 // Глобальный выключатель индексации. false = на всех страницах noindex (сайт в разработке).
 // Когда сайт готов к запуску, поставь true.
-export const INDEXING_ENABLED = false;
+export const INDEXING_ENABLED = true;
 
 // Autor der Testberichte und Ratgeber (Pseudonym des Betreibers; Angaben vom Betreiber bestätigt)
 export const AUTHOR = {
