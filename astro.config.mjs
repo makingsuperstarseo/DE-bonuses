@@ -3,7 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import ogImages from './og-images.mjs';
 import seoChecks from './seo-checks.mjs';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 // lastmod für die Sitemap aus dem Feld „updated“ der Inhaltsdateien
 const lastmod = {};
@@ -44,6 +45,24 @@ export default defineConfig({
         return item;
       },
     }),
+    // Zusätzlich eine einzige flache sitemap.xml mit allen URLs (ohne Index-Datei).
+    // Hilft, wenn die Search Console die Sitemap-Index-Datei nicht lesen kann.
+    {
+      name: 'flache-sitemap',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          const ordner = fileURLToPath(dir);
+          const urls = [];
+          for (const datei of readdirSync(ordner).filter((f) => /^sitemap-.+-\d+\.xml$/.test(f))) {
+            urls.push(...(readFileSync(`${ordner}${datei}`, 'utf-8').match(/<url>[\s\S]*?<\/url>/g) ?? []));
+          }
+          writeFileSync(
+            `${ordner}sitemap.xml`,
+            `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`
+          );
+        },
+      },
+    },
     ogImages(),
     seoChecks({ base: BASE }),
   ],
